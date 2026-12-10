@@ -19,7 +19,9 @@ Objetivo: que **todo** el pixel art de Ashford Falls (mapa, edificios, props, pe
 ## Estilo de detalle (inspirado en *FNAF: Into the Pit*)
 
 Se mantiene la **vista isométrica**. Del estilo de referencia se toma solo el acabado del pixel art:
-- **Caras grandes y expresivas, pero no «kawaii»**: cabeza de unos 16 × 14 px, ojos pequeños (3 × 2) con párpado superior marcado y pupila de 1 px, cejas bajas y rectas, sin colorete. Expresiones mínimas: normal, sarcástico, miedo, enfado, hablar y parpadeo.
+- **Proporciones poco chibi**: cabeza de 12 × 13 px (un tercio de la altura), cara delgada con mentón y mandíbula sombreada, cuello visible, torso y piernas largos, brazos que llegan a la cadera.
+- **Caras expresivas, pero no «kawaii»**: ojos pequeños (2 × 2) con párpado superior marcado y pupila de 1 px, cejas bajas y rectas, nariz con sombra, sin colorete.
+- **Pelo trabajado**: volumen que sobresale del cráneo, flequillo de puntas irregulares, mechones oscuros y brillo arriba a la izquierda. Expresiones mínimas: normal, sarcástico, miedo, enfado, hablar y parpadeo.
 - **Texturas sucias con tramado**: ropa y pelo con tramado en el lado de sombra y algo de «grano» suelto.
 - **Contorno grueso de 2 px**: anillo interior #140c1c + anillo exterior #2a1a3a.
 - No se copian personajes, logotipos ni nombres de esa saga.

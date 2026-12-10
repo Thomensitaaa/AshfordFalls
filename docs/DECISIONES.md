@@ -166,3 +166,10 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 |---|---|
 | Detalle | Ojos menos abiertos, que los personajes no parezcan tan «kawaii» |
 | Formato | Una imagen por personaje (`arte/personaje_*.png`); la hoja conjunta anterior queda como `hoja_personajes_v1.png` |
+
+## Tanda 22 · Proporciones
+| Pregunta | Decisión |
+|---|---|
+| Proporciones | Menos chibi: cabeza más pequeña, cuerpo y piernas más largos |
+| Caras | Más delgadas, con mentón |
+| Pelo | Mejor trabajado: volumen, mechones y brillos |
