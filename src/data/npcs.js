@@ -1,0 +1,58 @@
+// ===== Personajes: fichas visuales, rutinas y comportamiento =====
+// Horas absolutas: 16 = 16:00 del Día 1; 27.5 = 3:30 de la madrugada siguiente.
+import { rng, pick } from '../util.js';
+
+export const JASON = {
+  id: 'jason', name: 'Jason',
+  spec: { skin: '#f1c7a0', hair: '#b98a56', hairStyle: 'messy', top: '#f4f0e6', topStyle: 'stripes', top2: '#2a4a9a', outer: 'vest', outerColor: '#c8283c',
+    bottom: '#c2a46a', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a1f2d' },
+};
+
+export const NPCS = [
+  { id: 'ray', name: 'Tío Ray', scene: 'video', speed: 1.3,
+    spec: { skin: '#e8b890', hair: '#4a2e1e', hairStyle: 'short', top: '#2f8a6a', bottom: '#2e4a7a', shoes: '#5a3a2a', acc: ['mustache'], beard: '#3a2418', portraitBg: '#1f3a33' },
+    schedule: [{ from: 0, to: 99, act: 'wander', pts: ['rayCounter', 'rayCounter', 'rayCounter', 'rayShelf1', 'rayCounter', 'rayShelf2'], key: 'rayWork' }] },
+  { id: 'dot', name: 'Dot', home: 'dinerDoor', rain: 'inside', speed: 1.2,
+    spec: { skin: '#f0c8a8', hair: '#c8502a', hairStyle: 'bun', top: '#e88aa8', topStyle: 'dress', outer: 'apron', bottomStyle: 'skirt', legs: '#e8c0a0', shoes: '#f4f4f4', portraitBg: '#3a1f28' },
+    schedule: [{ from: 0, to: 23, act: 'wander', pts: ['dot1', 'dot2', 'dot3', 'dot4'], door: 'dinerDoor', insideChance: 0.2, key: 'dotWork' }, { from: 23, to: 99, act: 'inside', door: 'dinerDoor' }] },
+  { id: 'hank', name: 'Agente Mercer', home: 'edgeR2', rain: null, speed: 1.2,
+    spec: { skin: '#d8a07a', hair: '#3a2a1a', hairStyle: 'cap', hatColor: '#1f2a55', top: '#7a9ac8', topStyle: 'uniform', bottom: '#1f2a45', shoes: '#141414', acc: ['mustache'], beard: '#3a2a1a', portraitBg: '#1a2340' },
+    schedule: [{ from: 16, to: 24.5, act: 'patrol' }, { from: 24.5, to: 99, act: 'absent' }] },
+  { id: 'edna', name: 'Señora Holloway', rain: 'leave', speed: 0.8,
+    spec: { skin: '#f2d2b8', hair: '#dcdcdc', hairStyle: 'bun', top: '#6a8ac0', topStyle: 'dress', outer: 'jacket', outerColor: '#9a6a8a', bottomStyle: 'skirt', legs: '#c8a890', shoes: '#4a3a30', acc: ['glasses'], portraitBg: '#2a2340' },
+    schedule: [{ from: 16, to: 18.6, act: 'sit', at: 'benchP2', dir: 'S' }, { from: 18.6, to: 19.2, act: 'leave', edge: 'edgeL2' }, { from: 19.2, to: 99, act: 'absent' }] },
+  { id: 'gus', name: 'Gus', home: 'hwDoor', rain: 'shelter', speed: 1.1,
+    spec: { skin: '#c88a60', hair: '#8a8a8a', hairStyle: 'bald', top: '#a83a2a', outer: 'apron', bottom: '#4a4a3a', shoes: '#3a2a1a', acc: ['beard'], beard: '#9a9a9a', portraitBg: '#2f2a1a' },
+    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusSpot', dir: 'SW', wanderR: 1.4 }, { from: 19, to: 19.4, act: 'inside', door: 'hwDoor' }, { from: 19.4, to: 19.8, act: 'leave', edge: 'edgeL1' }, { from: 19.8, to: 99, act: 'absent' }] },
+  { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
+    spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
+    schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
+  { id: 'danny', name: 'Danny', home: 'arcadeDoor', rain: 'inside', speed: 1.7,
+    spec: { skin: '#f0c8a0', hair: '#d8a040', hairStyle: 'short', top: '#28a0e0', topStyle: 'stripes', top2: '#f4f0e6', bottom: '#4a6aa0', shoes: '#e0e0e0', acc: ['glasses'], portraitBg: '#1a2a3a' },
+    schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 12, outMin: 10 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
+  { id: 'carla', name: 'Carla', rain: 'shelter', speed: 1.4,
+    spec: { skin: '#d8a880', hair: '#2a1810', hairStyle: 'long', top: '#ff6ab0', outer: 'jacket', outerColor: '#4a6aa0', bottom: '#1a1a24', shoes: '#f2f2f2', acc: ['walkman'], portraitBg: '#3a1a33' },
+    schedule: [{ from: 16.8, to: 18, act: 'wander', pts: ['dot4', 'benchS', 'arcade3', 'dot3'] }, { from: 18, to: 19.6, act: 'sit', at: 'tableA', dir: 'E' }, { from: 19.6, to: 20.1, act: 'leave', edge: 'edgeL1' }, { from: 20.1, to: 99, act: 'absent' }] },
+  { id: 'whit', name: 'Señor Whitaker', rain: null, speed: 0.9,
+    spec: { skin: '#e0c0a8', hair: '#c8c8c8', hairStyle: 'fedora', hatColor: '#5a4a3a', top: '#d8d0c0', outer: 'coat', outerColor: '#8a7a5a', bottom: '#3a3a3a', shoes: '#2a2020', portraitBg: '#2a2a2a' },
+    schedule: [{ from: 20, to: 22.6, act: 'stand', at: 'whit', dir: 'N', spawn: 'edgeR2' }, { from: 22.6, to: 23.2, act: 'leave', edge: 'edgeR2' }, { from: 23.2, to: 99, act: 'absent' }] },
+];
+
+// Generador de peatones con ropa de la época
+const SKINS = ['#f2d0b0', '#e8b890', '#c88a60', '#8a5a3a', '#f0c8a0', '#d8a07a', '#6a4028'];
+const HAIRS = ['#2a1810', '#4a2e1e', '#b98a56', '#d8a040', '#1a1010', '#8a3a1a', '#9a9a9a'];
+const TOPS = ['#e8792b', '#28a0e0', '#7a3ad8', '#2f8a6a', '#e0c040', '#c8283c', '#f4f0e6', '#ff6ab0', '#3a3a4a'];
+const BOTS = ['#2e4a7a', '#4a6aa0', '#3a3a3a', '#8a7050', '#1a1a24', '#c2a46a'];
+export function pedSpec(seed) {
+  const r = rng(seed);
+  const female = r() < 0.5, old = r() < 0.25;
+  return {
+    skin: pick(SKINS, r), hair: old ? '#c8c8c8' : pick(HAIRS, r),
+    hairStyle: female ? pick(['long', 'pony', 'curly', 'bun'], r) : pick(['short', 'short', 'curly', 'bald', 'messy'], r),
+    top: pick(TOPS, r), topStyle: r() < 0.3 ? 'stripes' : female && r() < 0.3 ? 'dress' : 'tee', top2: pick(TOPS, r),
+    outer: r() < 0.3 ? 'jacket' : null, outerColor: pick(['#4a6aa0', '#3a3a4a', '#8a5a3a', '#c8283c'], r),
+    bottom: pick(BOTS, r), bottomStyle: r() < 0.2 ? 'shorts' : 'pants', shoes: pick(['#f2f2f2', '#3a2a1a', '#141414'], r),
+    acc: [r() < 0.2 ? 'glasses' : null, r() < 0.12 ? 'walkman' : null, !female && r() < 0.2 ? 'mustache' : null].filter(Boolean),
+    legs: SKINS[0],
+  };
+}

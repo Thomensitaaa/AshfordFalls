@@ -1,0 +1,130 @@
+# Registro de decisiones de diseño
+
+Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La primera columna es la pregunta y la segunda, lo que se decidió.
+
+## Tanda 1 · Repositorio
+| Pregunta | Decisión |
+|---|---|
+| Nombre | `AshfordFalls` |
+| Visibilidad | Privado |
+| Idioma | Todo en español |
+| Licencia | Código MIT + historia y arte con todos los derechos reservados |
+
+## Tanda 2 · Visión
+| Pregunta | Decisión |
+|---|---|
+| Género | Mezcla de aventura de misterio con terror y aventura narrativa nostálgica |
+| Duración | Abierto, por capítulos |
+| Plataformas | Navegador de escritorio + mando (gamepad) |
+| Clasificación | +18, con alguna escena gore |
+
+## Tanda 3 · Protagonista
+| Pregunta | Decisión |
+|---|---|
+| Edad de Jason | 14 |
+| Por qué se mudaron | Problemas económicos + la madre se sintió «llamada» |
+| La madre y el misterio | Superviviente de 1962 (nombrada por Pip, no lo recuerda) |
+| Personalidad | Sarcástico pero noble |
+
+## Tanda 4 · Lore central
+| Pregunta | Decisión |
+|---|---|
+| Señorita Pip | Entidad que llega con el cometa cada 76 años y se alimenta de niños |
+| Embalse de 1934 | Se inundó para sellar algo; la sequía rompe el sello |
+| Niños de Fairhaven | Siguen vivos al otro lado **y** fue un crimen humano |
+| Por qué 1979 | Intento fallido de la secta de adelantar la llegada |
+
+## Tanda 5 · Criaturas
+| Pregunta | Decisión |
+|---|---|
+| Rezagados | Adultos que de niños fueron nombrados y volvieron vacíos |
+| Progresión | Luz → sonido → contraseñal, **y** armas improvisadas |
+| Otras amenazas | Los Ahogados del embalse + la secta humana |
+| Gore | Pocas escenas clave **y** en las capturas del jugador |
+
+## Tanda 6 · Mecánicas
+| Pregunta | Decisión |
+|---|---|
+| Captura | Mezcla: game over de noche, consecuencias en momentos de historia |
+| Medidor de miedo | Sí, visible |
+| Sistemas | Trabajo en el videoclub, relaciones, coleccionables, minijuegos |
+| Guardado | Solo al terminar cada día |
+
+## Tanda 7 · Personajes
+| Pregunta | Decisión |
+|---|---|
+| R.V. | Ray de joven |
+| Voz del teléfono | Uno de los niños de Fairhaven |
+| Secreto de Ray | Estuvo en El Túnel en 1979 |
+| 1962 | La secta probó la señal del Canal 9 |
+
+## Tanda 8 · Detalles de familia
+| Pregunta | Decisión |
+|---|---|
+| Iniciales R.V. | Raymond Vance Dalton |
+| Edades | Karen 32, Ray 22 (15 en 1979) |
+| Niño de la voz | **Jorge Thomen** |
+| Padre de Jason | Murió |
+
+## Tanda 9 · Huecos del lore
+| Pregunta | Decisión |
+|---|---|
+| Jorge Thomen | Octavo niño, borrado de los registros |
+| Nombre de la madre | Karen Dalton |
+| Niña de 1962 | Fueron dos niñas: una desapareció y Karen se salvó |
+| La secta | Los Vigilantes del Cometa (familias fundadoras, organizan la Feria) |
+
+## Tanda 10 · Estructura y tecnología
+| Pregunta | Decisión |
+|---|---|
+| Capítulos | 1 capítulo = 1 misterio |
+| Finales | Múltiples, según decisiones y relaciones |
+| Pandilla | Kevin, Danny, Carla, Whitaker y el agente Mercer |
+| Tecnología | Mantener JS + PixiJS sin compilar + GitHub Pages |
+
+## Tanda 11 · Reglas de Pip
+| Pregunta | Decisión |
+|---|---|
+| A quién nombra | Niños despiertos a las 3:33 |
+| Tras ser nombrado | Desaparece la noche siguiente (24 h para salvarlo) |
+| Inmunidad | La sangre Dalton «no sabe bien» |
+| Tommy Briggs | Rescatable en el Capítulo 1 |
+
+## Tanda 12 · Ajustes
+| Pregunta | Decisión |
+|---|---|
+| Texto final del Día 1 | Tommy falta a clase «por enfermo» (texto ya cambiado en `game.js`) |
+| Orden de capítulos | Canal 9 → Fairhaven → Embalse → Cometa |
+| Ahogados | Salen con la lluvia, se mueven por el agua y no cruzan suelo seco |
+| Efectos del miedo | Imagen distorsionada, alucinaciones, controles torpes, diálogos distintos |
+
+## Tanda 13 · La secta y el pasado
+| Pregunta | Decisión |
+|---|---|
+| Vigilantes entre los vecinos | Dot, Gus y la señora Holloway |
+| Líder en 1979 | El director del Museo |
+| 1910 | Pip llegó y se llevó a 13 niños; en 1934 un Dalton dirigió la inundación |
+| Jorge Thomen | Sigue atrapado con 11 años; rescatarlo es un final posible |
+
+## Tanda 14 · Pixel art
+| Pregunta | Decisión |
+|---|---|
+| Escala | Baldosa de 24 × 12 px; personajes de 16 × 24 px |
+| Consistencia | Paleta cerrada de ~32 colores, contorno de 1 px, luz desde arriba a la izquierda, sin escalados ni rotaciones |
+| Cuándo | Documentarlo ahora y migrar después |
+
+## Tanda 15 · Cambio de personaje e inventario
+| Pregunta | Decisión |
+|---|---|
+| Personajes jugables | Jason + la pandilla (Kevin, Danny, Carla), independientes; según la misión van juntos o por separado |
+| Cómo se cambia | Rueda + cámara aérea; cada uno sigue su rutina cuando no lo controlas |
+| Inventario | Propio de cada personaje + expediente compartido de documentos |
+| Añadidos | Mochila en cuadrícula, objetos equipables, combinar objetos, dinero y tienda |
+
+## Tanda 16 · Habilidades
+| Personaje | Habilidad |
+|---|---|
+| Jason | Ver la señal (inmune a Pip, ve rastros de la señal) |
+| Kevin | Escalar y colarse |
+| Danny | Inventor (combina y repara objetos) |
+| Carla | Enciclopedia (lee documentos y descifra pistas) |

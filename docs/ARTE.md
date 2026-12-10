@@ -1,0 +1,53 @@
+# Guía de estilo · Pixel art
+
+Objetivo: que **todo** el pixel art de Ashford Falls (mapa, edificios, props, personajes, interfaz y efectos) parezca hecho por la misma mano.
+
+## Escala (canon)
+
+| Elemento | Tamaño |
+|---|---|
+| **Baldosa isométrica** | **24 × 12 px** (proyección 2:1) |
+| **Personaje (frame)** | **16 × 24 px** |
+| Planta de edificio | Múltiplos de la baldosa (24 × 12) |
+| Altura de un piso | 24 px |
+| Props pequeños (papelera, boca de incendios) | Máx. 1 baldosa de base, ≤ 16 px de alto |
+
+> ⚠️ **Estado actual del código**: el Día 1 todavía usa baldosas de **32 × 16** (`src/iso.js`) y personajes de **20 × 32** (`src/art/characters.js`). La migración a 24 × 12 / 16 × 24 es la **primera tarea de arte** (ver `PENDIENTE.md`).
+
+## Reglas de consistencia
+
+1. **Paleta cerrada de ~32 colores.** Todos los sprites, fondos e interfaz usan solo colores de la paleta. Nada de colores sueltos en el código: todo sale de un único archivo (`src/art/palette.js`, por crear).
+2. **Contorno oscuro de 1 px** en personajes, props y edificios, siempre del mismo color de la paleta (morado muy oscuro, no negro puro).
+3. **Luz siempre desde arriba a la izquierda.** Caras iluminadas: superior e izquierda. Caras en sombra: derecha. Lo mismo para edificios, props y personajes.
+4. **Sin escalados ni rotaciones.** Píxeles siempre enteros. El zoom de cámara solo en múltiplos enteros (×2, ×3, ×4). Nada de sprites estirados, girados ni con subpíxeles (la lluvia y las partículas también siguen esta regla).
+5. **Filtro NEAREST** siempre (ya activo en `render.js`).
+6. Las luces dinámicas y la niebla son la única excepción a la paleta: tiñen la imagen, pero no añaden sprites con colores nuevos.
+
+## Paleta base (propuesta, 32 colores)
+
+Mantiene los colores de la interfaz actual (rosa neón `#ff4fb0`, cian `#28e0ff`, dorado `#ffd35a`, noche violeta).
+
+```
+Oscuros / contorno : #0a0614 #1a1020 #2a1a3a #3a2a4a
+Noche / violetas   : #4a2a6a #5a2a7a #7a3ad8 #9a6ab8
+Neón               : #ff4fb0 #ff6ab0 #28e0ff #9adf6a
+Cálidos            : #ffd35a #e8792b #c8502a #c8283c
+Pieles             : #f2d2b8 #f1c7a0 #d8a07a #c88a60 #8a5a3a #6a4028
+Madera / tierra    : #8a5a3a #5a3a2a #c2a46a
+Azules / ropa      : #2e4a7a #4a6aa0 #7a9ac8 #1f2a55
+Grises / claros    : #3a3a4a #8a8a8a #dcdcdc #f4ecdc
+```
+
+*(Hay que cerrarla en 32 exactos al hacer la migración; los colores de los PNJ actuales se ajustarán al más cercano.)*
+
+## Personajes
+
+- 5 vistas pintadas (S, SE, E, NE, N); las otras 3 son reflejos horizontales.
+- Animaciones: andar de 4 frames y estar quieto de 2 frames; sentarse y correr.
+- Retratos de diálogo: escala ×2 del sprite con fondo de color propio (ya existe `portraitBg`).
+
+## Criaturas
+
+- **Rezagado**: rompe la escala a propósito: **16 × 40 px**, más alto que cualquier humano. Mismo contorno y paleta.
+- **Ahogados**: tonos verdosos y apagados dentro de la paleta, con brillo húmedo de 1 px.
+- **Señorita Pip**: solo aparece en pantalla de TV (estética de emisión, scanlines). Es el único sprite «de vídeo».

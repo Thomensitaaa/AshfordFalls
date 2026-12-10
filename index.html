@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashford Falls</title>
+<meta name="claude:search" content="Ashford Falls es un videojuego de aventura, misterio y terror ambientado en un pueblo estadounidense en abril de 1986, con pixel art isométrico. El jugador controla a Jason, un chaval recién llegado que trabaja en un videoclub, explora una calle llena de vecinos con rutinas, habla con ellos, encuentra documentos y vive un suceso extraño a las 3:33. Tiene ciclo de día y noche, lluvia, niebla, luces dinámicas y música de sintetizador generada en tiempo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pueblo ochentero, nostalgia cálida que se vuelve inquietante
+   IDEA: una cinta VHS de videoclub: neón, carátulas, estática
+   PICTURE: el propio juego a pantalla completa
+   COLOUR and TYPE: noche violeta, rosa neón y cian; VT323 para texto, Press Start 2P para títulos
+   LAYOUT: lienzo completo con HUD en las esquinas y diálogos abajo */
+:root{color-scheme:dark;--ink:#f4ecdc;--pink:#ff4fb0;--cyan:#28e0ff;--gold:#ffd35a;--panel:rgba(18,10,34,.88);--edge:#5a2a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#06050b;color:var(--ink);overflow:hidden;font:22px/1.15 'VT323',monospace;-webkit-font-smoothing:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#game,#game canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.px{font-family:'Press Start 2P',monospace}
+.panel-ui{background:var(--panel);border:2px solid var(--edge);box-shadow:0 0 0 2px #0a0614,4px 4px 0 #0a0614;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#clock{position:absolute;left:12px;top:12px;padding:6px 12px 8px;min-width:230px}
+#clk-day{font-size:17px;opacity:.75}
+#clk-time{font:20px 'Press Start 2P',monospace;color:var(--gold);margin:6px 0 4px;text-shadow:2px 2px 0 #3a1a00}
+#clk-w{font-size:18px;color:var(--cyan)}
+#quest{position:absolute;right:12px;top:12px;max-width:min(380px,46vw);padding:8px 14px 10px}
+#qtitle{font:11px 'Press Start 2P',monospace;color:var(--pink);margin-bottom:6px;letter-spacing:.5px}
+#qlist{margin:0;padding:0;list-style:none}
+#qlist li{padding:2px 0 2px 16px;position:relative;font-size:20px}
+#qlist li::before{content:'';position:absolute;left:2px;top:9px;width:7px;height:7px;background:var(--gold)}
+#quest.pulse{animation:pulse .7s steps(4)}
+@keyframes pulse{0%{transform:translateX(-8px);border-color:var(--gold)}100%{transform:none}}
+#prompt{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);padding:6px 14px;opacity:0;transition:opacity .15s;white-space:nowrap}
+#prompt.show{opacity:1}
+#prompt b{display:inline-block;background:var(--gold);color:#1a0a20;padding:0 7px;margin-right:6px;border-radius:2px}
+#toasts{position:absolute;left:12px;top:118px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.toast{background:var(--panel);border-left:4px solid var(--cyan);padding:4px 12px;font-size:19px;animation:tin .25s steps(3);max-width:min(460px,80vw)}
+.toast.quest{border-color:var(--gold)}.toast.doc{border-color:#9adf6a}.toast.note{border-color:#ff3a3a;color:#ffd0d0}.toast.col{border-color:var(--pink)}.toast.help{border-color:#fff;opacity:.9}
+.toast.out{opacity:0;transform:translateX(-12px);transition:all .5s}
+@keyframes tin{from{transform:translateX(-20px);opacity:0}}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:4}
+.bubble{position:absolute;left:0;top:0;background:#fffbe8;color:#1a1020;font-size:18px;padding:3px 9px;border:2px solid #1a1020;border-radius:3px;max-width:240px;text-align:center;box-shadow:2px 2px 0 rgba(0,0,0,.35);margin-top:-6px}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top-color:#1a1020}
+@media (max-width:640px){#quest{top:auto;bottom:80px;right:8px;max-width:60vw}#clock{min-width:0}#clk-day{display:none}}
+</style>
+<div id="hud" style="display:none">
+  <div id="clock" class="panel-ui"><div id="clk-day"></div><div id="clk-time">16:00</div><div id="clk-w"></div></div>
+  <div id="quest" class="panel-ui"><div id="qtitle">Primer turno</div><ul id="qlist"></ul></div>
+  <div id="toasts"></div>
+  <div id="prompt" class="panel-ui"></div>
+</div>
+<div id="bubbles"></div>
+
+<style>
+#dlg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(860px,94vw);display:flex;gap:14px;padding:12px;z-index:8}
+#dlg[hidden]{display:none}
+#dlg-face{width:96px;height:96px;flex:none;image-rendering:pixelated;border:2px solid var(--edge);background:#2a1f3d}
+.dlg-body{flex:1;position:relative;min-height:96px}
+#dlg-name{font:12px 'Press Start 2P',monospace;color:var(--pink);margin:2px 0 8px}
+#dlg.narr #dlg-name{display:none}
+#dlg.narr #dlg-text{font-style:italic;color:#d8d0f0}
+#dlg-text{font-size:24px;line-height:1.2;white-space:pre-wrap}
+#dlg-choices{list-style:none;margin:8px 0 0;padding:0}
+#dlg-choices li{padding:2px 8px;cursor:pointer;font-size:22px;border-left:3px solid transparent}
+#dlg-choices li.sel{background:rgba(255,79,176,.18);border-left-color:var(--pink);color:#fff}
+#dlg-choices li.sel::before{content:'▶ ';color:var(--gold)}
+#dlg-next{position:absolute;right:4px;bottom:0;color:var(--gold);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<div id="dlg" class="panel-ui" hidden><canvas id="dlg-face" width="96" height="96"></canvas><div class="dlg-body"><div id="dlg-name"></div><div id="dlg-text"></div><ul id="dlg-choices"></ul><div id="dlg-next">▼</div></div></div>
+
+<style>
+#inv,#menu{position:fixed;inset:0;display:grid;place-items:center;background:rgba(6,4,14,.6);z-index:9}
+#inv[hidden],#menu[hidden]{display:none}
+#inv .panel,#menu .panel{background:var(--panel);border:2px solid var(--edge);box-shadow:0 0 0 2px #0a0614,6px 6px 0 #0a0614;padding:16px 18px}
+#inv .panel{width:min(760px,94vw);max-height:84vh;display:flex;flex-direction:column}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:inherit;font-size:20px;background:#1a0f30;color:var(--ink);border:2px solid var(--edge);padding:4px 12px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--pink);color:#1a0a20;border-color:#fff}
+#inv .body{overflow:auto;display:grid;gap:8px}
+.card{background:#1d1238;border:1px solid #3a2a5a;padding:8px 12px;display:grid;gap:2px}
+.card b{color:var(--gold);font-weight:normal}
+.card span{opacity:.9}
+.card.doc summary{cursor:pointer;list-style:none}
+.card.doc summary::before{content:'▸ ';color:var(--cyan)}
+.card.doc[open] summary::before{content:'▾ '}
+.card pre{white-space:pre-wrap;font:inherit;font-size:20px;background:#f2ead2;color:#2a1a10;padding:10px 12px;margin:8px 0 0}
+.card.note{border-color:#7a2a2a;background:#2a1018}.card.note em{color:#ff8a8a;font-style:normal}
+.empty{opacity:.7;font-size:20px}
+.sub{margin:0 0 8px;color:var(--cyan)}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.st{background:#1d1238;border:2px dashed #3a2a5a;padding:10px;text-align:center;display:grid;gap:6px;place-items:center}
+.st i{width:48px;height:48px;background:#2a2050;border-radius:50%}
+.st.got{border-style:solid;border-color:var(--pink)}
+.st.got i{background:radial-gradient(circle at 65% 35%,#fff 0 18%,#9fd0ff 19% 30%,transparent 31%),linear-gradient(135deg,transparent 40%,#5fa0d8 41% 46%,transparent 47%),#141432}
+.hint{margin-top:10px;opacity:.6;font-size:17px}
+#menu .panel{min-width:min(420px,92vw)}
+#menu h2{font:13px 'Press Start 2P',monospace;color:var(--pink);margin:0 0 12px}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{padding:5px 10px;cursor:pointer;font-size:23px;border-left:3px solid transparent}
+#menu li.sel{background:rgba(40,224,255,.14);border-left-color:var(--cyan)}
+#menu li.sel::before{content:'▶ ';color:var(--gold)}
+#menu li.info{cursor:default;opacity:.6;font-size:19px}
+#menu.title{background:none;place-items:end center;padding-bottom:9vh}
+#menu.title .panel{background:rgba(10,6,22,.78)}
+#menu.title h2{display:none}
+</style>
+<div id="inv" hidden></div>
+<div id="menu" hidden></div>
+
+<style>
+#title{position:fixed;inset:0;z-index:7;pointer-events:none;display:grid;justify-items:center;align-content:start;padding-top:10vh;transition:opacity .8s}
+#title.gone{opacity:0}
+#title h1{margin:0;font:clamp(26px,6vw,64px)/1 'Press Start 2P',monospace;letter-spacing:2px;text-align:center;
+  background:linear-gradient(180deg,#fff 0%,#ffe9a8 30%,#ff8a3a 52%,#c8287a 53%,#ff4fb0 75%,#ffd0f0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(3px 3px 0 #2a0a3a) drop-shadow(0 0 18px rgba(255,79,176,.55))}
+#title p{margin:16px 0 0;font:clamp(10px,1.6vw,15px) 'Press Start 2P',monospace;color:var(--cyan);text-shadow:2px 2px 0 #0a0614;letter-spacing:3px}
+#title .credit{position:fixed;left:12px;bottom:10px;font:18px 'VT323',monospace;letter-spacing:0;color:#d8d0f0;opacity:.7}
+#tv{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(0,0,0,.55)}
+#tv[hidden]{display:none}
+#tv .set{position:relative;padding:22px 22px 54px;background:#2a221e;border-radius:18px;box-shadow:inset 0 0 0 4px #4a3a30,0 10px 40px #000}
+#tv-c{width:min(640px,86vw);aspect-ratio:4/3;image-rendering:pixelated;border-radius:14px;display:block;filter:contrast(1.2) brightness(1.1)}
+#tv-cap{position:absolute;left:22px;right:22px;bottom:12px;text-align:center;font:clamp(10px,1.5vw,14px)/1.4 'Press Start 2P',monospace;color:#f4f4f4;text-shadow:2px 2px 0 #000;min-height:34px}
+#fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;z-index:11}
+#card{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:12;pointer-events:none;padding:20px}
+#card[hidden]{display:none}
+#card h1{font:clamp(24px,5vw,52px) 'Press Start 2P',monospace;color:var(--gold);margin:0 0 18px;text-shadow:3px 3px 0 #3a1000}
+#card h2{font:clamp(20px,4vw,40px) 'Press Start 2P',monospace;color:var(--pink);margin:0 0 18px}
+#card p{font-size:26px;margin:6px auto;max-width:640px}
+#card p.small{font-size:20px;opacity:.75}
+#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#06050b;z-index:20;font:14px 'Press Start 2P',monospace;color:var(--pink);transition:opacity .6s}
+#boot.gone{opacity:0;pointer-events:none}
+#boot.err{color:#ffb0b0;font:22px 'VT323',monospace}
+#boot .small{font-size:18px;opacity:.7}
+</style>
+<div id="title" class="gone"><h1>ASHFORD<br>FALLS</h1><p>ABRIL DE 1986</p><span class="credit">Primer hito · Día 1</span></div>
+<div id="tv" hidden><div class="set"><canvas id="tv-c" width="160" height="120"></canvas><div id="tv-cap"></div></div></div>
+<div id="card" hidden></div>
+<div id="fade"></div>
+<div id="boot">CARGANDO CINTA…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

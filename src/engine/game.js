@@ -1,0 +1,573 @@
+// ===== Juego: bucle principal, estado, interacción, historia y guardado =====
+import { Renderer } from './render.js';
+import { World } from './world.js';
+import { Input } from './input.js';
+import { Audio } from './audio.js';
+import { UI, esc } from './ui.js';
+import { Clock, Weather, environment } from './weather.js';
+import { Character, NPC, Car } from './entities.js';
+import { buildCharacter, shadowTexture, buildRezagado } from '../art/characters.js';
+import { SCENES } from '../data/scenes.js';
+import { JASON, NPCS, pedSpec } from '../data/npcs.js';
+import * as STORY from '../data/story.js';
+import { toS, tileDirFromInput, dirFromTile, DIR_VEC } from '../iso.js';
+import { clamp, lerp, dist, wait, pick, pixelText } from '../util.js';
+
+const SAVE_KEY = 'ashfordfalls.save.v1';
+const PED_NAMES = ['Vecino', 'Vecina', 'Señor Kowalski', 'Señora Pratt', 'Estudiante', 'Repartidor', 'Señor Lee', 'Señora Ortiz', 'Cartero'];
+
+export class Game {
+  constructor(host) {
+    this.R = new Renderer(host);
+    this.world = new World(this.R);
+    this.input = new Input(); this.audio = new Audio(); this.ui = new UI(this);
+    this.clock = new Clock(); this.weather = new Weather();
+    this.data = STORY; this.mode = 'title'; this.env = { night: 0, dayF: 1 }; this.locked = false; this.userZoom = null;
+    this.shadowTex = shadowTexture();
+    this.player = new Character('jason', buildCharacter(JASON.spec), this.shadowTex);
+    this.portraits = { jason: this.player.art.portrait };
+    this.pedArts = Array.from({ length: 10 }, (_, i) => buildCharacter(pedSpec(1000 + i * 37)));
+    this.rezTex = buildRezagado();
+    this.npcDefs = NPCS;
+    this.resetState();
+    this.cars = []; this.carT = 5; this.pedT = 2; this.chatT = 3; this.ringT = 0; this.pedN = 0;
+    this.clock.t = 20.4 * 60;
+    this.loadScene('street', 20, 9, 'S');
+    this.R.app.ticker.add(() => this.update(Math.min(this.R.app.ticker.deltaMS / 1000, 0.05)));
+  }
+  resetState() {
+    this.st = { flags: {}, power: true, lightsOn: true, tvOn: false, blackout: false, rayGone: false, phoneRinging: false, mem: {}, rel: {}, terror: 0, terrorTarget: 0, terrorMusic: false, lightOverride: {}, free: false };
+    this.inv = { items: [], docs: [], col: [], notes: [] };
+    this.qs = {}; this.sides = {};
+    if (this.npcs) for (const n of this.npcs) this.detachNPC(n);
+    this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, buildCharacter(d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
+    if (this.rez) { this.rez.view.destroy(); this.rez = null; }
+    this.clock = new Clock(); this.weather = new Weather();
+    const g = this;
+    this.q = {
+      active: id => g.qs[id] === 'active', isDone: id => g.qs[id] === 'done',
+      activate(id) { if (g.qs[id] !== 'active') { g.qs[id] = 'active'; g.audio.play('quest'); g.ui.toast('Nuevo objetivo: ' + g.questText(id), 'quest'); } },
+      done(id) { g.qs[id] = 'done'; },
+      refresh() { g._qdirty = true; },
+    };
+  }
+  sceneDef(id) { return SCENES[id]; }
+  get sceneId() { return this.scene.id; }
+  questText(id) { const t = STORY.QUESTS[id]; return typeof t === 'function' ? t(this) : t; }
+
+  // ------------------------------------------------------------ escenas
+  loadScene(id, x, y, dir) {
+    this.scene = SCENES[id];
+    this.world.load(this.scene);
+    for (const c of this.cars) c.destroy(); this.cars = [];
+    if (!this.player.view.parent) this.R.worldObj.addChild(this.player.view);
+    this.player.x = x; this.player.y = y; this.player.dir = dir || 'S'; this.player.setPose('idle');
+    for (const n of this.npcs) { if (n.scene === id) n.snap(); else this.detachNPC(n); }
+    this.npcs = this.npcs.filter(n => !n.def.ped);
+    if (this.rez) this.rez.view.visible = id === 'street';
+    this.ui.clearBubbles();
+    this.snapCamera();
+  }
+  attachNPC(n) { if (n.scene === this.sceneId && !n.view.parent) this.R.worldObj.addChild(n.view); }
+  detachNPC(n) { if (n.view.parent) n.view.parent.removeChild(n.view); }
+  async goScene(id, x, y, dir) {
+    this.locked = true; this.audio.play('door');
+    await this.ui.fade(1, 320);
+    this.loadScene(id, x, y, dir);
+    await this.ui.fade(0, 380);
+    this.locked = false;
+    this.onEnter(id);
+  }
+  zoomDefault() { return clamp(Math.round(this.R.H / 250), 2, 5); }
+  camBounds() {
+    const b = this.scene.bounds, top = this.scene.outdoor ? 120 : 84;
+    return { x0: 16 * (b.x0 - b.y1) - 24, x1: 16 * (b.x1 - b.y0) + 24, y0: 8 * (b.x0 + b.y0) - top, y1: 8 * (b.x1 + b.y1) + 24 };
+  }
+  camTarget() {
+    if (this.mode === 'title') { const t = this.R.time * 0.6; return toS(8 + (Math.sin(t * 0.08) * 0.5 + 0.5) * 24, 9, 30); }
+    return toS(this.player.x, this.player.y, 18);
+  }
+  clampCam() {
+    const c = this.R.cam, B = this.camBounds(), hw = this.R.W / 2 / c.z, hh = this.R.H / 2 / c.z;
+    c.x = B.x1 - B.x0 < hw * 2 ? (B.x0 + B.x1) / 2 : clamp(c.x, B.x0 + hw, B.x1 - hw);
+    c.y = B.y1 - B.y0 < hh * 2 ? (B.y0 + B.y1) / 2 : clamp(c.y, B.y0 + hh, B.y1 - hh);
+  }
+  snapCamera() { const c = this.R.cam; c.z = this.userZoom || this.zoomDefault(); [c.x, c.y] = this.camTarget(); this.clampCam(); }
+
+  // ------------------------------------------------------------ utilidades de historia
+  mem(id) { return this.st.mem[id] || (this.st.mem[id] = { talks: 0 }); }
+  rel(id, d) { this.st.rel[id] = (this.st.rel[id] || 0) + d; }
+  has(id) { return this.inv.items.includes(id); }
+  give(id, silent) { if (!this.has(id)) this.inv.items.push(id); if (!silent) { this.audio.play('pickup'); this.ui.toast('Objeto: ' + STORY.ITEMS[id].name); } }
+  take(id) { this.inv.items = this.inv.items.filter(i => i !== id); }
+  addDoc(id) { if (this.inv.docs.includes(id)) return; this.inv.docs.push(id); this.audio.play('pickup'); this.ui.toast('Nuevo documento: ' + STORY.DOCS[id].title + ' (I para leer)', 'doc'); }
+  addSticker(id) { if (this.inv.col.includes(id)) return; this.inv.col.push(id); this.audio.play('pickup'); this.ui.toast(`Pegatina del cometa (${this.inv.col.length}/${STORY.STICKERS.length})`, 'col'); }
+  addNote(id) { if (this.inv.notes.includes(id)) return; this.inv.notes.push(id); this.audio.play('sting'); this.ui.toast('Nueva entrada en el Cuaderno de criaturas', 'note'); }
+  side(id, step) { const prev = this.sides[id]; if (prev === step) return; this.sides[id] = step; const S = STORY.SIDE[id]; if (!prev) { this.audio.play('quest'); this.ui.toast('Misión secundaria: ' + S.title, 'quest'); } else if (step === 'done') { this.audio.play('quest'); this.ui.toast('Completada: ' + S.title, 'quest'); } }
+  sideStep(id) { return this.sides[id]; }
+  npc(id) { return this.npcs.find(n => n.id === id); }
+  async say(who, text, opt = {}) {
+    let name = who, portrait = null;
+    if (who === 'jason') { name = 'Jason'; portrait = this.portraits.jason; }
+    else if (who && this.npc(who)) { name = this.npc(who).def.name; portrait = this.portraits[who]; }
+    this.input.pressed.clear();
+    return this.ui.say(name, text, { portrait, ...opt });
+  }
+  ask(who, text, choices) { return this.say(who, text, { choices }); }
+  checkCierre() {
+    if (this.q.isDone('cintas') && this.q.isDone('entregar') && !this.q.active('cierre') && !this.q.isDone('cierre')) {
+      this.q.activate('cierre');
+      const r = this.npc('ray'); if (r.state === 'out' && r.scene === this.sceneId) this.ui.bubble(r, '¡Buen trabajo, chaval! Tómate un respiro.', 3);
+    }
+  }
+
+  // ------------------------------------------------------------ partida
+  async newGame() {
+    this.ui.closeMenu(); document.getElementById('title').classList.add('gone');
+    this._titleShown = true; this.mode = 'play'; this.locked = true;
+    this.audio.start();
+    await this.ui.fade(1, 500);
+    this.resetState(); this.mode = 'play'; this.locked = true;
+    this.clock.t = 16 * 60; this.clock.cap = 21.8 * 60;
+    this.loadScene('street', ...SCENES.street.points.start, 'SE');
+    this.ui.hud(false);
+    await this.ui.card('<h1>Ashford Falls</h1><p>Oregón · jueves, 3 de abril de 1986</p>', 2600);
+    this.ui.hideCard(); this.ui.hud(true);
+    await this.ui.fade(0, 1200);
+    await this.say('jason', 'Primer día de trabajo en el videoclub del tío Ray.');
+    await this.say('jason', 'Rewind Video, a mitad de calle. Si llego tarde el primer día, mamá me mata.');
+    this.q.activate('llegar');
+    this.ui.toast(this.input.usingPad ? 'Stick: mover · B: correr · A: interactuar · Y: inventario · Start: menú' : 'WASD/flechas: mover · Shift: correr · E: interactuar · I: inventario · Esc: menú · +/−: zoom', 'help');
+    this.locked = false;
+  }
+  onEnter(id) {
+    if (id === 'video' && this.q.active('llegar')) {
+      this.q.done('llegar'); this.q.activate('hablarRay');
+      const r = this.npc('ray'); if (r.state === 'out') this.ui.bubble(r, '¡Jason! Ven aquí, chaval.', 3);
+    }
+    if (id === 'street' && this.st.flags.event333 && !this.st.flags.nightStreet) this.startNightStreet();
+    if (id === 'video' && this.q.active('que') && this.st.flags.nightStreet) { this.q.done('que'); this.q.activate('volver'); }
+    if (id === 'video' && this.q.active('volver')) this.say('jason', 'Cerrado. Con llave. Dos veces. Ahora… al sofá.');
+  }
+  save() {
+    if (this.locked) { this.ui.toast('Ahora no se puede guardar'); return; }
+    const p = this.player;
+    const data = { v: 1, scene: this.sceneId, p: [p.x, p.y, p.dir], t: this.clock.t, day: this.clock.day, cap: this.clock.cap, wmode: this.weather.mode, wet: this.weather.wet, st: { ...this.st, rez: undefined }, inv: this.inv, qs: this.qs, sides: this.sides, rezAlive: !!this.rez, when: Date.now() };
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); this.ui.toast('Partida guardada'); this.audio.play('confirm'); } catch (e) { this.ui.toast('No se ha podido guardar en este navegador'); }
+  }
+  hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch (e) { return false; } }
+  async load() {
+    let d; try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { d = null; }
+    if (!d) { this.ui.toast('No hay partida guardada'); return; }
+    this.ui.closeMenu(); document.getElementById('title').classList.add('gone'); this.audio.start();
+    this._titleShown = true; this.mode = 'play';
+    await this.ui.fade(1, 400);
+    this.resetState(); this.mode = 'play';
+    Object.assign(this.st, d.st); this.inv = d.inv; this.qs = d.qs; this.sides = d.sides || {};
+    this.clock.t = d.t; this.clock.day = d.day || 1; this.clock.cap = d.cap ?? null; this.weather.mode = d.wmode || 'auto'; this.weather.wet = d.wet || 0;
+    if (this.st.rayGone) this.npc('ray').def.override = { act: 'absent', key: 'gone' };
+    this.loadScene(d.scene, d.p[0], d.p[1], d.p[2]);
+    if (this.st.flags.nightStreet && d.rezAlive && !this.st.flags.dayOver) this.spawnRez();
+    this.ui.hud(true); this.ui.hideCard();
+    await this.ui.fade(0, 500);
+    this.ui.toast('Partida cargada');
+  }
+  openPause() {
+    const g = this, speeds = [1, 4, 10], modes = ['auto', 'clear', 'rain', 'storm', 'fog'], mName = { auto: 'Automático (guion)', clear: 'Despejado', rain: 'Lluvia', storm: 'Tormenta', fog: 'Niebla' };
+    this.ui.openMenu([
+      { label: 'Continuar', fn: () => g.ui.closeMenu() },
+      { label: 'Guardar partida', fn: () => { g.save(); } },
+      { label: 'Cargar partida', fn: () => g.load() },
+      { label: 'Inventario y documentos', fn: () => { g.ui.closeMenu(); g.ui.toggleInv(true); } },
+      { label: () => 'Clima: ' + mName[g.weather.mode], fn: () => { g.weather.mode = modes[(modes.indexOf(g.weather.mode) + 1) % modes.length]; } },
+      { label: () => 'Velocidad del tiempo: x' + g.clock.speed, fn: () => { g.clock.speed = speeds[(speeds.indexOf(g.clock.speed) + 1) % speeds.length]; } },
+      { label: () => 'Adelantar 1 hora (' + g.clock.label + ')', fn: () => { const cap = g.clock.cap; g.clock.cap = null; g.clock.t = cap ? Math.min(g.clock.t + 60, cap) : g.clock.t + 60; g.clock.cap = cap; } },
+      { label: () => 'Música: ' + Math.round(g.audio.vol.music * 100) + '%', fn: () => { g.audio.vol.music = g.audio.vol.music >= 0.8 ? 0 : g.audio.vol.music + 0.2; if (g.audio.ready) g.audio.music.gain.value = g.audio.vol.music; } },
+      { label: 'Volver al título', fn: () => g.toTitle() },
+    ], 'Pausa · ' + this.clock.label);
+  }
+  showTitle() {
+    const g = this;
+    document.getElementById('title').classList.remove('gone'); this.ui.hud(false);
+    const items = [{ label: 'Nueva partida', fn: () => g.newGame() }];
+    if (this.hasSave()) items.push({ label: 'Continuar partida guardada', fn: () => g.load() });
+    items.push({ label: this.input.usingPad ? 'Controles: stick, A, B, Y, Start' : 'Controles: WASD · Shift · E · I · Esc', info: true });
+    this.ui.openMenu(items, '');
+    this.ui.el.menu.classList.add('title');
+  }
+  async toTitle() {
+    this.ui.closeMenu(); await this.ui.fade(1, 400);
+    this.resetState(); this.mode = 'title'; this.locked = false;
+    this.clock.t = 20.4 * 60; this.loadScene('street', 20, 9, 'S');
+    this.ui.hideCard(); this.showTitle(); await this.ui.fade(0, 600);
+  }
+
+  // ------------------------------------------------------------ secuencias del Día 1
+  async closingScene() {
+    this.locked = true;
+    await this.ui.fade(1, 700);
+    if (this.clock.hourAbs < 22) this.clock.t = 22 * 60;
+    this.clock.cap = null;
+    const ray = this.npc('ray');
+    ray.def.override = { act: 'stand', at: 'rayCounter', dir: 'E', key: 'rayClose' }; ray.actKey = null; ray.x = 1.15; ray.y = 6.4; ray.path = null;
+    this.player.x = 3.7; this.player.y = 6.5; this.player.dir = 'W';
+    this.snapCamera();
+    await this.ui.fade(0, 600);
+    const R = t => this.say('ray', t);
+    await R('Bueno, yo me largo, que mañana abro temprano.');
+    await R('Apaga las luces, rebobina las cintas de la trastienda y cierra por dentro. Si se te hace tarde, duerme en el sofá. Ya se lo he dicho a tu madre.');
+    await this.say('jason', '¿Me dejas solo en la tienda? ¿De noche?');
+    await R('Es Ashford Falls, Jason. Aquí nunca pasa nada.');
+    this.give('llaves');
+    ray.def.override = { act: 'stand', at: 'rayDoor', dir: 'S', key: 'rayLeaving' }; ray.actKey = null;
+    for (let i = 0; i < 120 && dist(ray.x, ray.y, 6.5, 9.4) > 0.2; i++) await wait(50);
+    this.audio.play('door');
+    ray.def.override = { act: 'absent', key: 'gone' }; ray.hide('absent'); ray.actKey = 'gone';
+    this.st.rayGone = true;
+    this.q.done('cierre'); this.q.activate('luces'); this.q.activate('rebobinar');
+    this.locked = false;
+  }
+  async event333() {
+    this.locked = true; this.q.done('rebobinar'); this.st.flags.event333 = true;
+    await this.say(null, 'Jason mete la primera cinta en la rebobinadora. El zumbido es tan monótono que…');
+    await this.ui.fade(1, 1400);
+    this.clock.t = (24 + 3) * 60 + 31;
+    const p = this.player; p.x = 12.5; p.y = 3.62; p.dir = 'S'; p.setPose('sit'); p.sitting = true; this.snapCamera();
+    this.audio.setSong('silence');
+    this.ui.hud(false);
+    await this.ui.card('<h2>3:31</h2>', 1800); this.ui.hideCard();
+    await this.ui.fade(0, 1500); this.ui.hud(true);
+    await wait(1800);
+    this.st.tvOn = true; this.audio.play('static', { dur: 1.5, vol: 0.45 }); this.weather.flash = 0.6; this.st.terrorTarget = 0.25; this.st.terrorMusic = true;
+    p.sitting = false; p.setPose('idle'); p.dir = 'N';
+    await wait(700);
+    await this.say('jason', '¿Qué…? La tele estaba apagada. Y el vídeo… está grabando.');
+    await this.broadcast();
+    this.st.tvOn = false; this.st.power = false; this.st.lightOverride = { exitSign: 1 }; this.audio.play('sting'); this.st.terrorTarget = 0.35;
+    await wait(1200);
+    await this.say('jason', 'Vale. Vale. Seguro que es una broma de alguien… ¿verdad?');
+    await this.say(null, 'El vídeo escupe la cinta. La etiqueta, escrita a mano: "CANAL 9 — 3:33". Jason no la había visto nunca.');
+    this.give('cinta333');
+    this.st.terrorTarget = 0.15;
+    await wait(400);
+    this.st.phoneRinging = true; this.audio.play('ring');
+    await this.say(null, 'Fuera, en la calle, empieza a sonar un teléfono.');
+    this.q.activate('que');
+    this.locked = false;
+  }
+  async broadcast() {
+    const tv = this.ui.el.tv, cv = document.getElementById('tv-c'), cap = document.getElementById('tv-cap'), x = cv.getContext('2d');
+    tv.hidden = false; let alive = true, glitch = 0, t0 = performance.now();
+    const draw = () => {
+      if (!alive) return;
+      const t = (performance.now() - t0) / 1000;
+      drawPip(x, t, glitch);
+      requestAnimationFrame(draw);
+    };
+    draw();
+    for (const [i, line] of STORY.BROADCAST.entries()) {
+      cap.textContent = '';
+      if (i === 4) { glitch = 1; this.audio.play('whisper'); this.st.terrorTarget = 0.7; }
+      for (let k = 0; k < line.length; k++) { cap.textContent = line.slice(0, k + 1); if (k % 3 === 0) this.audio.play('blip', { pitch: -260 - glitch * 120 }); await wait(i === 4 ? 85 : 42); }
+      await wait(i === 4 ? 1400 : 900);
+      if (i === 5) glitch = 2;
+    }
+    this.audio.play('static', { dur: 0.6, vol: 0.5 }); await wait(500);
+    alive = false; tv.hidden = true; this.st.terrorTarget = 0.3;
+  }
+  startNightStreet() {
+    this.st.flags.nightStreet = true; this.st.blackout = true; this.st.power = false;
+    this.st.lightOverride = { lamp35: 1, phone: 1 };
+    this.spawnRez();
+  }
+  spawnRez() {
+    const s = new PIXI.Sprite(this.rezTex[0]); s.anchor.set(0.5, 0.97);
+    const c = new PIXI.Container(); c.__entity = true; c.addChild(s); this.R.worldObj.addChild(c);
+    this.rez = { view: c, s, x: 35.6, y: 7.6, active: false, seen: false, jumpT: 0, ft: 0 };
+  }
+  async answerPhone() {
+    this.st.phoneRinging = false; this.locked = true;
+    this.audio.play('static', { dur: 2.2, vol: 0.2 });
+    await this.say(null, 'Jason descuelga. Solo hay estática… y, muy lejos, una respiración.');
+    await this.say('???', '…Jason… ¿me oyes?…', { pitch: -220 });
+    await this.say('???', 'No le quites los ojos de encima. Solo se mueve cuando no la miras.', { pitch: -220 });
+    await this.say('???', 'Y vuelve dentro. Ya.', { pitch: -220 });
+    this.audio.play('static', { dur: 0.4, vol: 0.4 });
+    await this.say(null, 'La línea se corta.');
+    if (this.rez) this.rez.active = true;
+    if (this.q.active('que')) { this.q.done('que'); this.q.activate('volver'); }
+    this.locked = false;
+  }
+  async rezSeen() {
+    this.rez.seen = true; this.locked = true;
+    await this.say('jason', '…¿Hola? ¿Quién anda ahí?');
+    this.addNote('rezagado');
+    if (this.q.active('que')) { this.q.done('que'); this.q.activate('volver'); }
+    this.locked = false;
+    setTimeout(() => { if (this.rez) this.rez.active = true; }, 3500);
+  }
+  async caught() {
+    this.locked = true; this.rez.active = false;
+    this.audio.play('scare'); this.st.terror = 1; this.weather.flash = 1;
+    await wait(700);
+    await this.ui.fade(1, 200);
+    this.endDay(true);
+  }
+  async endDay(caught = false) {
+    this.locked = true; this.st.flags.dayOver = true;
+    await this.ui.fade(1, 900);
+    this.audio.setSong('silence'); this.st.terrorTarget = 0; this.st.terror = 0; this.st.terrorMusic = false;
+    if (this.rez) { this.rez.view.destroy(); this.rez = null; }
+    this.ui.hud(false);
+    const intro = caught ? '<p class="small">Jason abre los ojos en el sofá de la trastienda. No recuerda haber vuelto.</p>' : '<p class="small">Jason no pega ojo en toda la noche.</p>';
+    await this.ui.card(`<h2>Fin del Día 1</h2>${intro}<p>A la mañana siguiente, Tommy Briggs no fue a clase. «Está enfermo», dijo su madre.</p><p>Tommy no habla. Solo sueña con agua. Le queda hasta esta noche.</p><p class="small">Documentos: ${this.inv.docs.length}/6 · Pegatinas: ${this.inv.col.length}/3 · Secundarias completadas: ${Object.values(this.sides).filter(v => v === 'done').length}/2</p>`, 400);
+    const g = this;
+    this.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
+  }
+  async freeMode() {
+    this.ui.closeMenu(); this.ui.hideCard();
+    Object.assign(this.st, { power: true, lightsOn: true, blackout: false, rayGone: false, tvOn: false, lightOverride: {}, free: true, phoneRinging: false });
+    this.npc('ray').def.override = null;
+    for (const k in this.qs) this.qs[k] = 'done';
+    this.clock.day = 2; this.clock.t = 16 * 60; this.clock.cap = null; this.weather.wet = 0.5;
+    this.loadScene('street', 14.5, 5.2, 'S'); this.locked = false; this.ui.hud(true);
+    await this.ui.fade(0, 800);
+    this.ui.toast('Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
+  }
+
+  // ------------------------------------------------------------ bucle
+  update(dt) {
+    const I = this.input; I.update();
+    const g = this, p = this.player;
+    if (this.mode === 'title' && !this.ui.menuOpen && !this._titleShown) { this._titleShown = true; this.showTitle(); }
+    const busy = this.ui.dlgOpen || this.ui.menuOpen || this.ui.invOpen;
+    if (this.ui.dlgOpen) { /* el diálogo lee la entrada */ }
+    else if (this.ui.menuOpen) this.ui.menuInput();
+    else if (this.ui.invOpen) this.ui.invInput();
+    else if (!this.ui.dlgOpen && this.mode === 'play') {
+      if (I.consume('menu')) this.openPause();
+      else if (I.consume('inv')) { this.ui.toggleInv(true); this.audio.play('select'); }
+      if (I.consume('zoomIn')) { this.userZoom = Math.min(6, (this.userZoom || this.zoomDefault()) + 1); }
+      if (I.consume('zoomOut')) { this.userZoom = Math.max(1, (this.userZoom || this.zoomDefault()) - 1); }
+      if (!this.locked) this.controlPlayer(dt);
+    }
+    if (this.mode === 'title' && this.ui.menuOpen) this.audio.ready && this.audio.setSong('title');
+    if (this.mode === 'title' && !this.audio.ready && (I.hit('act') || I.hit('up') || I.hit('down'))) this.audio.start();
+    if (!this.ui.dlgOpen && p.pose !== 'sit' && (this.locked || busy)) { if (p.pose === 'walk' || p.pose === 'run') p.setPose('idle'); }
+    const timeRuns = !(this.ui.menuOpen || this.ui.invOpen) && this.mode === 'play';
+    if (timeRuns && !(this.ui.dlgOpen && this.mode === 'play')) this.clock.update(dt);
+    this.weather.update(dt, this.clock.hourAbs, this.audio);
+    // NPC
+    for (const n of this.npcs) { if (n.scene !== this.sceneId) continue; if (n.state === 'inside') n.insideTick(); n.update(dt); if (n.state === 'out') n.refresh(); }
+    this.npcs = this.npcs.filter(n => !(n.def.ped && n.gone));
+    if (this.sceneId === 'street') { this.spawnPeds(dt); this.updateTraffic(dt); }
+    this.chatter(dt); this.greetings();
+    this.updateRez(dt);
+    // entorno
+    const h = this.clock.hour, ha = this.clock.hourAbs;
+    const env = this.env = environment(this.clock, this.weather, this.scene, this.st);
+    env.power = this.st.power; env.lightsOn = this.st.lightsOn; env.tvOn = this.st.tvOn; env.time = this.R.time;
+    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22 };
+    if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
+    env.lightOverride = this.st.lightOverride;
+    this.world.updateLights(env, dt);
+    this.world.updateFades(p.x, p.y);
+    this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
+    env.terror = this.st.terror;
+    p.visible = this.mode !== 'title'; p.animate(dt); p.refresh();
+    // cámara
+    const c = this.R.cam; c.z = this.userZoom || this.zoomDefault();
+    const [tx, ty] = this.camTarget(); const k = this.mode === 'title' ? 1 : Math.min(1, dt * 5);
+    c.x = lerp(c.x, tx, k); c.y = lerp(c.y, ty, k); this.clampCam();
+    this.R.frame(env, dt);
+    // audio
+    if (this.audio.ready) {
+      let song = this.mode === 'title' ? 'title' : this.st.terrorMusic ? 'terror' : this.sceneId === 'video' ? (this.st.rayGone ? 'streetNight' : 'video') : env.night > 0.55 ? 'streetNight' : 'streetDay';
+      if (this.st.flags.dayOver && this.mode === 'play' && !this.st.free) song = 'silence';
+      this.audio.setSong(song);
+      this.audio.setTension(clamp(this.st.terror * 1.2, 0, 1));
+      this.audio.setMuffle(this.scene.outdoor ? this.weather.rain * 0.35 : 0.15);
+      const carD = this.cars.reduce((m, cc) => Math.min(m, dist(cc.x + 1, cc.y, p.x, p.y)), 99);
+      this.audio.ambience({ outdoor: this.scene.outdoor, rain: this.weather.rain, storm: this.weather.storm, fog: this.weather.fog, day: env.dayF, lightsOn: this.st.lightsOn && this.st.power, static: this.st.tvOn ? 0.25 : 0, engine: carD < 10 ? (1 - carD / 10) * 0.12 : 0 }, dt);
+      if (this.st.phoneRinging) { this.ringT -= dt; if (this.ringT <= 0) { this.ringT = 3; if (this.sceneId === 'street' || Math.random() < 0.5) this.audio.play('ring'); } }
+    }
+    // HUD
+    this.ui.setClock(this.clock.dateLabel, this.clock.label, this.scene.outdoor ? this.weather.label : 'Interior · ' + this.scene.name);
+    this.updateQuestHud();
+    this.ui.updateBubbles(dt);
+    if (!this.ui.dlgOpen) I.endFrame();
+  }
+  controlPlayer(dt) {
+    const I = this.input, p = this.player, W = this.world;
+    const [ix, iy] = I.axis;
+    if (ix || iy) {
+      p.sitting = false;
+      const [dx, dy] = tileDirFromInput(ix, iy), mag = Math.min(1, Math.hypot(ix, iy));
+      const run = I.down('run');
+      const sp = (run ? 4.3 : 2.5) * mag;
+      const ox = p.x, oy = p.y;
+      W.move(p, dx * sp * dt, dy * sp * dt);
+      // empuje suave con NPC
+      for (const n of this.npcs) if (n.state === 'out' && n.scene === this.sceneId) { const d = dist(n.x, n.y, p.x, p.y); if (d < 0.42 && d > 0.001) { p.x = ox; p.y = oy; } }
+      p.dir = dirFromTile(dx, dy); p.setPose(run ? 'run' : 'walk');
+      p.stepT -= dt; if (p.stepT <= 0) { p.stepT = run ? 0.16 : 0.27; this.audio.play('step', { vol: 0.045, indoor: !this.scene.outdoor, wet: this.weather.wet > 0.3 }); }
+    } else if (p.pose !== 'sit') p.setPose('idle');
+    // puertas y salida automáticas
+    const sc = this.scene;
+    if (sc.doors) for (const d of sc.doors) if (dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { this.goScene(d.to, d.tx, d.ty, d.dir); return; }
+    if (sc.exit && p.y > sc.exit.y && p.x > sc.exit.x0 && p.x < sc.exit.x1 && iy > 0.4) { this.goScene(sc.exit.to, sc.exit.tx, sc.exit.ty, sc.exit.dir); return; }
+    // objetivo de interacción
+    const T = this.target = this.findTarget();
+    this.ui.prompt(T ? T.label : '');
+    this.actCD = (this.actCD || 0) - dt;
+    if (T && this.actCD <= 0 && I.consume('act')) this.doInteract(T);
+  }
+  findTarget() {
+    const p = this.player, f = DIR_VEC[p.dir], sc = this.scene;
+    let best = null, bs = 1e9;
+    const consider = (x, y, r, t) => {
+      const d = dist(p.x, p.y, x, y); if (d > r) return;
+      const dot = d < 0.01 ? 1 : (f[0] * (x - p.x) + f[1] * (y - p.y)) / d;
+      if (dot < -0.15 && d > 0.6) return;
+      const s = d - dot * 0.6 + (t.pri || 0);
+      if (s < bs) { bs = s; best = t; }
+    };
+    for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
+    for (const it of sc.interact) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it });
+    if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.label, door: d, pri: -0.2 });
+    if (sc.exit && p.y > sc.exit.y - 0.5 && p.x > sc.exit.x0 && p.x < sc.exit.x1) best = { label: sc.exit.label, exit: sc.exit };
+    return best;
+  }
+  async doInteract(T) {
+    if (this.busyInteract) return;
+    if (T.door) return this.goScene(T.door.to, T.door.tx, T.door.ty, T.door.dir);
+    if (T.exit) return this.goScene(T.exit.to, T.exit.tx, T.exit.ty, T.exit.dir);
+    this.locked = true; this.busyInteract = true; this.ui.prompt('');
+    try {
+      if (T.npc) {
+        const n = T.npc; n.talking = true; n.face(this.player.x, this.player.y); this.player.face(n.x, n.y);
+        const fn = STORY.TALK[n.def.ped ? 'ped' : n.id];
+        if (fn) await fn(this, n);
+        this.mem(n.id).talks++; n.talking = false; n.greeted = true;
+      } else if (T.it) {
+        this.player.face(T.it.x, T.it.y); this.player.setPose('act'); this.player.refresh();
+        const fn = STORY.INTERACT[T.it.id]; if (fn) await fn(this, T.it);
+      }
+    } catch (e) { console.error(e); }
+    if (this.player.pose === 'act') this.player.setPose('idle');
+    this.busyInteract = false; this.actCD = 0.25; this.input.pressed.delete('act');
+    this.locked = false;
+  }
+  updateQuestHud() {
+    const items = [];
+    for (const id of Object.keys(STORY.QUESTS)) if (this.qs[id] === 'active') items.push({ text: this.questText(id) });
+    for (const [id, step] of Object.entries(this.sides)) if (step !== 'done') items.push({ text: '◇ ' + STORY.SIDE[id].steps[step] });
+    const title = this.st.free ? 'Modo libre' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
+    if (!items.length && this.st.free) items.push({ text: 'Explora Ashford Falls. El Día 2 llegará pronto.' });
+    this.ui.setQuest(title, items);
+  }
+  // ------------------------------------------------------------ vida en la calle
+  spawnPeds(dt) {
+    const ha = this.clock.hourAbs; this.pedT -= dt;
+    if (this.pedT > 0 || this.st.blackout) return;
+    this.pedT = 5 + Math.random() * 8;
+    const hh = ha % 24;
+    const max = hh >= 7 && hh < 19 ? 4 : hh < 21 ? 2 : hh < 23 ? 1 : 0;
+    const peds = this.npcs.filter(n => n.def.ped);
+    if (peds.length >= max) return;
+    const sd = SCENES.street, from = pick(sd.edges);
+    const doors = ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : [])];
+    let target = Math.random() < 0.3 ? pick(doors) : pick(sd.edges.filter(e => e !== from));
+    const id = 'ped' + (this.pedN++);
+    const def = { id, name: pick(PED_NAMES), scene: 'street', ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
+    const n = new NPC(def, pick(this.pedArts), this.shadowTex, this);
+    this.npcs.push(n); n.appear(from);
+  }
+  updateTraffic(dt) {
+    this.carT -= dt;
+    const hh = this.clock.hour;
+    if (this.carT <= 0 && !this.st.blackout && this.cars.length < 2 && (hh > 6 || hh < 1)) {
+      this.carT = 10 + Math.random() * 18 + (hh > 21 || hh < 6 ? 20 : 0);
+      const lane = pick(SCENES.street.traffic.lanes);
+      if (!this.cars.some(c => c.dir === lane.dir)) this.cars.push(new Car(this, lane, pick(['#3a6ab0', '#b83a3a', '#e8e0c8', '#2f8a6a', '#6a3a8a', '#d8a020'])));
+    }
+    for (const c of this.cars) c.update(dt);
+    this.cars = this.cars.filter(c => { if (c.dead) { c.destroy(); return false; } return true; });
+  }
+  chatter(dt) {
+    this.chatT -= dt; if (this.chatT > 0) return; this.chatT = 2.5;
+    const idle = this.npcs.filter(n => n.scene === this.sceneId && n.state === 'out' && !n.path && !n.talking && n.chatCD <= 0);
+    for (let i = 0; i < idle.length; i++) for (let j = i + 1; j < idle.length; j++) {
+      const a = idle[i], b = idle[j];
+      if (dist(a.x, a.y, b.x, b.y) > 2.6) continue;
+      const kids = [a.id, b.id].every(id => id === 'kevin' || id === 'danny');
+      const pool = kids ? STORY.CHATTER.kids : this.weather.raining ? STORY.CHATTER.rain : this.env && this.env.night > 0.6 ? STORY.CHATTER.night : STORY.CHATTER.day;
+      const [l1, l2] = pick(pool);
+      if (!a.sitting) a.face(b.x, b.y); if (!b.sitting) b.face(a.x, a.y);
+      this.ui.bubble(a, l1, 3); setTimeout(() => { if (b.state === 'out') this.ui.bubble(b, l2, 3); }, 2600);
+      a.chatCD = b.chatCD = 28 + Math.random() * 20;
+      return;
+    }
+  }
+  greetings() {
+    if (this.mode !== 'play' || this.ui.dlgOpen) return;
+    const p = this.player;
+    for (const n of this.npcs) {
+      if (n.scene !== this.sceneId || n.state !== 'out' || n.greeted || n.talking) continue;
+      if (dist(n.x, n.y, p.x, p.y) < 1.7) {
+        n.greeted = true;
+        const line = n.def.ped ? (Math.random() < 0.45 ? pick(STORY.PED_GREET) : null) : STORY.GREET[n.id];
+        if (line) this.ui.bubble(n, line, 2.4);
+      }
+    }
+  }
+  updateRez(dt) {
+    const z = this.rez; if (!z) return;
+    const p = this.player;
+    z.view.visible = this.sceneId === 'street';
+    z.ft -= dt; if (z.ft <= 0) { z.ft = 0.08 + Math.random() * 0.25; z.s.texture = this.rezTex[Math.floor(Math.random() * 3)]; z.s.alpha = 0.85 + Math.random() * 0.15; }
+    const [sx, sy] = toS(z.x, z.y); z.view.position.set(Math.round(sx), Math.round(sy)); z.view.zIndex = (z.x + z.y) * 100;
+    if (this.sceneId !== 'street') { this.st.terrorTarget = this.st.flags.dayOver ? 0 : 0.12; return; }
+    const d = dist(z.x, z.y, p.x, p.y);
+    this.st.terrorTarget = clamp(1.05 - d / 12, 0.15, 0.75);
+    if (!z.seen && d < 16 && !this.locked) { const [scx] = this.R.toScreen(sx, sy); if (scx > 0 && scx < this.R.W) this.rezSeen(); }
+    if (!z.active || this.locked) return;
+    const vx = (z.x - p.x) / d, vy = (z.y - p.y) / d, f = DIR_VEC[p.dir];
+    const looking = f[0] * vx + f[1] * vy > 0.45;
+    if (!looking) {
+      z.jumpT -= dt;
+      if (z.jumpT <= 0) { z.jumpT = 0.55 + Math.random() * 0.4; const step = Math.min(0.95, d - 0.5); z.x -= vx * step; z.y -= vy * step; this.audio.play('static', { dur: 0.12, vol: 0.12 + (1 - d / 14) * 0.2 }); }
+    }
+    if (d < 0.85) this.caught();
+  }
+}
+
+// Emisión del Canal 9: la Señorita Pip (blanco y negro, 160x120)
+function drawPip(x, t, glitch) {
+  const W = 160, H = 120, jit = glitch ? Math.round((Math.random() - 0.5) * 4 * glitch) : 0;
+  x.fillStyle = '#5a5a5a'; x.fillRect(0, 0, W, H);
+  for (let j = 0; j < H; j += 2) { x.fillStyle = `rgba(0,0,0,${0.12 + Math.sin(j * 0.3 + t * 8) * 0.04})`; x.fillRect(0, j, W, 1); }
+  // decorado: sol con cara y nubes
+  x.fillStyle = '#c8c8c8'; x.beginPath(); x.arc(28 + jit, 28, 14, 0, 7); x.fill();
+  x.fillStyle = '#222'; x.fillRect(22 + jit, 24, 3, 3); x.fillRect(32 + jit, 24, 3, 3); x.fillRect(23 + jit, 33, 11, 2);
+  x.fillStyle = '#9a9a9a'; x.fillRect(110, 18, 30, 8); x.fillRect(118, 12, 16, 8);
+  x.fillStyle = '#3a3a3a'; x.fillRect(0, 92, W, 28);
+  // la presentadora
+  const cx = 80 + jit, by = 98;
+  x.fillStyle = '#e0e0e0'; x.fillRect(cx - 18, by - 34, 36, 36);
+  x.fillStyle = '#ffffff'; x.fillRect(cx - 10, by - 34, 20, 6);
+  x.fillStyle = '#d0d0d0'; x.fillRect(cx - 3, by - 42, 6, 8);
+  x.fillStyle = '#d8d8d8'; x.beginPath(); x.arc(cx, by - 56, 15, 0, 7); x.fill();
+  x.fillStyle = '#1a1a1a'; x.fillRect(cx - 17, by - 72, 34, 10); x.fillRect(cx - 18, by - 64, 6, 18); x.fillRect(cx + 12, by - 64, 6, 18);
+  const ey = glitch > 1 ? 4 : 2;
+  x.fillStyle = '#000'; x.fillRect(cx - 7, by - 59, 3, ey); x.fillRect(cx + 4, by - 59, 3, ey);
+  const mw = 12 + glitch * 7 + Math.sin(t * 3) * 1;
+  x.fillStyle = '#111'; x.fillRect(cx - mw / 2, by - 50, mw, 3 + glitch);
+  if (glitch) { x.fillStyle = '#eee'; for (let i = 0; i < mw - 2; i += 3) x.fillRect(cx - mw / 2 + 1 + i, by - 50, 2, 2); }
+  // logo
+  x.fillStyle = '#fff'; pixelText(x, 'CANAL 9', 6, 104, '#ffffff', 1);
+  // estática
+  const n = 600 + glitch * 1800;
+  for (let i = 0; i < n; i++) { const v = Math.random() * 255 | 0; x.fillStyle = `rgba(${v},${v},${v},${0.25 + glitch * 0.15})`; x.fillRect(Math.random() * W | 0, Math.random() * H | 0, 1, 1); }
+  if (Math.random() < 0.08 + glitch * 0.15) { const y = Math.random() * H | 0; x.drawImage(x.canvas, 0, y, W, 8, (Math.random() - 0.5) * 20, y, W, 8); }
+}

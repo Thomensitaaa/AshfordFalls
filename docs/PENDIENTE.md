@@ -1,0 +1,41 @@
+# Pendiente
+
+## Por decidir (nombres provisionales)
+Estos nombres los propuso Claude y se pueden cambiar:
+- [ ] Dr. **Leonard Ashby**, director del Museo y líder de los Vigilantes
+- [ ] **Ruth Ann Pruitt**, la niña desaparecida en 1962
+- [ ] **Elias Dalton**, el antepasado que inundó el valle en 1934
+- [ ] Fecha exacta del Día 1 (propuesta: jueves 3 de abril de 1986)
+- [ ] Edad de Tommy Briggs (propuesta: 10)
+- [ ] ¿Quién apagó la tele de Karen en 1962? (¿su padre? ¿Whitaker?)
+- [ ] ¿Quiénes son Rezagados entre los vecinos de día?
+- [ ] Nombres y textos definitivos de los 5 finales
+- [ ] Filtro opcional de gore en las opciones
+
+## Desarrollo
+### Arte (prioridad 1)
+- [ ] Migrar baldosas de 32×16 a **24×12** (`src/iso.js`: `TW`, `TH`, `toS`, `fromS`, `tileDirFromInput`, `dirFromTile`)
+- [ ] Migrar personajes de 20×32 a **16×24** (`src/art/characters.js`: `CW`, `CH`)
+- [ ] Reajustar props y edificios (`src/art/props.js`) y las coordenadas de `src/data/scenes.js`
+- [ ] Crear `src/art/palette.js` con la paleta cerrada de 32 colores y hacer que todo el arte la use
+- [ ] Contorno de 1 px uniforme y luz desde arriba a la izquierda en todos los pintores
+- [ ] Zoom de cámara solo en múltiplos enteros
+
+### Sistemas
+- [ ] Guardado **solo al terminar el día** (ahora hay autoguardado en `game.js`)
+- [ ] Medidor de miedo visible en el HUD + efectos (viñeta VHS, alucinaciones, controles, diálogos)
+- [ ] Completar el soporte de mando (ya hay soporte básico en `src/engine/input.js`)
+- [ ] **Cambio de personaje**: rueda + cámara aérea, rutinas de los 4 jugables (ver `JUGABLES.md`)
+- [ ] **Inventario nuevo**: mochila en cuadrícula por personaje, expediente compartido, 2 ranuras rápidas, combinar objetos, dinero y tienda (ampliar `ui.renderInv` y `g.inv`)
+- [ ] Nuevas zonas: garaje de Danny, biblioteca municipal
+- [ ] Game over nocturno con escena de captura
+- [ ] Sistema de relaciones visible (ya existe `g.rel()`)
+- [ ] Turno diario en el videoclub con tareas variables
+- [ ] COMET RUN como minijuego jugable
+
+### Historia
+- [ ] Capítulo 1 · Día 2: rescate de Tommy Briggs
+- [ ] Ajustar diálogos del Día 1 al canon (por ejemplo, pistas de que Dot, Gus y Holloway son Vigilantes)
+
+### Publicación
+- [ ] GitHub Pages. Ojo: en repos **privados** Pages necesita un plan de pago de GitHub (Pro o superior)

@@ -1,0 +1,207 @@
+// ===== Mundo: construye escenarios por capas, colisiones, rutas y luces =====
+import { paintGround, paintBuilding, paintRoom, paintProp } from '../art/props.js';
+import { toS } from '../iso.js';
+import { clamp, lerp, mkCanvas, hash2 } from '../util.js';
+
+const LIGHT_RULE = { lamp: 'lamp', phone: 'night', barrier: 'blink', counter: 'interior', arcade: 'power', popcorn: 'power', tvstand: 'tv' };
+function whiteMask(c) {
+  const [m, x] = mkCanvas(c.width, c.height); x.drawImage(c, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { a[i] = a[i + 1] = a[i + 2] = 255; }
+  x.putImageData(d, 0, 0); return m;
+}
+const texCache = new Map();
+function propArt(p) {
+  const key = p.kind + JSON.stringify({ ...p, x: 0, y: 0, id: 0 });
+  if (texCache.has(key)) return texCache.get(key);
+  const a = paintProp(p.kind, p);
+  const hasE = hasPixels(a.emissive);
+  const art = { ...a, tex: PIXI.Texture.from(a.canvas), etex: hasE ? PIXI.Texture.from(a.emissive) : null, mtex: hasE ? PIXI.Texture.from(whiteMask(a.emissive)) : null };
+  texCache.set(key, art); return art;
+}
+function hasPixels(c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 16) if (d[i]) return true; return false; }
+
+export class World {
+  constructor(R) { this.R = R; this.cache = {}; this.def = null; }
+  paintScene(def) {
+    const g = paintGround(def);
+    const out = { ground: { tex: PIXI.Texture.from(g.canvas), wet: PIXI.Texture.from(g.wet), x: g.x, y: g.y }, buildings: [], room: null };
+    if (def.room) { const r = paintRoom(def.room); out.room = { tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }; }
+    for (const b of def.buildings || []) { const r = paintBuilding(b); out.buildings.push({ def: b, tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }); }
+    return out;
+  }
+  load(def) {
+    const R = this.R;
+    for (const c of [R.worldBack, R.lightPool, R.emit, R.backEmit, R.groundFx, R.glow]) c.removeChildren().forEach(ch => ch.destroy && ch.destroy({ children: true }));
+    for (const ch of [...R.worldObj.children]) if (!ch.__entity) { R.worldObj.removeChild(ch); ch.destroy({ children: true }); }
+    this.def = def; this.w = def.w; this.h = def.h;
+    const art = this.cache[def.id] || (this.cache[def.id] = this.paintScene(def));
+    // suelo + versión mojada
+    const gs = new PIXI.Sprite(art.ground.tex); gs.position.set(art.ground.x, art.ground.y); R.worldBack.addChild(gs);
+    this.wetSprite = new PIXI.Sprite(art.ground.wet); this.wetSprite.position.set(art.ground.x, art.ground.y); this.wetSprite.alpha = 0; R.worldBack.addChild(this.wetSprite);
+    // paredes / edificios
+    this.bEmit = [];
+    if (art.room) { const s = new PIXI.Sprite(art.room.tex); s.position.set(art.room.x, art.room.y); R.worldBack.addChild(s); const e = new PIXI.Sprite(art.room.etex); e.position.set(art.room.x, art.room.y); e.blendMode = PIXI.BLEND_MODES.ADD; R.backEmit.addChild(e); this.bEmit.push({ s: e, b: '__room' }); }
+    for (const b of art.buildings) {
+      const s = new PIXI.Sprite(b.tex); s.position.set(b.x, b.y); R.worldBack.addChild(s);
+      const e = new PIXI.Sprite(b.etex); e.position.set(b.x, b.y); e.blendMode = PIXI.BLEND_MODES.ADD; e.alpha = 0; R.backEmit.addChild(e);
+      this.bEmit.push({ s: e, b: b.def.id });
+    }
+    // colisiones
+    this.blocked = []; for (let y = 0; y < this.h; y++) this.blocked.push(new Uint8Array(this.w));
+    for (const b of def.buildings || []) for (let y = 0; y < b.D; y++) for (let x = b.x0; x < b.x1; x++) this.setBlock(x, y);
+    // objetos
+    this.props = [];
+    for (const p of def.props) this.addProp(p);
+    // luces
+    this.lights = def.lights.map(L => this.makeLight(L));
+    this.interact = def.interact;
+  }
+  setBlock(x, y, v = 1) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.blocked[y][x] = v; }
+  addProp(p) {
+    const R = this.R, a = propArt(p);
+    const [sx, sy] = toS(p.x, p.y);
+    const isCar = p.kind === 'car';
+    const fw = isCar ? 2 : 1;
+    const obj = { p, a, views: [], emits: [], masks: [], key: p.x + p.y + (isCar ? 1.5 : 1), rule: LIGHT_RULE[p.kind] || null, alpha: 1 };
+    const mkView = (tex, etex, key, crop) => {
+      const c = new PIXI.Container();
+      const s = new PIXI.Sprite(crop ? new PIXI.Texture(tex.baseTexture, crop) : tex);
+      c.addChild(s);
+      if (etex) { const e = new PIXI.Sprite(crop ? new PIXI.Texture(etex.baseTexture, crop) : etex); e.alpha = 0; c.addChild(e); obj.emits.push(e); }
+      const ox = crop ? crop.x : 0;
+      c.position.set(sx - a.ox + ox, sy - a.oy); c.zIndex = key * 100;
+      R.worldObj.addChild(c); obj.views.push(c);
+      if (a.mtex) { const m = new PIXI.Sprite(crop ? new PIXI.Texture(a.mtex.baseTexture, crop) : a.mtex); m.position.copyFrom(c.position); m.alpha = 0; R.emit.addChild(m); obj.masks.push(m); }
+    };
+    if (isCar) {
+      // el coche se corta en franjas verticales para ordenarse bien con personajes
+      const H = a.canvas.height;
+      for (let k = 0; k < 3; k++) {
+        const x0 = a.ox - 16 + 16 * k - (k === 0 ? 3 : 0), x1 = a.ox + 16 * k + (k === 2 ? 3 : 0);
+        mkView(a.tex, a.etex, p.x + p.y + Math.min(k, 1) + 1, new PIXI.Rectangle(x0, 0, x1 - x0, H));
+      }
+    } else mkView(a.tex, a.etex, obj.key, null);
+    if (p.block !== false && !p.deco) for (let i = 0; i < fw; i++) this.setBlock(p.x + i, p.y);
+    this.props.push(obj);
+    return obj;
+  }
+  makeLight(L) {
+    const R = this.R;
+    const s = new PIXI.Sprite(R.tex.light); s.anchor.set(0.5); s.blendMode = PIXI.BLEND_MODES.ADD; s.tint = L.color;
+    const [sx, sy] = toS(L.x, L.y); s.position.set(sx, sy); s.scale.set(L.r / 64, (L.r / 64) * 0.62); s.alpha = 0;
+    R.lightPool.addChild(s);
+    const o = { L, s, v: 0, seed: hash2(L.x * 10, L.y * 10, 3) * 100 };
+    if (L.glow) { const g = new PIXI.Sprite(R.tex.soft); g.anchor.set(0.5); g.blendMode = PIXI.BLEND_MODES.ADD; g.tint = L.color; const [gx, gy] = toS(L.x, L.y, L.z || 0); g.position.set(gx, gy); g.scale.set(0.5 + L.r / 200); g.alpha = 0; R.glow.addChild(g); o.g = g; }
+    if (L.refl) { const f = new PIXI.Sprite(R.tex.reflect); f.anchor.set(0.5, 0); f.blendMode = PIXI.BLEND_MODES.ADD; f.tint = L.color; f.position.set(sx, sy - 2); f.scale.set(1, 0.9); f.alpha = 0; R.groundFx.addChild(f); o.f = f; }
+    return o;
+  }
+  // Reglas de encendido según el entorno
+  lightOn(kind, env, b) {
+    const pw = env.power;
+    switch (kind) {
+      case 'lamp': return pw && env.night > 0.35;
+      case 'shop': return pw && env.night > 0.25 && env.open[b];
+      case 'neon': return pw && env.night > 0.15 && env.open[b];
+      case 'night': return pw && env.night > 0.3;
+      case 'blink': return env.night > 0.2 && Math.sin(env.time * 4) > 0;
+      case 'ceiling': case 'bulb': case 'interior': return pw && env.lightsOn;
+      case 'always': case 'power': return pw;
+      case 'tv': return env.tvOn;
+      default: return false;
+    }
+  }
+  updateLights(env, dt) {
+    for (const o of this.lights) {
+      const L = o.L;
+      let target = this.lightOn(L.kind, env, L.b) ? 1 : 0;
+      if (L.id && env.lightOverride && L.id in env.lightOverride) target = env.lightOverride[L.id];
+      if (target && L.flicker && Math.sin(env.time * 13 + o.seed) + Math.sin(env.time * 31 + o.seed * 2) > 2 - L.flicker * 3) target = 0.15;
+      if (L.kind === 'tv' && target) target = 0.7 + Math.random() * 0.3;
+      o.v = L.kind === 'blink' || L.kind === 'tv' ? target : lerp(o.v, target, Math.min(1, dt * 6));
+      o.s.alpha = o.v * (L.k || 1);
+      if (o.g) o.g.alpha = o.v * L.glow * 0.35 * (env.outdoor ? env.night : 1);
+      if (o.f) o.f.alpha = o.v * env.wet * env.night * 0.55;
+    }
+    for (const be of this.bEmit) {
+      const open = be.b === '__room' ? env.power : env.open[be.b];
+      be.s.alpha = be.b === '__room' ? (env.power ? (env.lightsOn ? 0.5 : 1) : 0) : (env.power ? env.night * (open ? 1 : 0.3) : 0);
+    }
+    for (const pr of this.props) {
+      if (!pr.rule) continue;
+      let v = this.lightOn(pr.rule, env) ? 1 : 0;
+      if (pr.rule === 'lamp' || pr.rule === 'night') v *= 1;
+      if (pr.p.id && env.lightOverride && pr.p.id in env.lightOverride) v = env.lightOverride[pr.p.id];
+      for (const e of pr.emits) e.alpha = v;
+      for (const m of pr.masks) m.alpha = v;
+    }
+    this.wetSprite.alpha = env.outdoor ? env.wet * 0.85 : 0;
+  }
+  // Oclusión: objetos marcados como "fade" se transparentan si el jugador queda detrás
+  updateFades(px, py) {
+    for (const pr of this.props) {
+      if (!pr.p.fade) continue;
+      const k = px + py, dx = (px - py) - (pr.p.x + 0.5 - pr.p.y - 0.5);
+      const behind = k < pr.key && pr.key - k < 4 && Math.abs(dx) < 1.6;
+      pr.alpha = lerp(pr.alpha, behind ? 0.3 : 1, 0.2);
+      for (const v of pr.views) v.alpha = pr.alpha;
+    }
+  }
+  isBlocked(tx, ty) {
+    const b = this.def.bounds;
+    if (tx < b.x0 || ty < b.y0 || tx >= b.x1 || ty >= b.y1) return true;
+    if (tx < 0 || ty < 0 || tx >= this.w || ty >= this.h) return true;
+    return this.blocked[ty][tx] === 1;
+  }
+  solidAt(x, y, r) {
+    return this.isBlocked(Math.floor(x - r), Math.floor(y - r)) || this.isBlocked(Math.floor(x + r), Math.floor(y - r)) ||
+      this.isBlocked(Math.floor(x - r), Math.floor(y + r)) || this.isBlocked(Math.floor(x + r), Math.floor(y + r));
+  }
+  move(e, dx, dy) {
+    const r = e.radius;
+    let moved = false;
+    if (dx && !this.solidAt(e.x + dx, e.y, r)) { e.x += dx; moved = true; }
+    if (dy && !this.solidAt(e.x, e.y + dy, r)) { e.y += dy; moved = true; }
+    return moved;
+  }
+  nearestFree(x, y) {
+    const tx = Math.floor(x), ty = Math.floor(y);
+    if (!this.isBlocked(tx, ty)) return [tx, ty];
+    for (let rad = 1; rad < 6; rad++) {
+      let best = null, bd = 1e9;
+      for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) {
+        if (Math.max(Math.abs(i), Math.abs(j)) !== rad) continue;
+        if (!this.isBlocked(tx + i, ty + j)) { const d = Math.hypot(tx + i + 0.5 - x, ty + j + 0.5 - y); if (d < bd) { bd = d; best = [tx + i, ty + j]; } }
+      }
+      if (best) return best;
+    }
+    return [tx, ty];
+  }
+  // A* en rejilla (8 direcciones, sin cortar esquinas)
+  findPath(ax, ay, bx, by) {
+    const [sx, sy] = this.nearestFree(ax, ay), [gx, gy] = this.nearestFree(bx, by);
+    const W = this.w, key = (x, y) => y * W + x;
+    const open = [[sx, sy]], g = new Map([[key(sx, sy), 0]]), came = new Map(), f = new Map([[key(sx, sy), 0]]);
+    const closed = new Set(); let it = 0;
+    while (open.length && it++ < 2500) {
+      let bi = 0; for (let i = 1; i < open.length; i++) if (f.get(key(...open[i])) < f.get(key(...open[bi]))) bi = i;
+      const [cx, cy] = open.splice(bi, 1)[0], ck = key(cx, cy);
+      if (cx === gx && cy === gy) {
+        const path = [[bx, by]]; let k = ck;
+        while (came.has(k)) { k = came.get(k); const x = k % W, y = (k / W) | 0; if (x !== sx || y !== sy) path.unshift([x + 0.5, y + 0.5]); }
+        if (this.isBlocked(Math.floor(bx), Math.floor(by))) path[path.length - 1] = [gx + 0.5, gy + 0.5];
+        return path;
+      }
+      closed.add(ck);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const nx = cx + dx, ny = cy + dy, nk = key(nx, ny);
+        if (this.isBlocked(nx, ny) || closed.has(nk)) continue;
+        if (dx && dy && (this.isBlocked(cx + dx, cy) || this.isBlocked(cx, cy + dy))) continue;
+        const ng = g.get(ck) + (dx && dy ? 1.414 : 1);
+        if (!g.has(nk) || ng < g.get(nk)) { g.set(nk, ng); f.set(nk, ng + Math.hypot(gx - nx, gy - ny)); came.set(nk, ck); if (!open.some(o => o[0] === nx && o[1] === ny)) open.push([nx, ny]); }
+      }
+    }
+    return [[bx, by]];
+  }
+}
