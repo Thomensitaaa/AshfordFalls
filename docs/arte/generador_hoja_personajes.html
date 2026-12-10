@@ -9,9 +9,9 @@ function mix(a,b,t){const x=hex(a),y=hex(b);return toHex(x.map((v,i)=>v+(y[i]-v)
 function rnd(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)%1000/1000}
 const OUT='#120a18', LASH='#24141c';
 const CH={
- jason:{n:'JASON',age:14,skin:'#f1c7a0',hair:'#a8743e',hs:'shag',iris:'#4a6a9a',top:'#f4f0e6',stripe:'#2a4a9a',outer:'#c8283c',bot:'#c2a46a',shorts:1,socks:'#f4f4f4',ss:'#c8283c',shoes:'#f2f2f2',sole:'#c8c8d0'},
+ jason:{n:'JASON',age:14,skin:'#eebd96',hair:'#9a6232',hs:'sweep',jaw:1,blush:1,clean:1,iris:'#4a6a9a',top:'#f4f0e6',stripe:'#2a4a9a',outer:'#c8283c',bot:'#c2a46a',shorts:1,socks:'#f4f4f4',ss:'#c8283c',shoes:'#f2f2f2',sole:'#c8c8d0'},
  kevin:{n:'KEVIN',age:13,skin:'#8a5a3a',hair:'#2a1a14',hs:'curly',iris:'#3a2010',top:'#ffe23c',band:1,bot:'#3a5ab0',shorts:1,socks:'#f4f4f4',ss:'#2f8a6a',shoes:'#f2f2f2',sole:'#c8283c'},
- danny:{n:'DANNY',age:13,skin:'#f0c8a0',hair:'#d8a040',hs:'part',iris:'#3a7a4a',top:'#28a0e0',stripe:'#f4f0e6',bot:'#2e4a7a',shoes:'#8a5a3a',sole:'#5a3a2a',glasses:1},
+ danny:{n:'DANNY',age:13,skin:'#f2c8a2',hair:'#e0aa48',hs:'bowl',jaw:1,blush:1,freckles:1,clean:1,iris:'#3a7a4a',top:'#28a0e0',stripe:'#f4f0e6',bot:'#2e4a7a',shoes:'#8a5a3a',sole:'#5a3a2a',glasses:2},
  carla:{n:'CARLA',age:16,skin:'#d8a880',hair:'#2a1810',hs:'long',iris:'#4a2a18',top:'#ff6ab0',outer:'#4a6aa0',denim:1,bot:'#1a1a24',shoes:'#f2f2f2',sole:'#c8c8d0',walkman:1,lips:'#b84a5a'},
  ray:{n:'TÍO RAY',age:22,skin:'#e8b890',hair:'#4a2e1e',hs:'feather',iris:'#4a3020',top:'#2f8a6a',collar:1,bot:'#2e4a7a',shoes:'#5a3a2a',sole:'#3a2418',mus:1},
  dot:{n:'DOT',skin:'#f0c8a8',hair:'#c8502a',hs:'beehive',iris:'#3a6a5a',top:'#e88aa8',apron:1,bot:'#e88aa8',skirt:1,legs:'#e8c0a0',shoes:'#f4f4f4',sole:'#c8c8d0',lips:'#c8283c',female:1},
@@ -93,11 +93,13 @@ function paint(S,view,expr,seed){
  R(side?19:17+(fq?1:0),hy+17,6,4,skS,'skin');
  const HEAD={0:[14,26],1:[12,28],2:[11,29],3:[10,30],4:[10,30],5:[10,30],6:[10,30],7:[10,30],8:[10,30],9:[10,30],10:[10,30],11:[10,30],12:[10,30],13:[11,29],14:[11,29],15:[12,28],16:[13,27],17:[14,26],18:[16,24]};
  const SIDE={0:[14,26],1:[12,28],2:[11,29],3:[10,30],4:[10,30],5:[10,30],6:[10,30],7:[10,30],8:[10,31],9:[10,31],10:[10,32],11:[10,31],12:[10,30],13:[11,30],14:[12,30],15:[13,29],16:[15,29],17:[17,28],18:[19,26]};
+ if(S.jaw) Object.assign(HEAD,{12:[10,30],13:[11,29],14:[12,28],15:[13,27],16:[14,26],17:[15,25],18:[17,23]});
+ if(S.jaw) Object.assign(SIDE,{15:[14,29],16:[16,28],17:[18,27],18:[20,25]});
  const HP=side?SIDE:HEAD, hox=side?-1:ox;
  for(const k in HP){const [l,r]=HP[k]; R(l+hox,hy+ +k,r-l,1,sk,'skin')}
  if(front){R(9,hy+7,1,5,sk,'skin');R(30,hy+7,1,5,sk,'skin');P(9,hy+9,skS,'skin');P(30,hy+9,skS,'skin')}
  else if(fq){R(11,hy+7,2,5,sk,'skin');P(12,hy+9,skD,'skin')} else if(side){R(17,hy+7,3,5,sk,'skin');R(18,hy+8,1,3,skD,'skin')} else if(bq){R(27,hy+7,2,5,sk,'skin')}
- shadeParts(['top','outer','bot','skirt','apron','sock']); shadeParts(['skin'],true);
+ shadeParts(['top','outer','bot','skirt','apron','sock']); if(!S.clean) shadeParts(['skin'],true); else { const cs=col.map(r=>r.slice()); for(let y=0;y<H;y++)for(let x=0;x<W;x++) if(part[y][x]==='skin'&&(!cs[y][x+1]||part[y][x+1]!=='skin')&&cs[y][x]) col[y][x]=skS; }
  // sombras de la cara
  if(!back&&!bq){ R(14+hox+(side?3:0),hy+16,10-(side?2:0),1,skS,'skin'); if(!side){P(12+hox,hy+12,skS,'skin');P(27+hox,hy+12,skS,'skin')} R(12+hox,hy+3,4,1,skL,'skin'); }
  // ---------- rasgos
@@ -122,10 +124,20 @@ function paint(S,view,expr,seed){
    else if(expr==='sarcastico'&&last){R(ex,e-5,ew,1,bc,'eye');P(ex+ew,e-4,bc,'eye')}
    else if(expr==='miedo'){R(ex,e-5,ew,1,bc,'eye');P(idx===0?ex+ew-1:ex,e-4,bc,'eye')}
    else {R(ex-(idx===0&&front?1:0),e-4,ew+1,1,bc,'eye'); R(ex+(idx===0?0:1),e-3,ew-1,1,shade(bc,.15),'eye')}
-   if(S.glasses){const fr='#4a4458';R(ex-1,e0-2,ew+2,1,fr,'acc');R(ex-1,e0+eh,ew+2,1,fr,'acc');R(ex-1,e0-1,1,eh+1,fr,'acc');R(ex+ew,e0-1,1,eh+1,fr,'acc');P(ex,e0,'#ffffff','acc')}
+   if(S.glasses===1){const fr='#4a4458';R(ex-1,e0-2,ew+2,1,fr,'acc');R(ex-1,e0+eh,ew+2,1,fr,'acc');R(ex-1,e0-1,1,eh+1,fr,'acc');R(ex+ew,e0-1,1,eh+1,fr,'acc');P(ex,e0,'#ffffff','acc')}
   });
-  if(S.glasses&&eyes.length>1) R(eyes[0][0]+eyes[0][1]+1,e-1,eyes[1][0]-eyes[0][0]-eyes[0][1]-2,1,'#4a4458','acc');
-  if(S.glasses&&side) R(18,e-2,9,1,'#4a4458','acc');
+  if(S.glasses===1&&eyes.length>1) R(eyes[0][0]+eyes[0][1]+1,e-1,eyes[1][0]-eyes[0][0]-eyes[0][1]-2,1,'#4a4458','acc');
+  if(S.glasses===1&&side) R(18,e-2,9,1,'#4a4458','acc');
+  if(S.glasses===2){ const fr='#7a5432', gl='#ffffff';
+   eyes.forEach(([ex,ew])=>{ const t=e-2,b=e+3; R(ex,t,ew,1,fr,'acc'); R(ex,b,ew,1,fr,'acc'); R(ex-1,t+1,1,b-t-1,fr,'acc'); R(ex+ew,t+1,1,b-t-1,fr,'acc'); P(ex+ew-1,t+1,gl,'acc'); });
+   if(eyes.length>1){ R(eyes[0][0]+eyes[0][1]+1,e-1,eyes[1][0]-eyes[0][0]-eyes[0][1]-2,1,fr,'acc'); }
+   if(front){R(9,e-1,eyes[0][0]-10,1,fr,'acc');R(eyes[1][0]+eyes[1][1]+1,e-1,30-eyes[1][0]-eyes[1][1]-1,1,fr,'acc')}
+   else if(fq){R(12,e-1,eyes[0][0]-13,1,fr,'acc')} else {R(18,e-1,eyes[0][0]-19,1,fr,'acc')} }
+  // mejillas, pecas, tirita
+  if(S.blush&&!side){ const c=mix(sk,'#e0707a',.3); if(front){R(13,hy+12,2,1,c,'skin');R(26,hy+12,2,1,c,'skin')} else {R(15,hy+12,2,1,c,'skin');R(28,hy+12,2,1,c,'skin')} }
+  if(S.blush&&side) R(25,hy+12,2,1,mix(sk,'#e0707a',.35),'skin');
+  if(S.freckles){ const fc=mix(sk,'#8a4a2a',.45); const pts=front?[[15,13],[17,14],[16,15],[23,13],[24,14],[25,15]]:fq?[[18,13],[19,14],[26,13],[28,14],[27,15]]:[[25,13],[27,14],[26,15]]; pts.forEach(([x,y])=>P(x,hy+y,fc,'skin')); }
+  if(S.plaster){ const pc='#f0d8a8', pd='#c89a6a'; const px=front?13:fq?16:25, py=hy+13; R(px,py,4,2,pc,'acc'); P(px+1,py,pd,'acc'); P(px+2,py+1,pd,'acc'); P(px,py,shade(pc,.4),'acc'); }
   // nariz
   if(front){R(21,hy+9,1,4,skS,'skin');P(19,hy+12,skS,'skin');R(19,hy+13,3,1,skD,'skin');P(20,hy+10,skL,'skin')}
   else if(fq){R(30,hy+9,1,4,sk,'skin');P(31,hy+11,sk,'skin');R(28,hy+13,3,1,skD,'skin');P(31,hy+12,skS,'skin')}
@@ -163,6 +175,19 @@ function paint(S,view,expr,seed){
    else if(fq){ Hh(L,hy+4,7,10); [3,2,1,2,3,1,2,2,1,2,1].forEach((d,i)=>Hh(L+7+i,hy+4,1,d)); }
    else if(side){ Hh(L,hy+4,12,12); [3,2,1,2,1,1].forEach((d,i)=>Hh(L+12+i,hy+4,1,d)); }
    else {Hh(L-1,hy+4,24,15); [2,1,3,1,2,3,1,2,1,3,2,1].forEach((d,i)=>Hh(L+i*2,hy+19,2,d));}
+  } else if(st==='sweep'){
+   for(const [x,y] of [[L+2,-3],[L+6,-4],[L+7,-3],[L+11,-4],[L+15,-3],[L+19,-2]]) Hh(x,hy+y,2,2);
+   Hh(L-1,hy+2,2,11); Hh(Rr-1,hy+2,2,10); Hh(L-2,hy+3,1,6); Hh(Rr+1,hy+3,1,5);
+   if(front){ for(let i=0;i<22;i++){ const d=Math.max(1,Math.round(4-i*0.17)); Hh(L+i,hy+4,1,d); } Hh(L-1,hy+13,2,2); Hh(Rr-1,hy+12,2,2); P(Rr-3,hy+5,null); }
+   else if(fq){ Hh(L,hy+4,7,10); for(let i=0;i<12;i++){ const d=Math.max(1,Math.round(4-i*0.3)); Hh(L+7+i,hy+4,1,d);} }
+   else if(side){ Hh(L,hy+4,12,12); [4,3,3,2,2,1].forEach((d,i)=>Hh(L+12+i,hy+4,1,d)); Hh(L+16,hy+3,3,1); }
+   else {Hh(L-1,hy+4,24,14); [2,1,3,1,2,3,1,2,1,3,2,1].forEach((d,i)=>Hh(L+i*2,hy+18,2,d));}
+  } else if(st==='bowl'){
+   Hh(L-1,hy+1,24,3); Hh(L-1,hy+4,3,6); Hh(Rr-2,hy+4,3,6); Hh(L-1,hy+10,2,1); Hh(Rr-1,hy+10,2,1);
+   if(front){ Hh(L,hy+4,22,2); for(let i=0;i<22;i+=2) if(i%4===0) P(L+i+1,hy+6,hc,'hair'); }
+   else if(fq){ Hh(L,hy+4,8,8); Hh(L+8,hy+4,13,2); Hh(L+18,hy+6,2,1); }
+   else if(side){ Hh(L-1,hy+4,13,9); Hh(L+12,hy+4,7,2); }
+   else Hh(L-1,hy+4,24,9);
   } else if(st==='curly'){
    Hh(L-2,hy-4,26,11); Hh(L,hy-5,22,1); Hh(L-3,hy-1,28,6);
    Hh(L-3,hy+5,4,9); Hh(Rr-1,hy+5,4,8);
@@ -194,8 +219,10 @@ function paint(S,view,expr,seed){
    else if(st==='long'){ if(x%3===0&&r2()<.6) P(x,y,hS,'hair'); else if(x%5===1&&y<hy+10&&r2()<.5) P(x,y,hL,'hair'); }
    else { if((x+2*y)%9===0&&r2()<.6) P(x,y,hS,'hair'); else if((x-y)%11===0&&y<hy+4&&r2()<.6) P(x,y,hL,'hair'); }
   }
-  if((back||bq)&&st!=='curly'){ const r3=rnd(seed*7+3); for(let x=L;x<Rr+1;x+=3){ const y0=hy+2+Math.floor(r3()*4), len=5+Math.floor(r3()*8); for(let y=y0;y<y0+len;y++) if(part[y]&&part[y][x]==='hair') P(x,y,hS,'hair'); if(part[y0-1]&&part[y0-1][x+1]==='hair') P(x+1,y0-1,hL,'hair'); } }
+  if((back||bq)&&st!=='curly'){ const r3=rnd(seed*7+3); for(let x=L+1;x<Rr+1;x+=4){ const y0=hy+3+Math.floor(r3()*4), len=4+Math.floor(r3()*6); for(let y=y0;y<y0+len;y++) if(part[y]&&part[y][x]==='hair') P(x,y,shade(hc,-.18),'hair'); if(part[y0-1]&&part[y0-1][x+1]==='hair') P(x+1,y0-1,hL,'hair'); } }
   if(st==='part'&&!back) R(L+6,hy-1,1,5,hD,'hair');
+  if(st==='sweep'&&!back&&!bq){ for(let k=0;k<5;k++){ const x0=L+4+k*4; P(x0,hy+1,hL,'hair'); P(x0-1,hy+2,hL,'hair'); P(x0-2,hy+3,hS,'hair'); P(x0-3,hy+4,hS,'hair'); } }
+  if(st==='bowl'){ R(L+3,hy,12,1,shade(hc,.4),'hair'); R(L+2,hy+1,4,1,shade(hc,.3),'hair'); if(front) for(let i=2;i<22;i+=3) P(L+i,hy+5,hS,'hair'); }
   if(st==='long'&&front) R(L+10,hy-1,2,4,hD,'hair');
   R(L+4,hy-1,5,1,hL,'hair'); R(L+3,hy,3,1,hL,'hair');
   if(st==='beehive'){R(L+7,hy-7,4,1,hL,'hair');P(L+14,hy-3,'#ffd35a','acc');P(L+15,hy-3,'#ffd35a','acc')}
