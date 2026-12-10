@@ -152,3 +152,11 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Qué tomar de Resident Evil | **Solo la estética** del Rezagado; su comportamiento sigue siendo el de los cortes de luz |
 | Aspecto | Según la imagen de referencia del autor: gigante flácido, cabeza pequeña y calva, cuello largo, boca enorme de dientes, ojos brillantes, piel verde azulada agrietada |
 | Mecánicas de Resident Evil para el juego | Salas seguras, recursos escasos, puzles y llaves, defensa de emergencia |
+
+## Tanda 20 · Estilo de pixel art
+| Pregunta | Decisión |
+|---|---|
+| Vista | Se mantiene la **isométrica** (la demo lateral solo era una prueba) |
+| Rasgos de *Into the Pit* | Caras grandes y expresivas, texturas sucias con tramado, contorno grueso |
+| Tamaño de personajes | **24 × 36 px** |
+| Formato de las pruebas | Imágenes fijas, no demos (primera: `arte/hoja_personajes.png`) |

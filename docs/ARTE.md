@@ -7,17 +7,27 @@ Objetivo: que **todo** el pixel art de Ashford Falls (mapa, edificios, props, pe
 | Elemento | Tamaño |
 |---|---|
 | **Baldosa isométrica** | **24 × 12 px** (proyección 2:1) |
-| **Personaje (frame)** | **16 × 24 px** |
+| **Personaje (frame)** | **24 × 36 px** (estilo de caras grandes; ver `arte/hoja_personajes.png`) |
 | Planta de edificio | Múltiplos de la baldosa (24 × 12) |
 | Altura de un piso | 24 px |
 | Props pequeños (papelera, boca de incendios) | Máx. 1 baldosa de base, ≤ 16 px de alto |
 
-> ⚠️ **Estado actual del código**: el Día 1 todavía usa baldosas de **32 × 16** (`src/iso.js`) y personajes de **20 × 32** (`src/art/characters.js`). La migración a 24 × 12 / 16 × 24 es la **primera tarea de arte** (ver `PENDIENTE.md`).
+> ⚠️ **Estado actual del código**: el Día 1 todavía usa baldosas de **32 × 16** (`src/iso.js`) y personajes de **20 × 32** (`src/art/characters.js`). La migración es la **primera tarea de arte** (ver `PENDIENTE.md`).
+>
+> ⚠️ **Por revisar**: con personajes de 24 × 36 y baldosas de 24 × 12, cada personaje mide 3 baldosas de alto. Habrá que comprobarlo en una captura del mapa.
+
+## Estilo de detalle (inspirado en *FNAF: Into the Pit*)
+
+Se mantiene la **vista isométrica**. Del estilo de referencia se toma solo el acabado del pixel art:
+- **Caras grandes y expresivas**: cabeza de unos 16 × 14 px, ojos blancos grandes (4 × 4) con pupila, cejas marcadas, mejillas. Expresiones mínimas: normal, sarcástico, miedo, enfado, hablar y parpadeo.
+- **Texturas sucias con tramado**: ropa y pelo con tramado en el lado de sombra y algo de «grano» suelto.
+- **Contorno grueso de 2 px**: anillo interior #140c1c + anillo exterior #2a1a3a.
+- No se copian personajes, logotipos ni nombres de esa saga.
 
 ## Reglas de consistencia
 
 1. **Paleta cerrada de ~32 colores.** Todos los sprites, fondos e interfaz usan solo colores de la paleta. Nada de colores sueltos en el código: todo sale de un único archivo (`src/art/palette.js`, por crear).
-2. **Contorno oscuro de 1 px** en personajes, props y edificios, siempre del mismo color de la paleta (morado muy oscuro, no negro puro).
+2. **Contorno grueso de 2 px** en personajes y props (interior #140c1c, exterior #2a1a3a); 1 px en edificios y suelo.
 3. **Luz siempre desde arriba a la izquierda.** Caras iluminadas: superior e izquierda. Caras en sombra: derecha. Lo mismo para edificios, props y personajes.
 4. **Sin escalados ni rotaciones.** Píxeles siempre enteros. El zoom de cámara solo en múltiplos enteros (×2, ×3, ×4). Nada de sprites estirados, girados ni con subpíxeles (la lluvia y las partículas también siguen esta regla).
 5. **Filtro NEAREST** siempre (ya activo en `render.js`).
