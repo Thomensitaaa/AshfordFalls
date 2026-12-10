@@ -252,8 +252,9 @@ function paint(S,view,expr,seed){
   const pal={K:[OUT,'hair'],D:[shade(hc,-.38),'hair'],H:[hc,'hair'],h:[shade(hc,.2),'hair'],L:[shade(hc,.45),'hair'],
    S:[sk,'skin'],s:[skL,'skin'],T:[skS,'skin'],U:[skD,'skin'],F:[fz,'skin'],B:[shade(hc,-.6),'eye'],E:[LASH,'eye'],W:['#f2ece6','eye'],w:['#d4c6cc','eye'],
    I:[S.iris,'eye'],o:['#ffffff','eye'],P:['#140a10','eye'],M:['#5a1a28','eye'],m:['#c87a78','eye'],G:['#7a5432','acc']};
-  const zz={hair:7,skin:5,eye:6,acc:8}; const X0=8+((fq||bq)?1:0), DY=1;
+  const zz={hair:7,skin:5,eye:6,acc:8}; const X0=(side?6:8)+((fq||bq)?1:0), DY=1;
   M.forEach((row,r)=>{ if(r>22) return; row.forEach((ch,c)=>{ const p=pal[ch]; if(!p) return; let cc=p[0]; const x=X0+c; if(!back&&!bq&&ch==='H'&&(x+2*r)%9===0) cc=shade(hc,-.22); if(ch==='h'&&(x-r)%7===0) cc=shade(hc,.4); z=zz[p[1]]; P(x,r+DY,cc,p[1]); }); });
+  if(side){ z=4; for(let y=18;y<26;y++)for(let x=17;x<22;x++) if(!col[y][x]||part[y][x]===''){ P(x,y,x===21||y<21?skS:sk,'skin'); } }
   if(back||bq||side) lockHair(col,part,Z,X0,DY,hc,side,S.map,seed);
  }
  if(S.walkman){ z=9; const hp='#3a3a4a';
