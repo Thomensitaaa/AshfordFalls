@@ -33,6 +33,7 @@ Después abre `http://localhost:8000`. (Abrir `index.html` con doble clic no fun
 | [`docs/PERSONAJES.md`](docs/PERSONAJES.md) | Fichas de personajes, secretos y relaciones |
 | [`docs/REGLAS.md`](docs/REGLAS.md) | Reglas del mundo y mecánicas de juego |
 | [`docs/CAPITULOS.md`](docs/CAPITULOS.md) | Estructura por capítulos y finales |
+| [`docs/MAPA.md`](docs/MAPA.md) | Mapa del pueblo: 12 zonas y la red de agua (acueducto, canales, alcantarillas) |
 | [`docs/ARTE.md`](docs/ARTE.md) | Guía de estilo de pixel art (escala 24 px, paleta, reglas) |
 | [`docs/CINEMATICAS.md`](docs/CINEMATICAS.md) | Estilo de las cinemáticas y escenas gore |
 | [`docs/JUGABLES.md`](docs/JUGABLES.md) | Los 4 personajes jugables, cambio de personaje e inventario |
