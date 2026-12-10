@@ -33,6 +33,11 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Turno diario en el videoclub con tareas variables
 - [ ] COMET RUN como minijuego jugable
 
+### Cinemáticas
+- [ ] Sistema de cinemáticas en el motor (cámara, zoom entero, viñetas superpuestas, cuadros de diálogo)
+- [ ] Arte de viñetas gore ultradetalladas (primera: la muerte de Mercer)
+- [ ] Cambiar en el Día 1 la nota del Rezagado y la frase del teléfono a la nueva regla de los cortes de luz
+
 ### Historia
 - [ ] Capítulo 1 · Día 2: rescate de Tommy Briggs
 - [ ] Ajustar diálogos del Día 1 al canon (por ejemplo, pistas de que Dot, Gus y Holloway son Vigilantes)

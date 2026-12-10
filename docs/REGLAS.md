@@ -16,8 +16,9 @@
 ### Los Rezagados
 - **Qué son**: adultos que de niños fueron nombrados y «volvieron» vacíos. Sirven a Pip.
 - **Aspecto**: altos, demasiado delgados, brazos hasta las rodillas.
-- **Regla principal**: **solo se mueven cuando no los miras.**
-- Odian la luz directa.
+- **Regla principal**: **se mueven en los cortes de luz.** Solo avanzan cuando una luz parpadea o se apaga, o cuando la imagen tiene estática. Con luz estable se quedan quietos.
+- El jugador controla el peligro: encender, apagar, reparar o romper luces cambia por dónde pueden avanzar.
+- Odian la luz directa y estable.
 - De día parecen vecinos normales con la mirada perdida. Descubrir quién es Rezagado es parte del misterio.
 
 ### Los Ahogados del embalse

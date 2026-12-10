@@ -128,3 +128,17 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Kevin | Escalar y colarse |
 | Danny | Inventor (combina y repara objetos) |
 | Carla | Enciclopedia (lee documentos y descifra pistas) |
+
+## Tanda 17 · Cinemáticas y gore
+| Pregunta | Decisión |
+|---|---|
+| «Cheese pull» | Cuerpo partido en dos que se estira (carne y tendones tensos entre las dos mitades) |
+| Víctima | El agente Mercer |
+| Estilo | **Motor del juego + viñetas**, con las viñetas gore **ultradetalladas** (ver `CINEMATICAS.md`) |
+| Cuándo | Inicio y final de capítulo, emisiones de Pip a las 3:33, flashbacks (1910, 1962, 1979), capturas y muertes |
+
+## Tanda 18 · Criaturas (a medias)
+| Pregunta | Decisión |
+|---|---|
+| Regla del Rezagado | **Se mueve en los cortes de luz**: solo avanza cuando una luz parpadea o se apaga, o cuando hay estática |
+| Criaturas nuevas, asesino de Mercer, «el otro lado» | Pendiente |
