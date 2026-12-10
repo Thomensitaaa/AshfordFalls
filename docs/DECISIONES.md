@@ -160,3 +160,9 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Rasgos de *Into the Pit* | Caras grandes y expresivas, texturas sucias con tramado, contorno grueso |
 | Tamaño de personajes | **24 × 36 px** |
 | Formato de las pruebas | Imágenes fijas, no demos (primera: `arte/hoja_personajes.png`) |
+
+## Tanda 21 · Ajustes de la hoja de personajes
+| Pregunta | Decisión |
+|---|---|
+| Detalle | Ojos menos abiertos, que los personajes no parezcan tan «kawaii» |
+| Formato | Una imagen por personaje (`arte/personaje_*.png`); la hoja conjunta anterior queda como `hoja_personajes_v1.png` |
