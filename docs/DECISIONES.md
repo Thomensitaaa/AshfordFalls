@@ -173,3 +173,8 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Proporciones | Menos chibi: cabeza más pequeña, cuerpo y piernas más largos |
 | Caras | Más delgadas, con mentón |
 | Pelo | Mejor trabajado: volumen, mechones y brillos |
+
+## Ronda 23 — Personajes "más chulos", estilo Into the Pit
+- Nuevas hojas de personaje a **40×64 px** (antes 24×36): ojos con párpado e iris, nariz y boca con sombra, mechones de pelo, ropa con textura, contorno de 1 px y líneas interiores.
+- 5 vistas isométricas (S, SE, E, NE, N) + 6 expresiones.
+- **Pendiente de confirmar:** subir el tamaño del sprite en el juego a 40×64 (afecta escala de tiles y cámara).
