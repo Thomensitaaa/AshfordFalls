@@ -8,7 +8,9 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Fecha exacta del Día 1 (propuesta: jueves 3 de abril de 1986)
 - [ ] Edad de Tommy Briggs (propuesta: 10)
 - [ ] ¿Quién apagó la tele de Karen en 1962? (¿su padre? ¿Whitaker?)
-- [ ] ¿Quiénes son Rezagados entre los vecinos de día?
+- [ ] ¿Quiénes son Rezagados entre los vecinos de día? (Con el nuevo aspecto gigante, ¿siguen pareciendo vecinos normales de día?)
+- [ ] Tipos de Rezagado (¿uno por época: 1910, 1962, 1986?) y si se ven restos de su ropa
+- [ ] Nombre del hermano pequeño de Kevin
 - [ ] Nombres y textos definitivos de los 5 finales
 - [ ] Filtro opcional de gore en las opciones
 
@@ -28,6 +30,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] **Cambio de personaje**: rueda + cámara aérea, rutinas de los 4 jugables (ver `JUGABLES.md`)
 - [ ] **Inventario nuevo**: mochila en cuadrícula por personaje, expediente compartido, 2 ranuras rápidas, combinar objetos, dinero y tienda (ampliar `ui.renderInv` y `g.inv`)
 - [ ] Nuevas zonas: garaje de Danny, biblioteca municipal
+- [ ] Salas seguras con baúl, recursos escasos, puzles y llaves, defensa de emergencia
+- [ ] Redibujar el Rezagado con el nuevo aspecto (24×48)
 - [ ] Game over nocturno con escena de captura
 - [ ] Sistema de relaciones visible (ya existe `g.rel()`)
 - [ ] Turno diario en el videoclub con tareas variables

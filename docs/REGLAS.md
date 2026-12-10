@@ -15,7 +15,13 @@
 
 ### Los Rezagados
 - **Qué son**: adultos que de niños fueron nombrados y «volvieron» vacíos. Sirven a Pip.
-- **Aspecto**: altos, demasiado delgados, brazos hasta las rodillas.
+- **Aspecto** (estética de horror biológico al estilo Resident Evil; boceto en `ejemplos/rezagado.html`):
+  - Enormes y pesados: hombros caídos, pecho y barriga flácidos, brazos gruesos hasta las rodillas.
+  - Cabeza pequeña y calva, sobre un cuello largo y grueso lleno de pliegues.
+  - Boca de lado a lado, sin labios, con dientes largos y finos.
+  - Ojos pequeños y brillantes: en un apagón son lo único que se ve, junto con los dientes.
+  - Piel verde azulada, **agrietada como el barro seco del embalse**: volvieron «de abajo».
+  - Sprite de 24×48 px (el doble de alto que un humano) *(provisional)*.
 - **Regla principal**: **se mueven en los cortes de luz.** Solo avanzan cuando una luz parpadea o se apaga, o cuando la imagen tiene estática. Con luz estable se quedan quietos.
 - El jugador controla el peligro: encender, apagar, reparar o romper luces cambia por dónde pueden avanzar.
 - Odian la luz directa y estable.
@@ -86,6 +92,13 @@ Cuando está alto:
 
 - **Solo al terminar cada día.** Perder una noche cuesta caro.
 - *(El código actual del Día 1 tiene autoguardado; hay que adaptarlo. Ver `PENDIENTE.md`.)*
+
+## Mecánicas de supervivencia (inspiradas en Resident Evil)
+
+- **Salas seguras**: Rewind Video, Dot's Diner (mientras no se descubra a Dot), la casa de cada jugable. Ninguna criatura entra; suena música tranquila y hay un **baúl** común para dejar objetos. *(Que Dot sea Vigilante convierte su diner en una sala segura que deja de serlo.)*
+- **Recursos escasos**: pilas, petardos, vendas, carretes de flash y monedas, contados. Hay que decidir cuándo gastarlos.
+- **Puzles y llaves**: cerraduras, mecanismos (cuadro eléctrico, proyector de Fairhaven, compuertas de la presa) y llaves con símbolos (el logo del Canal 9, el cometa, la presa).
+- **Defensa de emergencia**: objetos de un solo uso para librarse de un agarre: petardo, spray, flash de cámara. Sin uno de ellos, el agarre es una captura.
 
 ## Sistemas de juego
 

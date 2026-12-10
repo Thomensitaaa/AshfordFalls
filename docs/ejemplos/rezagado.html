@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashford Falls · Rezagado (boceto)</title>
+<meta name="claude:search" content="Boceto en pixel art de una criatura de terror para un videojuego: un gigante calvo de piel verde azulada agrietada, con cuello largo, boca enorme llena de dientes y ojos brillantes. Muestra el sprite del juego con luz, en penumbra y a oscuras, comparado con un humano, y un primer plano para las cinemáticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ficha de criatura de un cuaderno de monstruos, seca y precisa
+   IDEA: la página del Cuaderno de criaturas del juego
+   PICTURE: el sprite en tres luces y el primer plano grande
+   COLOUR and TYPE: noche violeta del juego + los verdes de la piel; VT323 y Press Start 2P
+   LAYOUT: cabecera, banda de sprites, primer plano y ficha al lado */
+:root{color-scheme:dark;--bg:#06050b;--ink:#f4ecdc;--dim:#b8a8c8;--pink:#ff4fb0;--gold:#ffd35a;--teal:#8ac8b8;--panel:#120a22;--edge:#5a2a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.3 'VT323',monospace;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(18px,3vw,28px);color:var(--gold);text-shadow:3px 3px 0 #3a1a00}
+h2{font-size:clamp(12px,1.6vw,15px);color:var(--pink);margin-bottom:12px}
+.lede{color:var(--dim);max-width:66ch;margin:12px 0 0}
+.panel{background:var(--panel);border:2px solid var(--edge);padding:clamp(14px,2.5vw,24px)}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.cell{text-align:center}.cell span{display:block;font-size:17px;color:var(--dim);margin-top:6px}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#0a0614;border:2px solid #1a1020}
+.grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:24px;align-items:start}
+ul{margin:0;padding-left:20px}li{margin:3px 0}b{color:var(--teal);font-weight:400}
+.small{font-size:17px;color:var(--dim)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>El Rezagado · boceto nuevo</h1>
+  <p class="lede">Estética de horror biológico al estilo Resident Evil, con identidad propia: la piel está agrietada como el barro seco del embalse. Su comportamiento no cambia: solo avanza en los cortes de luz.</p>
+</header>
+<main class="band" style="padding-top:0">
+  <section class="panel">
+    <h2>Sprite del juego (24×48 px, ×4)</h2>
+    <div class="row">
+      <div class="cell"><canvas id="s1" width="24" height="48"></canvas><span>Con luz</span></div>
+      <div class="cell"><canvas id="s2" width="24" height="48"></canvas><span>Penumbra</span></div>
+      <div class="cell"><canvas id="s3" width="24" height="48"></canvas><span>Apagón</span></div>
+      <div class="cell"><canvas id="cmp" width="44" height="48"></canvas><span>Al lado de Jason (16×24)</span></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="panel">
+      <h2>Primer plano (viñeta, ×3)</h2>
+      <canvas id="big" width="96" height="120"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Ficha</h2>
+      <ul>
+        <li><b>Silueta</b>: enorme y pesado. Hombros caídos, pecho y barriga flácidos, brazos gruesos que cuelgan hasta las rodillas.</li>
+        <li><b>Cabeza</b>: pequeña y calva, sobre un cuello largo y grueso lleno de pliegues.</li>
+        <li><b>Boca</b>: de lado a lado, sin labios, con dientes largos y finos.</li>
+        <li><b>Ojos</b>: pequeños y brillantes. En un apagón es lo único que se ve, junto con los dientes.</li>
+        <li><b>Piel</b>: verde azulada, agrietada como el barro seco del embalse: volvieron «de abajo».</li>
+        <li><b>Tamaño</b>: 24×48 px, el doble de alto que un humano.</li>
+        <li><b>Movimiento</b>: sin cambios. Solo avanza cuando una luz parpadea o se apaga.</li>
+      </ul>
+      <p class="small">Boceto para decidir el aspecto; no es el sprite final.</p>
+    </section>
+  </div>
+</main>
+<script>
+{
+const C = { o:'#0a0614', d:'#10201f', t1:'#1f4a48', t2:'#2f6a66', t3:'#4a8a84', t4:'#8ac8b8', crack:'#0f2a28', eye:'#fff2b0', glow:'#ffd35a', tooth:'#e8e0c8', mouth:'#1a0a10' };
+const hum = ['.....oooooo.....','....ohhhhhho....','...oooooooooo...','....osssssSo....','....oseSseSo....','....osssssSo....','.....ossSSo.....','...oouuuuuUoo...','..ouuuuuuuuuUo..','..ouuuuuuuuuUo..','..osouuuuuUoso..','...oouuuuuUoo...','....opppppppo...','....opppppppo...','....oppo.oppo...','....oppo.oppo...','....oppo.oppo...','....oppo.oppo...','....oppo.oppo...','....oppo.oppo...','....oppo.oppo...','...okkko.okkko..','...ooooo.ooooo..','................'];
+const HM = { o:'#1a1020', h:'#b98a56', s:'#f1c7a0', S:'#d8a07a', e:'#22142a', u:'#c8283c', U:'#8a1a2a', p:'#c2a46a', k:'#f2f2f2' };
+
+// Perfil de anchura por fila (centro x=12) para el sprite de 24x48
+function body(x, ox, oy, mode) {
+  const P = (px, py, c) => { x.fillStyle = c; x.fillRect(ox + px, oy + py, 1, 1); };
+  const prof = y => y < 2 ? 2 : y < 7 ? 3 : y < 13 ? 2.5 + (y - 7) * .25 : y < 17 ? 4 + (y - 13) * 1.6 : y < 34 ? 10.5 - Math.max(0, y - 28) * .3 + (y > 20 && y < 30 ? .5 : 0) : 0;
+  const lit = mode === 0, dim = mode === 1, dark = mode === 2;
+  if (!dark) {
+    for (let y = 0; y < 34; y++) {
+      const w = prof(y); if (!w) continue; const l = Math.round(12 - w), r = Math.round(12 + w);
+      for (let px = l; px < r; px++) {
+        const f = (px - l) / Math.max(1, r - l);
+        let c = f < .25 ? C.t3 : f < .7 ? C.t2 : C.t1;
+        if (y < 3 && f < .5) c = C.t4;
+        if (dim) c = f < .3 ? C.t1 : C.d;
+        if (((px * 7 + y * 13) % 11 === 0 || (px * 3 + y * 5) % 17 === 0) && y > 13) c = C.crack;
+        P(px, y, c);
+      }
+      if (lit) { P(l, y, C.o); P(r - 1, y, C.o); }
+    }
+    // brazos
+    for (let y = 15; y < 38; y++) { for (const [ax, c] of [[1, C.t3], [2, C.t2], [21, C.t1], [22, C.t1]]) P(ax + (y > 30 ? (ax < 12 ? 0 : 0) : 0), y, dim ? C.d : c); P(0, y, C.o); P(23, y, C.o); }
+    for (const fx of [0, 2, 21, 23]) { P(fx, 38, dim ? C.d : C.t1); P(fx, 39, C.o); }
+    // piernas
+    for (let y = 34; y < 47; y++) { for (const lx of [7, 8, 9, 10, 14, 15, 16, 17]) P(lx, y, dim ? C.d : lx < 9 || lx === 14 ? C.t2 : C.t1); P(6, y, C.o); P(11, y, C.o); P(13, y, C.o); P(18, y, C.o); }
+    for (let px = 6; px < 19; px++) if (px !== 12) P(px, 47, C.o);
+    for (let px = 9; px < 15; px++) P(px, -0 + 0, C.o);
+  }
+  // boca y ojos (siempre visibles; en apagón es lo único que se ve)
+  for (let px = 9; px < 15; px++) P(px, 5, C.mouth);
+  for (let px = 9; px < 15; px += 1) if (px % 2) P(px, 4, C.tooth); else P(px, 6, C.tooth);
+  P(10, 2, C.eye); P(13, 2, C.eye);
+  if (dark) { x.globalAlpha = .35; P(9, 2, C.glow); P(11, 2, C.glow); P(12, 2, C.glow); P(14, 2, C.glow); x.globalAlpha = 1; }
+}
+function sprite(id, mode) { const cv = document.getElementById(id), x = cv.getContext('2d'); x.fillStyle = mode === 0 ? '#2a1a3a' : mode === 1 ? '#140c22' : '#05030a'; x.fillRect(0, 0, 24, 48); body(x, 0, 0, mode); }
+sprite('s1', 0); sprite('s2', 1); sprite('s3', 2);
+{ const cv = document.getElementById('cmp'), x = cv.getContext('2d'); x.fillStyle = '#2a1a3a'; x.fillRect(0, 0, 44, 48); body(x, 20, 0, 0);
+  hum.forEach((row, r) => [...row].forEach((ch, q) => { if (ch !== '.') { x.fillStyle = HM[ch]; x.fillRect(2 + q, 24 + r, 1, 1); } })); }
+
+// Primer plano 96x120
+{ const cv = document.getElementById('big'), x = cv.getContext('2d'), R = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
+  for (let y = 0; y < 120; y++) R(0, y, 96, 1, y < 60 ? '#140c22' : '#1a1020');
+  R(0, 40, 22, 80, '#3a0a14'); // puerta roja al fondo, en sombra
+  const prof = y => y < 6 ? 6 + y * 1.6 : y < 24 ? 15 - Math.max(0, y - 18) * .4 : y < 30 ? 12.5 - (y - 24) * .2 : y < 58 ? 11 + (y - 30) * .18 : y < 72 ? 16 + (y - 58) * 2.2 : 46;
+  for (let y = 0; y < 120; y++) {
+    const w = prof(y), l = Math.round(48 - w), r = Math.round(48 + w);
+    for (let px = l; px < r; px++) {
+      const f = (px - l) / (r - l);
+      let c = f < .18 ? C.t4 : f < .4 ? C.t3 : f < .75 ? C.t2 : C.t1;
+      if (y > 2 && ((px * 5 + y * 3) % 13 === 0 || (px + y * 7) % 23 === 0 || ((px - y) % 19 === 0 && f > .3))) c = C.crack;
+      if (y >= 30 && y < 60 && (y % 5 === 0) && f > .2 && f < .85) c = C.t1; // pliegues del cuello
+      R(px, y, 1, 1, c);
+    }
+    R(l - 1, y, 1, 1, C.o); R(r, y, 1, 1, C.o);
+  }
+  // boca enorme
+  R(34, 16, 28, 7, C.mouth);
+  for (let i = 0; i < 14; i++) { const tx = 34 + i * 2; R(tx, 16, 1, 3 + (i % 3), C.tooth); R(tx + 1, 23 - 2 - (i % 2) * 2, 1, 2 + (i % 2) * 2, C.tooth); }
+  R(33, 15, 30, 1, C.t1); R(33, 23, 30, 1, C.t1);
+  // ojos brillantes
+  for (const ex of [39, 54]) { x.globalAlpha = .3; R(ex - 2, 7, 6, 4, C.glow); x.globalAlpha = 1; R(ex, 8, 2, 2, C.eye); }
+  R(37, 6, 6, 1, C.t1); R(52, 6, 6, 1, C.t1);
+}
+// escala entera
+function fit() { document.querySelectorAll('canvas').forEach(c => { const s = c.id === 'big' ? 3 : 4; c.style.width = c.width * s + 'px'; c.style.height = c.height * s + 'px'; }); }
+fit();
+}
+</script>
+</body>
+</html>

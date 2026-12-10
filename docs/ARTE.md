@@ -36,6 +36,7 @@ Pieles             : #f2d2b8 #f1c7a0 #d8a07a #c88a60 #8a5a3a #6a4028
 Madera / tierra    : #8a5a3a #5a3a2a #c2a46a
 Azules / ropa      : #2e4a7a #4a6aa0 #7a9ac8 #1f2a55
 Grises / claros    : #3a3a4a #8a8a8a #dcdcdc #f4ecdc
+Verdes (Rezagado)  : #0f2a28 #1f4a48 #2f6a66 #4a8a84 #8ac8b8
 ```
 
 *(Hay que cerrarla en 32 exactos al hacer la migración; los colores de los PNJ actuales se ajustarán al más cercano.)*
@@ -48,6 +49,6 @@ Grises / claros    : #3a3a4a #8a8a8a #dcdcdc #f4ecdc
 
 ## Criaturas
 
-- **Rezagado**: rompe la escala a propósito: **16 × 40 px**, más alto que cualquier humano. Mismo contorno y paleta.
+- **Rezagado**: rompe la escala a propósito: **24 × 48 px**, el doble de alto que un humano. Gigante flácido de piel verde azulada agrietada, cuello largo, boca de dientes y ojos brillantes (ver `ejemplos/rezagado.html`).
 - **Ahogados**: tonos verdosos y apagados dentro de la paleta, con brillo húmedo de 1 px.
 - **Señorita Pip**: solo aparece en pantalla de TV (estética de emisión, scanlines). Es el único sprite «de vídeo».

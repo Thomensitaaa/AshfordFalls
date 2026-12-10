@@ -145,3 +145,10 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Muerte de Mercer | La causa un Rezagado al final del Capítulo 2, en Fairhaven, protegiendo a la pandilla durante un apagón |
 | «El otro lado» | El Canal Muerto |
 | Vínculos de la pandilla | Kevin: su hermano pequeño es el próximo nombrado. Danny: su abuelo trabajó en la presa de 1934. Carla: su tía es Lisa Marsh, de Fairhaven |
+
+## Tanda 19 · Rezagado al estilo Resident Evil
+| Pregunta | Decisión |
+|---|---|
+| Qué tomar de Resident Evil | **Solo la estética** del Rezagado; su comportamiento sigue siendo el de los cortes de luz |
+| Aspecto | Según la imagen de referencia del autor: gigante flácido, cabeza pequeña y calva, cuello largo, boca enorme de dientes, ojos brillantes, piel verde azulada agrietada |
+| Mecánicas de Resident Evil para el juego | Salas seguras, recursos escasos, puzles y llaves, defensa de emergencia |
