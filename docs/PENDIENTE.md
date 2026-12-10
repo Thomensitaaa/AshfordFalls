@@ -48,3 +48,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 
 ### Publicación
 - [ ] GitHub Pages. Ojo: en repos **privados** Pages necesita un plan de pago de GitHub (Pro o superior)
+
+## Siguiente sesión (orden acordado)
+1. Integrar los personajes 40×64 en el juego: redibujar animaciones (andar 4, correr 4, idle 2, sentarse, acción) desde `docs/arte/generador_hoja_personajes.html`; ajustar tiles y cámara.
+2. Rezagado en el estilo nuevo (referencia: piel verdosa agrietada, cuello largo, boca dentada, ojos brillantes).
+3. Tiles del pueblo: casas, acueductos, calles, canal.
