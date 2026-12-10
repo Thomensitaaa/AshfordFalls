@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashford Falls · Hoja de animaciones</title>
+<meta name="claude:search" content="Hoja de sprites del juego de pixel art Ashford Falls que muestra a cada personaje y sus animaciones (reposo, andar, correr, sentado y acción) en cada una de las ocho direcciones. Cada fila enseña los fotogramas ampliados y una vista previa animada a la velocidad del motor. Incluye una comparativa de todo el reparto y una lista de las animaciones que todavía faltan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06050b;--ink:#f4ecdc;--dim:#b8a8c8;--pink:#ff4fb0;--cyan:#28e0ff;--gold:#ffd35a;--panel:#120a22;--edge:#5a2a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.3 'VT323',monospace;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,12px)}
+h1,h2,h3{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.4;margin:0;text-wrap:balance}
+h1{font-size:clamp(15px,3vw,28px);color:var(--gold);text-shadow:3px 3px 0 #3a1a00}
+h2{font-size:clamp(12px,1.7vw,16px);color:var(--pink);margin:0 0 14px}
+.lede{color:var(--dim);margin:12px 0 0;max-width:72ch}
+.lede b{color:var(--ink);font-weight:400}
+section{margin-top:28px;background:var(--panel);border:2px solid var(--edge);padding:clamp(12px,2vw,22px);box-shadow:5px 5px 0 #0a0614}
+.picker{display:flex;flex-wrap:wrap;gap:8px}
+.picker + .picker{margin-top:14px}
+.picker .lab{font:10px 'Press Start 2P',monospace;color:var(--cyan);width:100%;margin-bottom:2px}
+button{font:20px 'VT323',monospace;color:var(--ink);background:#1c1030;border:2px solid var(--edge);min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer}
+button:hover{border-color:var(--cyan)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#06050b}
+button.reroll{border-style:dashed;color:var(--gold)}
+button.mir{font-style:italic}
+.cur{font:11px 'Press Start 2P',monospace;color:var(--gold);margin:0 0 16px;line-height:1.6}
+.cur span{color:var(--dim)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px dashed #3a1f55}
+.row:first-of-type{border-top:0}
+.row .name{font:10px 'Press Start 2P',monospace;color:var(--cyan);line-height:1.6}
+.row .name small{display:block;font:17px 'VT323',monospace;color:var(--dim);margin-top:4px}
+.frames{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cell canvas{display:block;background:#0b0716;border:1px solid #2a1840;image-rendering:pixelated;image-rendering:crisp-edges}
+.cell i{font:15px 'VT323',monospace;color:var(--dim);font-style:normal}
+.cell.live canvas{border:2px solid var(--gold);background:#140c26}
+.cell.live i{color:var(--gold)}
+.sep{width:2px;align-self:stretch;background:var(--edge);margin:0 4px}
+.cast{display:flex;flex-wrap:wrap;gap:14px 10px}
+.cast .cell{width:84px}
+.cast .cell i{text-align:center;line-height:1}
+.cast .cell canvas{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:20px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #3a1f55;vertical-align:top}
+th{font:10px 'Press Start 2P',monospace;color:var(--cyan)}
+td.st{white-space:nowrap}
+.ok{color:#7cf08a}.no{color:var(--pink)}
+tr.have td:nth-child(2){color:var(--dim)}
+.note{color:var(--dim);margin:12px 0 0;font-size:19px}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:8px}
+  .sep{display:none}
+  table{font-size:18px}
+  th,td{padding:6px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ashford Falls · Hoja de animaciones</h1>
+    <p class="lede">Los sprites miden ahora <b>20×32 px</b>; la guía de estilo pide <b>16×24 px</b>. Esta hoja enseña qué animaciones existen hoy para cada personaje y dirección.</p>
+  </header>
+
+  <section aria-labelledby="sel-h">
+    <h2 id="sel-h">Personaje y dirección</h2>
+    <div class="picker" id="chars" role="group" aria-label="Personaje"><span class="lab">Personaje</span></div>
+    <div class="picker" id="views" role="group" aria-label="Dirección"><span class="lab">Dirección (SO, O y NO son espejo de SE, E y NE)</span></div>
+  </section>
+
+  <section aria-labelledby="sheet-h">
+    <h2 id="sheet-h">Animaciones</h2>
+    <p class="cur" id="cur"></p>
+    <div id="sheet"></div>
+  </section>
+
+  <section aria-labelledby="cast-h">
+    <h2 id="cast-h">Reparto (reposo, vista S)</h2>
+    <div class="cast" id="cast"></div>
+    <p class="note">Toca un personaje para verlo arriba.</p>
+  </section>
+
+  <section aria-labelledby="miss-h">
+    <h2 id="miss-h">Animaciones que faltan</h2>
+    <table>
+      <thead><tr><th>Estado</th><th>Animación</th><th>Quién la necesita</th></tr></thead>
+      <tbody id="miss"></tbody>
+    </table>
+    <p class="note">Las cinco primeras ya existen en el atlas (12 fotogramas por vista). El resto hay que dibujarlas.</p>
+  </section>
+</main>
+
+<script>
+// Stub mínimo de PIXI: characters.js solo lo usa para envolver el canvas en texturas.
+window.PIXI = {
+  SCALE_MODES: { NEAREST: 0 },
+  BaseTexture: { from: c => ({ canvas: c }) },
+  Rectangle: class { constructor(x, y, w, h) { Object.assign(this, { x, y, width: w, height: h }); } },
+  Texture: class {
+    constructor(base, rect) { this.base = base; this.rect = rect; }
+    static from(c) { return { canvas: c }; }
+  },
+};
+</script>
+<script type="module">
+import { CW, CH, VIEWS, POSES, buildCharacter, buildRezagado } from './src/art/characters.js';
+import { JASON, NPCS, pedSpec } from './src/data/npcs.js';
+
+const narrow = () => matchMedia('(max-width:640px)').matches;
+const scale = () => (narrow() ? 3 : 4);
+
+// Animaciones según el motor (src/engine/entities.js)
+const ANIMS = [
+  { key: 'idle', label: 'Idle (2)', desc: 'reposo · 1,6 fps', fps: 1.6 },
+  { key: 'walk', label: 'Andar (4)', desc: '8 fps', fps: 8 },
+  { key: 'run', label: 'Correr (4)', desc: '12 fps', fps: 12 },
+  { key: 'sit', label: 'Sentado (1)', desc: 'fotograma fijo', fps: 0 },
+  { key: 'act', label: 'Acción (1)', desc: 'fotograma fijo', fps: 0 },
+];
+// Vistas: las tres últimas son espejo horizontal
+const VIEW_OPTS = [
+  { id: 'S', src: 'S', flip: false }, { id: 'SE', src: 'SE', flip: false }, { id: 'E', src: 'E', flip: false },
+  { id: 'NE', src: 'NE', flip: false }, { id: 'N', src: 'N', flip: false },
+  { id: 'SO', src: 'SE', flip: true }, { id: 'O', src: 'E', flip: true }, { id: 'NO', src: 'NE', flip: true },
+];
+
+let pedSeed = 1986;
+const cache = new Map();
+function charList() {
+  return [
+    { id: 'jason', name: 'Jason', spec: JASON.spec },
+    ...NPCS.map(n => ({ id: n.id, name: n.name, spec: n.spec })),
+    { id: 'ped', name: 'Peatón', get spec() { return pedSpec(pedSeed); } },
+    { id: 'rez', name: 'Rezagado', rez: true },
+  ];
+}
+const CHARS = charList();
+function built(c) {
+  const k = c.id === 'ped' ? 'ped:' + pedSeed : c.id;
+  if (!cache.has(k)) cache.set(k, c.rez ? buildRezagado().map(t => t.canvas) : buildCharacter(c.spec).atlas);
+  return cache.get(k);
+}
+
+const state = { char: 'jason', view: 'S' };
+const timers = [];
+const stopTimers = () => { while (timers.length) cancelAnimationFrame(timers.pop()); };
+
+function frameCanvas(src, sx, sy, w, h, s, flip) {
+  const c = document.createElement('canvas');
+  c.width = w * s; c.height = h * s;
+  const x = c.getContext('2d');
+  x.imageSmoothingEnabled = false;
+  drawInto(x, src, sx, sy, w, h, s, flip);
+  return c;
+}
+function drawInto(x, src, sx, sy, w, h, s, flip) {
+  x.clearRect(0, 0, w * s, h * s);
+  x.save();
+  if (flip) { x.translate(w * s, 0); x.scale(-1, 1); }
+  x.drawImage(src, sx, sy, w, h, 0, 0, w * s, h * s);
+  x.restore();
+}
+function cell(canvas, caption, live) {
+  const d = document.createElement('div');
+  d.className = 'cell' + (live ? ' live' : '');
+  const i = document.createElement('i'); i.textContent = caption;
+  d.append(canvas, i);
+  return d;
+}
+function animate(canvas, frames, fps, draw) {
+  if (!fps || frames.length < 2) { draw(frames[0]); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const f = Math.floor(((now - t0) / 1000) * fps) % frames.length;
+    if (canvas._f !== f) { canvas._f = f; draw(frames[f]); }
+    timers.push(requestAnimationFrame(tick));
+  };
+  tick(t0);
+}
+function row(label, desc, cells) {
+  const r = document.createElement('div'); r.className = 'row';
+  const n = document.createElement('div'); n.className = 'name';
+  n.innerHTML = label + '<small>' + desc + '</small>';
+  const f = document.createElement('div'); f.className = 'frames';
+  f.append(...cells);
+  r.append(n, f);
+  return r;
+}
+
+function renderSheet() {
+  stopTimers();
+  const s = scale();
+  const c = CHARS.find(c => c.id === state.char);
+  const sheet = document.getElementById('sheet');
+  sheet.textContent = '';
+  const cur = document.getElementById('cur');
+  if (c.rez) {
+    cur.innerHTML = 'Rezagado <span>· 18×46 px · sin direcciones</span>';
+    const fr = built(c);
+    const cells = fr.map((cv, i) => cell(frameCanvas(cv, 0, 0, 18, 46, s, false), 'f' + (i + 1)));
+    const live = document.createElement('canvas'); live.width = 18 * s; live.height = 46 * s;
+    const lx = live.getContext('2d'); lx.imageSmoothingEnabled = false;
+    animate(live, fr, 4, cv => drawInto(lx, cv, 0, 0, 18, 46, s, false));
+    const sep = document.createElement('span'); sep.className = 'sep';
+    sheet.append(row('Rezagado (3)', 'bucle · 4 fps', [...cells, sep, cell(live, 'en vivo', true)]));
+    document.getElementById('views').classList.add('off');
+    return;
+  }
+  const v = VIEW_OPTS.find(o => o.id === state.view);
+  const r = VIEWS.indexOf(v.src);
+  cur.innerHTML = c.name + ' <span>· vista ' + v.id + (v.flip ? ' (espejo de ' + v.src + ')' : '') + ' · ' + CW + '×' + CH + ' px</span>';
+  const atlas = built(c);
+  for (const a of ANIMS) {
+    const cols = POSES.map((p, i) => [p, i]).filter(([p]) => p[0] === a.key).map(([, i]) => i);
+    const cells = cols.map((col, k) => cell(frameCanvas(atlas, col * CW, r * CH, CW, CH, s, v.flip), 'f' + (k + 1)));
+    const live = document.createElement('canvas'); live.width = CW * s; live.height = CH * s;
+    const lx = live.getContext('2d'); lx.imageSmoothingEnabled = false;
+    animate(live, cols, a.fps, col => drawInto(lx, atlas, col * CW, r * CH, CW, CH, s, v.flip));
+    const sep = document.createElement('span'); sep.className = 'sep';
+    sheet.append(row(a.label, a.desc, [...cells, sep, cell(live, a.fps ? 'en vivo' : 'fijo', true)]));
+  }
+}
+
+function renderButtons() {
+  const ch = document.getElementById('chars');
+  ch.querySelectorAll('button').forEach(b => b.remove());
+  for (const c of CHARS) {
+    const b = document.createElement('button');
+    b.textContent = c.name; b.dataset.id = c.id;
+    b.setAttribute('aria-pressed', String(c.id === state.char));
+    b.onclick = () => select(c.id);
+    ch.append(b);
+    if (c.id === 'ped') {
+      const o = document.createElement('button');
+      o.className = 'reroll'; o.textContent = 'Otro'; o.title = 'Otro peatón al azar';
+      o.onclick = () => { pedSeed = (Math.random() * 1e9) | 0; select('ped'); renderCast(); };
+      ch.append(o);
+    }
+  }
+  const vw = document.getElementById('views');
+  vw.querySelectorAll('button').forEach(b => b.remove());
+  const rez = state.char === 'rez';
+  for (const v of VIEW_OPTS) {
+    const b = document.createElement('button');
+    b.textContent = v.id; b.className = v.flip ? 'mir' : '';
+    b.setAttribute('aria-pressed', String(!rez && v.id === state.view));
+    b.disabled = rez;
+    if (rez) b.style.opacity = .4;
+    b.onclick = () => { state.view = v.id; renderButtons(); renderSheet(); };
+    vw.append(b);
+  }
+}
+function select(id) { state.char = id; renderButtons(); renderSheet(); }
+
+function renderCast() {
+  const box = document.getElementById('cast');
+  box.textContent = '';
+  for (const c of CHARS) {
+    let cv;
+    if (c.rez) cv = frameCanvas(built(c)[0], 0, 0, 18, 46, 3, false);
+    else cv = frameCanvas(built(c), 0, 0, CW, CH, 3, false);
+    cv.title = c.name;
+    cv.onclick = () => { select(c.id); document.getElementById('sheet-h').scrollIntoView({ behavior: 'smooth' }); };
+    box.append(cell(cv, c.name));
+  }
+}
+
+const MISSING = [
+  ['Idle (reposo)', 'Todos', true], ['Andar', 'Todos', true], ['Correr', 'Todos', true],
+  ['Sentado', 'Todos', true], ['Acción', 'Todos', true],
+  ['Agacharse / esconderse', 'Todos'], ['Herido', 'Todos'], ['Captura / muerte', 'Todos'],
+  ['Escalar', 'Kevin'], ['Combinar / reparar', 'Danny'], ['Leer documento', 'Carla'],
+  ['Linterna en mano', 'Todos'], ['Coger objeto', 'Todos'], ['Lanzar', 'Quien lleve petardos'],
+  ['Golpe con bate', 'Quien lleve el bate'], ['Empujar', 'Todos'], ['Asustado', 'Todos (con miedo alto)'],
+  ['Hablar', 'Todos (gesto en diálogo)'],
+];
+document.getElementById('miss').innerHTML = MISSING.map(([n, w, ok]) =>
+  `<tr class="${ok ? 'have' : ''}"><td class="st ${ok ? 'ok' : 'no'}">${ok ? '[x] existe' : '[ ] falta'}</td><td>${n}</td><td>${w}</td></tr>`).join('');
+
+renderButtons();
+renderSheet();
+renderCast();
+let wasNarrow = narrow();
+addEventListener('resize', () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); renderSheet(); } });
+</script>
+</body>
+</html>

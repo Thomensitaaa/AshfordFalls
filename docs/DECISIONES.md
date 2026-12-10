@@ -137,8 +137,11 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 | Estilo | **Motor del juego + viñetas**, con las viñetas gore **ultradetalladas** (ver `CINEMATICAS.md`) |
 | Cuándo | Inicio y final de capítulo, emisiones de Pip a las 3:33, flashbacks (1910, 1962, 1979), capturas y muertes |
 
-## Tanda 18 · Criaturas (a medias)
+## Tanda 18 · Criaturas
 | Pregunta | Decisión |
 |---|---|
 | Regla del Rezagado | **Se mueve en los cortes de luz**: solo avanza cuando una luz parpadea o se apaga, o cuando hay estática |
-| Criaturas nuevas, asesino de Mercer, «el otro lado» | Pendiente |
+| Criaturas nuevas | La Estática, los Sonámbulos, los 7 de Fairhaven y la forma real de Pip (jefe final) |
+| Muerte de Mercer | La causa un Rezagado al final del Capítulo 2, en Fairhaven, protegiendo a la pandilla durante un apagón |
+| «El otro lado» | El Canal Muerto |
+| Vínculos de la pandilla | Kevin: su hermano pequeño es el próximo nombrado. Danny: su abuelo trabajó en la presa de 1934. Carla: su tía es Lisa Marsh, de Fairhaven |

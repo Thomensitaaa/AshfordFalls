@@ -31,11 +31,11 @@
 
 | Personaje | Edad | Papel | Lo que aporta |
 |---|---|---|---|
-| **Kevin** | 13 | Chaval del arcade, obsesionado con R.V. | Velocidad, atajos, conoce los conductos y patios |
-| **Danny** | 13 | Su mejor amigo, gafas, miedoso | Pistas técnicas, cacharros, walkie-talkies |
-| **Carla** | 16 | Chica del walkman | Capta la emisora de Pip con la radio: sabe cuándo viene |
+| **Kevin** | 13 | Chaval del arcade, obsesionado con R.V. Su hermano pequeño es el próximo nombrado | Velocidad, atajos, conoce los conductos y patios |
+| **Danny** | 13 | Su mejor amigo, gafas, miedoso. Su abuelo trabajó en la presa de 1934 | Pistas técnicas, cacharros, walkie-talkies |
+| **Carla** | 16 | Chica del walkman. Su tía es Lisa Marsh, una de las niñas de Fairhaven | Capta la emisora de Pip con la radio: sabe cuándo viene |
 | **Sr. Whitaker** | ~60 | Ex técnico del Canal 9 | Mentor; sabe cómo funciona la señal y la antena |
-| **Agente Hank Mercer** | ~40 | Policía escéptico | Al principio estorba; luego aporta acceso, coche y autoridad |
+| **Agente Hank Mercer** | ~40 | Policía escéptico. **Muere al final del Cap. 2** a manos de un Rezagado | Al principio estorba; luego aporta acceso, coche y autoridad |
 
 Cada aliado tiene un **nivel de relación** (`g.rel()`). La relación desbloquea pistas y ayuda en la noche, y decide quién sobrevive en los finales.
 

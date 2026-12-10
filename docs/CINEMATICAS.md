@@ -21,7 +21,9 @@ Las escenas gore rompen la escala del juego **solo dentro de la viñeta**:
 
 **«Cheese pull»**: el cuerpo de Mercer se parte en dos y la carne se estira entre las dos mitades como queso fundido, con tendones y piel tensos antes de romperse.
 
-Guion visual propuesto *(provisional; el asesino y el capítulo están pendientes de decidir)*:
+**Asesino**: un Rezagado. **Cuándo**: final del Capítulo 2, apagón en Fairhaven, mientras Mercer protege a la pandilla.
+
+Guion visual propuesto:
 1. **Motor**: plano general. Mercer ilumina con la linterna. La luz parpadea.
 2. **Motor**: en cada parpadeo, la criatura está más cerca (regla de los cortes de luz).
 3. **Viñeta**: primer plano de Mercer. Se da cuenta.

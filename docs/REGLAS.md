@@ -27,8 +27,35 @@
 - **No pueden cruzar suelo seco.** Se les esquiva subiendo a sitios altos, buscando zonas secas o secando el camino (sal, fuego, lonas).
 - Por eso la lluvia de la sequía «da mal rollo».
 
+### La Estática
+- **Qué es**: Pip asomándose por cualquier aparato: teles, radios, teléfonos y vídeos.
+- De la pantalla o del altavoz salen **manos y caras de nieve**, que agarran a quien está cerca.
+- **Una habitación con una tele o una radio encendida es una zona de peligro.** Se neutraliza desenchufando, rompiendo el aparato o cortando la luz del edificio, aunque cortar la luz despierta a los Rezagados.
+- Jason, por su sangre Dalton, ve la Estática antes de que se manifieste.
+
+### Los Sonámbulos
+- **Qué son**: niños nombrados durante sus 24 horas. Por la noche **caminan dormidos hacia el embalse**.
+- **No son enemigos.** Hay que guiarlos, frenarlos o despertarlos sin que se hagan daño (despertarlos de golpe sube el miedo y puede herirlos).
+- Si llegan al agua antes de las 3:33, desaparecen.
+
+### Los 7 de Fairhaven
+- **Qué son**: los niños de El Túnel de 1979, vivos en el Canal Muerto y sin haber envejecido.
+- Juegan a juegos de 1979 (escondite, pilla-pilla, la canción del parque).
+- **Ambiguos**: ayudan o atacan según cómo los trates y lo que les cuentes sobre sus familias.
+- Se pueden rescatar en algunos finales.
+
+### La forma real de Pip (jefe final)
+- Una **marioneta gigante de cables, antenas y carne** bajo el embalse, con la cara sonriente de la presentadora en una pantalla de tubo.
+- Aparece en el Capítulo 4. Se enfrenta con la contraseñal desde la antena del Canal 9.
+
 ### Los Vigilantes del Cometa (humanos)
 - Son personas: no se mueven por reglas sobrenaturales. Vigilan, mienten, cierran puertas y, en los últimos capítulos, persiguen a Jason.
+
+## El Canal Muerto (el otro lado)
+- Un **Ashford Falls dentro de la señal**: un plató infinito de programa infantil con decorados de cartón del pueblo, focos y cámaras sin operador.
+- **Siempre son las 3:33.** El tiempo no pasa: por eso Jorge Thomen y los 7 de Fairhaven no han envejecido.
+- Se entra por la señal (una tele encendida a las 3:33, El Túnel, la antena).
+- Aquí la Señorita Pip es la presentadora y los niños son su público.
 
 ## Progresión contra las criaturas
 

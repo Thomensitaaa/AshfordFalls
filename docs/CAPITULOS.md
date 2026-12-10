@@ -14,6 +14,7 @@
 - **Días**: 5-6 de abril. Incluye la **Feria del Cometa** (sábado 5).
 - **Pregunta**: ¿qué pasó en 1979 y quién llama por teléfono?
 - Ray es R.V. y estuvo en El Túnel. Aparece **Jorge Thomen**. Primeras sospechas de los Vigilantes. El parque va a ser demolido.
+- **Clímax**: apagón en Fairhaven. Mercer protege a la pandilla y un Rezagado lo parte en dos (escena gore principal).
 - **Fase**: 2 (trucos y armas improvisadas).
 
 ## Capítulo 3 · Lo que hay bajo el agua (el embalse)

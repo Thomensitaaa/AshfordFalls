@@ -36,6 +36,7 @@ Después abre `http://localhost:8000`. (Abrir `index.html` con doble clic no fun
 | [`docs/ARTE.md`](docs/ARTE.md) | Guía de estilo de pixel art (escala 24 px, paleta, reglas) |
 | [`docs/CINEMATICAS.md`](docs/CINEMATICAS.md) | Estilo de las cinemáticas y escenas gore |
 | [`docs/JUGABLES.md`](docs/JUGABLES.md) | Los 4 personajes jugables, cambio de personaje e inventario |
+| [`docs/ejemplos/`](docs/ejemplos/) | Ejemplos: estilos de cinemática y hoja de animaciones |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Registro de las decisiones de diseño (las tandas de preguntas) |
 | [`docs/PENDIENTE.md`](docs/PENDIENTE.md) | Cosas por decidir y tareas de desarrollo |
 
