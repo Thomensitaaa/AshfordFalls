@@ -178,3 +178,9 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 - Nuevas hojas de personaje a **40×64 px** (antes 24×36): ojos con párpado e iris, nariz y boca con sombra, mechones de pelo, ropa con textura, contorno de 1 px y líneas interiores.
 - 5 vistas isométricas (S, SE, E, NE, N) + 6 expresiones.
 - **Pendiente de confirmar:** subir el tamaño del sprite en el juego a 40×64 (afecta escala de tiles y cámara).
+
+## Ronda 24 — Principales dibujados a mano
+- Jason, Danny y Carla: cabeza dibujada a mano píxel a píxel en las 5 vistas (mapas en `docs/arte/generador_hoja_personajes.html`).
+- Pelo de lado y de espalda hecho de mechones que salen de la coronilla; cuello corto y postura recta de lado.
+- Jason: tupé ochentero, mandíbula marcada, media sonrisa. Danny: corte tazón rubio, gafas redondas, pecas. Carla: melena oscura con raya al lado, walkman.
+- Kevin sigue con la cabeza generada por código (pendiente de pasarlo al mismo estilo si se quiere).
