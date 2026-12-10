@@ -9,7 +9,7 @@ function mix(a,b,t){const x=hex(a),y=hex(b);return toHex(x.map((v,i)=>v+(y[i]-v)
 function rnd(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)%1000/1000}
 const OUT='#120a18', LASH='#24141c';
 const CH={
- jason:{n:'JASON',age:14,skin:'#eebd96',hair:'#9a6232',hs:'sweep',jaw:1,blush:1,clean:1,iris:'#4a6a9a',top:'#f4f0e6',stripe:'#2a4a9a',outer:'#c8283c',bot:'#c2a46a',shorts:1,socks:'#f4f4f4',ss:'#c8283c',shoes:'#f2f2f2',sole:'#c8c8d0'},
+ jason:{n:'JASON',age:14,skin:'#eebd96',hair:'#9a6232',hs:'sweep',jaw:1,map:1,iris:'#4a6a9a',top:'#f4f0e6',stripe:'#2a4a9a',outer:'#c8283c',bot:'#c2a46a',shorts:1,socks:'#f4f4f4',ss:'#c8283c',shoes:'#f2f2f2',sole:'#c8c8d0'},
  kevin:{n:'KEVIN',age:13,skin:'#8a5a3a',hair:'#2a1a14',hs:'curly',iris:'#3a2010',top:'#ffe23c',band:1,bot:'#3a5ab0',shorts:1,socks:'#f4f4f4',ss:'#2f8a6a',shoes:'#f2f2f2',sole:'#c8283c'},
  danny:{n:'DANNY',age:13,skin:'#f2c8a2',hair:'#e0aa48',hs:'bowl',jaw:1,blush:1,freckles:1,clean:1,iris:'#3a7a4a',top:'#28a0e0',stripe:'#f4f0e6',bot:'#2e4a7a',shoes:'#8a5a3a',sole:'#5a3a2a',glasses:2},
  carla:{n:'CARLA',age:16,skin:'#d8a880',hair:'#2a1810',hs:'long',iris:'#4a2a18',top:'#ff6ab0',outer:'#4a6aa0',denim:1,bot:'#1a1a24',shoes:'#f2f2f2',sole:'#c8c8d0',walkman:1,lips:'#b84a5a'},
@@ -176,7 +176,7 @@ function paint(S,view,expr,seed){
    else if(side){ Hh(L,hy+4,12,12); [3,2,1,2,1,1].forEach((d,i)=>Hh(L+12+i,hy+4,1,d)); }
    else {Hh(L-1,hy+4,24,15); [2,1,3,1,2,3,1,2,1,3,2,1].forEach((d,i)=>Hh(L+i*2,hy+19,2,d));}
   } else if(st==='sweep'){
-   for(const [x,y] of [[L+2,-3],[L+6,-4],[L+7,-3],[L+11,-4],[L+15,-3],[L+19,-2]]) Hh(x,hy+y,2,2);
+   for(const [x,y] of [[L+5,-3],[L+11,-3],[L+16,-3]]) Hh(x,hy+y,2,1);
    Hh(L-1,hy+2,2,11); Hh(Rr-1,hy+2,2,10); Hh(L-2,hy+3,1,6); Hh(Rr+1,hy+3,1,5);
    if(front){ for(let i=0;i<22;i++){ const d=Math.max(1,Math.round(4-i*0.17)); Hh(L+i,hy+4,1,d); } Hh(L-1,hy+13,2,2); Hh(Rr-1,hy+12,2,2); P(Rr-3,hy+5,null); }
    else if(fq){ Hh(L,hy+4,7,10); for(let i=0;i<12;i++){ const d=Math.max(1,Math.round(4-i*0.3)); Hh(L+7+i,hy+4,1,d);} }
@@ -227,9 +227,30 @@ function paint(S,view,expr,seed){
   R(L+4,hy-1,5,1,hL,'hair'); R(L+3,hy,3,1,hL,'hair');
   if(st==='beehive'){R(L+7,hy-7,4,1,hL,'hair');P(L+14,hy-3,'#ffd35a','acc');P(L+15,hy-3,'#ffd35a','acc')}
  }
+ // ---------- cara dibujada a mano (Jason S / SE)
+ if(S.map&&(front||fq)){
+  for(let y=0;y<23;y++)for(let x=0;x<W;x++){col[y][x]=null;part[y][x]='';Z[y][x]=0}
+  const M=(front?JF:JQ).map(r=>r.split(''));
+  const cfg=front?{eyes:[[6,4],[14,4]],mx:9,mw:5,cx:14,lip:[10,3]}:{eyes:[[9,4],[16,3]],mx:12,mw:5,cx:17,lip:[13,3]};
+  const set=(c,r,ch)=>{if(M[r]&&M[r][c]!==undefined)M[r][c]=ch};
+  const ex=cfg.eyes, mx=cfg.mx, mw=cfg.mw;
+  const brow=(i)=>{const [x0,w]=ex[i]; for(let c=x0;c<x0+w;c++){set(c,10,'S'); set(c,9,'B')}};
+  if(expr==='miedo'){ ex.forEach(([x0,w],i)=>{brow(i); for(let c=x0;c<x0+w;c++){set(c,13,'W');set(c,14,'W');set(c,15,'S')} const mc=x0+Math.floor(w/2); set(mc,13,'P'); set(mc,14,'I');});
+   set(cfg.cx,18,'S'); for(let c=mx;c<mx+mw;c++) set(c,19,'S'); for(let c=mx+1;c<mx+mw-1;c++){set(c,19,'M');set(c,20,'M')} set(mx+2,20,'m'); }
+  if(expr==='enfado'){ ex.forEach(([x0,w],i)=>{ const inner=i===0?x0+w-1:x0, outer=i===0?x0:x0+w-1; for(let c=x0;c<x0+w;c++){set(c,10,'S');set(c,11,'B')} set(outer,11,'S'); set(outer,10,'B'); set(inner,12,'B'); set(inner+(i===0?1:-1),12,'B'); });
+   set(cfg.cx,18,'S'); for(let c=cfg.lip[0];c<cfg.lip[0]+3;c++) set(c,20,'S'); for(let c=mx;c<mx+mw;c++) set(c,19,'S'); for(let c=mx+1;c<mx+mw-1;c++) set(c,19,'M'); set(mx,20,'M'); set(mx+mw-1,20,'M'); }
+  if(expr==='sarcastico'){ brow(ex.length-1); const [x0,w]=ex[0]; for(let c=x0;c<x0+w;c++){set(c,12,'S');set(c,13,'E');set(c,11,'B');set(c,10,'S')} set(cfg.cx+1,17,'M'); }
+  if(expr==='hablar'){ set(cfg.cx,18,'S'); for(let c=cfg.lip[0];c<cfg.lip[0]+3;c++) set(c,20,'S'); set(mx,19,'M'); set(mx+1,21,'T'); set(mx+2,21,'T'); set(mx+3,21,'T'); set(mx+mw-1,19,'M'); for(let c=mx+1;c<mx+mw-1;c++){set(c,19,'W');set(c,20,'M')} set(mx+2,20,'m'); }
+  if(expr==='blink'){ ex.forEach(([x0,w])=>{ for(let c=x0;c<x0+w;c++){set(c,12,'S');set(c,13,'S');set(c,14,'E')} set(x0-1,12,'S'); set(x0+w,12,'S'); }); }
+  const pal={K:[OUT,'hair'],D:[shade(hc,-.38),'hair'],H:[hc,'hair'],h:[shade(hc,.2),'hair'],L:[shade(hc,.45),'hair'],
+   S:[sk,'skin'],s:[skL,'skin'],T:[skS,'skin'],U:[skD,'skin'],B:[shade(hc,-.6),'eye'],E:[LASH,'eye'],W:['#f2ece6','eye'],w:['#d4c6cc','eye'],
+   I:[S.iris,'eye'],o:['#ffffff','eye'],P:['#140a10','eye'],M:['#5a1a28','eye'],m:['#c87a78','eye']};
+  const zz={hair:7,skin:5,eye:6}; const X0=8+(fq?1:0);
+  M.forEach((row,r)=>{ if(r>22) return; row.forEach((ch,c)=>{ let p=pal[ch]; if(!p) return; let cc=p[0]; const x=X0+c; if(ch==='H'&&(x+2*r)%9===0) cc=shade(hc,-.22); if(ch==='h'&&(x-r)%7===0) cc=shade(hc,.4); z=zz[p[1]]; P(x,r,cc,p[1]); }); });
+ }
  if(S.walkman){ z=9; const hp='#3a3a4a';
   if(front){R(L,hy-2,22,1,hp,'acc');R(L-2,hy+7,3,5,'#e8792b','acc');R(Rr-1,hy+7,3,5,'#e8792b','acc');P(L-2,hy+7,'#ffb070','acc')}
-  else if(fq||side){R(L+2,hy-2,18,1,hp,'acc');R(side?L+8:L+1,hy+7,3,5,'#e8792b','acc')} else {R(L,hy-2,22,1,hp,'acc');R(Rr-3,hy+7,3,5,'#e8792b','acc')} }
+  else if(fq||side){R(L+2,hy-2,18,1,hp,'acc');R(side?L+8:L+1,hy+7,3,5,'#e8792b','acc')} else {R(L,hy-2,22,1,hp,'acc'); if(bq) R(Rr-3,hy+7,3,5,'#e8792b','acc')} }
  // ---------- líneas interiores entre piezas (la de atrás se oscurece)
  const snap=col.map(r=>r.slice());
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){ if(!snap[y][x]) continue; const g1=GROUP[part[y][x]]; if(!g1) continue;
@@ -245,6 +266,8 @@ function paint(S,view,expr,seed){
  ring.forEach(([x,y])=>col[y][x]=OUT);
  return col;
 }
+const JF=['......KK..KKKK..KK......', '.....KhHKKhhhhKKHhKKK...', '....KHHhhLLLLhhHHHhHHK..', '...KHHhhLLLLhhHHHHhHK...', '..KHHHhhLLhhhHHHHHhhHHK.', '..KDHHhhhhHHHHHDHHHHHHK.', '..KDHHHHHHHHDDHHHHHHHDK.', '.KDHHHDHHHHDHHHHDHHHHDK.', '.KDHHDHHHHDHHDSSSSDHHDK.', '.KDHDHHHDHHDSSSSSSBsDHK.', '.KDHDSBBBBSSSSBBBBSSDHK.', '.KHDSSSSSSSSSSSSSSSSDHK.', '.KHDSEEEEESSSSEEEEESTHK.', '.KSSSSWoPWSSTSWoPWSTTSK.', '.KTSSSWIIWSSTSWIIWSTTSK.', '.KSSSSSTTTSSTSTTTSSTTSK.', '..KSSSSSSSSSTSSSSSSTTK..', '..KSSSSSSSTTUSSSSSSTTK..', '...KSSSSSSSSSSMSSSTTK...', '...KSSSSSMMMMMSSSSTTK...', '....KSSSSSTTTSSSSSTK....', '.....KSSSSSSSSSSSTK.....', '.......KTSSSSSTTK.......'];
+const JQ=['.........KK.KKKK.KK.....', '.......KKhKKhhhhKKhHK...', '.....KKHHhhLLLLhhHHHHK..', '....KHHHhhLLLLhhHHHHK...', '...KHHHHhhLLhhHHHHHhhK..', '..KDHHHHhhhhHHHHHDHHHHK.', '..KDHHHHHHHHHHHDDHHHHHK.', '.KDDHHHHHHDHHHHDHHHHDHK.', '.KDHHHHHHDHHHHDSSDHHHDK.', '.KDHHHHHDHHHDSSSSSBDHHK.', '.KDHHHHDSBBBBSSSBBBSK...', '.KDHHHDSSSSSSSSSSSSSK...', '.KDHHDSSEEEEESSSEEEEK...', '.KDHDSTSSWoPWSSTWoPSK...', '.KDHDTSSSWIIWSSTWIISK...', '.KDHDSSSSSTTTSSTTTSSK...', '....KSSSSSSSSSSTSSSSK...', '.....KSSSSSSSSTTUSSSK...', '......KSSSSSSSSSSMSSK...', '.......KSSSSMMMMMSSK....', '........KSSSSTTTSSTK....', '..........KSSSSSSTK.....', '...........KTSSSTK......'];
 function EYEDOT(S){return '#ffffff'}
 // ---- hojas por personaje
 const VIEWS=['S','SE','E','NE','N'], EXPR=[['normal','Normal'],['sarcastico','Sarcástico'],['miedo','Miedo'],['enfado','Enfado'],['hablar','Habla'],['blink','Parpadeo']];
