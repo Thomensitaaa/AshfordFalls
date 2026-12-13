@@ -184,3 +184,9 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 - Pelo de lado y de espalda hecho de mechones que salen de la coronilla; cuello corto y postura recta de lado.
 - Jason: tupé ochentero, mandíbula marcada, media sonrisa. Danny: corte tazón rubio, gafas redondas, pecas. Carla: melena oscura con raya al lado, walkman.
 - Kevin, Ray, Dot y Mercer se quedan como están (cabeza generada por código): aprobados.
+
+## Ronda 25 — Modelo 2 de personajes y vista lateral
+- Se adopta el modelo de personajes del usuario (chibi detallado, 24×46 aprox.), corregido: `docs/arte/modelo2/corregido.png`.
+- **El mapa se verá de lado** (estilo Into the Pit): hace falta perfil real. Sustituye a la vista isométrica para la exploración.
+- Animaciones por personaje (Jason, Kevin, Carla), 25 fotogramas por dirección: reposo 4, andar 8, correr 8 (con brazos), sentarse 2, acción 3. Direcciones: frente, espalda, perfil derecha, perfil izquierda.
+- La rubia queda fuera por ahora.
