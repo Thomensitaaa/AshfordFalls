@@ -6,8 +6,14 @@
 - **Días**: 1-2 (jueves 3 y viernes 4 de abril *(provisional)*)
 - **Pregunta**: ¿quién emite en el Canal 9?
 - **Día 1** ✅ hecho: primer turno, emisión de las 3:33, Pip nombra a Tommy Briggs y aparece el primer Rezagado.
-- **Día 2**: Tommy está «enfermo» y sueña con agua. Jason tiene hasta las 3:33 para salvarlo. Se forma la pandilla (Kevin, Danny, Carla), Whitaker explica la señal y Jason investiga la antena.
-- **Clímax**: noche del rescate de Tommy. Se salva o se pierde según lo que hayas hecho.
+- **Día 2**: Tommy está «enfermo» y sueña con agua. Jason tiene hasta las 3:33 para salvarlo. Se forma la pandilla (Kevin, Danny, Carla), Whitaker explica la señal y Jason investiga la antena. **Primera criatura jugable: la Estática.**
+  - 08:00 · Jason descubre que Tommy está enfermo; se puede visitar su casa.
+  - 11:00 · Kevin, Danny y Carla se unen; se presentan sus habilidades.
+  - 15:00 · Investigación libre: Whitaker, Canal 9, herramientas, documentos (expediente, radio, electricidad).
+  - 20:00 · Preparativos: qué llevar, reparar luces.
+  - 00:00 · Tommy sale de casa sonámbulo; apagones en algunas calles.
+  - Si se desperdicia el día, el rescate se puede intentar igual, pero con menos recursos.
+- **Clímax**: 03:33, la pandilla entera sigue a Tommy (cambio de personaje sobre la marcha). **4 finales**: salvado · salvado con pérdida · perdido · perdido pero con información sobre Pip.
 - **Fase**: 1 (indefensos).
 
 ## Capítulo 2 · El Túnel (Fairhaven)

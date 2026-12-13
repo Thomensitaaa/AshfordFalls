@@ -22,7 +22,7 @@
   - Ojos pequeños y brillantes: en un apagón son lo único que se ve, junto con los dientes.
   - Piel verde azulada, **agrietada como el barro seco del embalse**: volvieron «de abajo».
   - Sprite de 24×48 px (el doble de alto que un humano) *(provisional)*.
-- **Regla principal**: **se mueven en los cortes de luz.** Solo avanzan cuando una luz parpadea o se apaga, o cuando la imagen tiene estática. Con luz estable se quedan quietos.
+- **Regla principal**: **se mueven en los cortes de luz y solo cuando no los miras.** Solo avanzan a oscuras (una luz que parpadea o se apaga, zonas sin luz, imagen con estática) y mientras el personaje no los está mirando. Con luz estable se quedan quietos aunque no los mires. *(Ronda 26)*
 - El jugador controla el peligro: encender, apagar, reparar o romper luces cambia por dónde pueden avanzar.
 - Odian la luz directa y estable.
 - De día parecen vecinos normales con la mirada perdida. Descubrir quién es Rezagado es parte del misterio.

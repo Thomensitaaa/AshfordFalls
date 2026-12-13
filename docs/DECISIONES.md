@@ -190,3 +190,19 @@ Respuestas del autor a las tandas de preguntas (10 de diciembre de 2026). La pri
 - **El mapa se verá de lado** (estilo Into the Pit): hace falta perfil real. Sustituye a la vista isométrica para la exploración.
 - Animaciones por personaje (Jason, Kevin, Carla), 25 fotogramas por dirección: reposo 4, andar 8, correr 8 (con brazos), sentarse 2, acción 3. Direcciones: frente, espalda, perfil derecha, perfil izquierda.
 - La rubia queda fuera por ahora.
+
+## Ronda 26 — Capítulo 1 (revisión con las mejoras propuestas por ChatGPT)
+| Pregunta | Decisión |
+|---|---|
+| Regla del Rezagado | **Las dos a la vez**: solo se mueve a oscuras (cortes de luz o zonas sin luz) **y** cuando no lo miras. Con luz estable, quieto |
+| Primera criatura | El Rezagado del Día 1 se queda como susto breve; **la Estática es la primera criatura jugable, en el Día 2** |
+| Estructura del Día 2 | Horario con tramos libres: 08:00 Tommy enfermo · 11:00 se forma la pandilla · 15:00 investigación libre · 20:00 preparativos · 00:00 Tommy sale sonámbulo y hay apagones · 03:33 rescate |
+| Día desperdiciado | La noche llega igual y el rescate siempre se puede intentar, pero con menos objetos, aliados y rutas |
+| Finales del rescate | 4: salvado · salvado con pérdida · perdido · perdido pero con información sobre Pip |
+| Noche del rescate | **Toda la pandilla junta**, siguiendo a Tommy; se cambia de personaje sobre la marcha |
+| Misiones | Varias soluciones según el personaje (p. ej. Canal 9: Kevin por un conducto, Danny arregla la puerta, Carla encuentra el código) |
+| Mecánicas nuevas del cap. 1 | Electricidad (circuitos y cuadros de luz) · radio (buscar frecuencias) · expediente (unir fotos, nombres y fechas) |
+| Miedo alto | Efectos sin quitar control: siluetas falsas, respiración, distorsión, más ruido y peor escondite. Los controles nunca fallan |
+| COMET RUN | Minijuego jugable de 1-2 min con récords y recompensa |
+| Arreglos previos | Pausa real de criaturas · clima y reloj solo en menú de desarrollador · guardado por días y puntos seguros · mochilas individuales |
+| Orden de trabajo | 1) mapa de lado con sprites nuevos · 2) arreglos + Rezagado · 3) electricidad, radio y Estática · 4) Día 2 completo |

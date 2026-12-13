@@ -49,7 +49,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 ### Publicación
 - [ ] GitHub Pages. Ojo: en repos **privados** Pages necesita un plan de pago de GitHub (Pro o superior)
 
-## Siguiente sesión (orden acordado)
-1. Integrar los personajes 40×64 en el juego: redibujar animaciones (andar 4, correr 4, idle 2, sentarse, acción) desde `docs/arte/generador_hoja_personajes.html`; ajustar tiles y cámara.
-2. Rezagado en el estilo nuevo (referencia: piel verdosa agrietada, cuello largo, boca dentada, ojos brillantes).
-3. Tiles del pueblo: casas, acueductos, calles, canal.
+## Siguiente sesión (orden acordado, ronda 26)
+1. **Mapa de lado** con los sprites del modelo 2 y sus animaciones (`docs/arte/modelo2/animaciones/`).
+2. **Arreglos**: pausa real de criaturas; clima y reloj al menú de desarrollador; guardado por días y puntos seguros; mochilas individuales; Rezagado con la regla nueva (oscuridad + no mirarlo).
+3. **Electricidad, radio y Estática** (con el expediente).
+4. **Día 2 completo**: horario, misiones con varias soluciones, rescate en grupo y 4 finales. COMET RUN jugable.
