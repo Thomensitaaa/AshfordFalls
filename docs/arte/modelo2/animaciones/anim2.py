@@ -51,7 +51,7 @@ def frame(g,A,f,fw):
     out={}
     def arm(k):
         s,sh,dy=f.get('arm'+k,(1,0,0)); al=A['ye'][k]-ys
-        xform(g,A['arms'][k],ys,al,s,sh*fw,lean,bob+dy,out)
+        xform(g,A['arms'][k],ys,al,s,sh*fw,lean+f.get('sx',0),bob+dy,out)
     def leg(k):
         s,sh,dy=f.get('leg'+k,(1,0,0))
         xform(g,A['legs'][k],h,L,s,sh*fw,0,drop+dy,out)
@@ -59,12 +59,17 @@ def frame(g,A,f,fw):
     if far: arm(far)
     leg('L'); leg('R')
     for (x,y) in A['body']:
-        nx=x+(lean if y<h else 0)+(f.get('head',0)*fw if y<ys-4 else 0); ny=y+bob
+        sx=f.get('sx',0)
+        nx=x+(lean+sx if y<h else 0)+(f.get('head',0)*fw if y<ys-4 else 0); ny=y+bob+(f.get('headdy',0) if y<ys-4 else 0)
         if 0<=nx<TW and 0<=ny<TH: out[(nx,ny)]=g[(x,y)]
     for k in ('L','R'):
         if k!=far: arm(k)
     return outline(out)
-def frames(view):
+GAIT={'jason':dict(ws=4,wa=3.5,wb=1,sw=0.8,rs=7,ra=5.5,rb=2),
+      'kevin':dict(ws=3,wa=2.5,wb=2,sw=0,rs=6,ra=4.5,rb=3),
+      'carla':dict(ws=4.5,wa=2.5,wb=1,sw=0,rs=7.5,ra=5,rb=2)}
+def frames(view,name='jason'):
+    G=GAIT[name]
     F=[]
     side=view=='side'
     # idle 4
@@ -73,19 +78,23 @@ def frames(view):
     for i in range(8):
         p=i/8*2*math.pi; s_=math.sin(p)
         if side:
-            F.append({'bob':-round(abs(s_)),'legL':(1-0.08*max(0,s_),-3*s_,0),'legR':(1-0.08*max(0,-s_),3*s_,0),
-                      'armL':(1,2.5*s_,0),'armR':(1,-2.5*s_,0),'far':'R'})
+            c_=math.cos(p); lL=max(0,c_); lR=max(0,-c_)
+            F.append({'bob':-round(G['wb']*(1-abs(s_))),'headdy':round(0.7*abs(s_)),'sx':round(G['sw']*s_),
+                      'legL':(1-0.16*lL,-G['ws']*s_,0),'legR':(1-0.16*lR,G['ws']*s_,0),
+                      'armL':(1-0.12*max(0,-s_),G['wa']*s_,0),'armR':(1-0.06*abs(s_),-0.4*G['wa']*s_,0),'far':'R'})
         else:
-            F.append({'bob':-round(abs(s_)),'legL':(1-0.2*max(0,s_),0,0),'legR':(1-0.2*max(0,-s_),0,0),
+            F.append({'sx':round(0.9*s_),'headdy':round(0.6*(1-abs(s_))),'bob':-round(abs(s_)),'legL':(1-0.2*max(0,s_),0,0),'legR':(1-0.2*max(0,-s_),0,0),
                       'armL':(1-0.16*max(0,-s_),0.8*max(0,-s_),0),'armR':(1-0.16*max(0,s_),-0.8*max(0,s_),0)})
     # run 6
     for i in range(8):
         p=i/8*2*math.pi; s_=math.sin(p)
         if side:
-            F.append({'bob':-round(1.6*abs(s_)),'lean':-1,'head':-1,'legL':(1-0.22*max(0,s_),-5*s_,0),'legR':(1-0.22*max(0,-s_),5*s_,0),
-                      'armL':(0.78,4*s_,-1),'armR':(0.78,-4*s_,-1),'far':'R'})
+            c_=math.cos(p); lL=max(0,c_); lR=max(0,-c_)
+            F.append({'bob':-round(G['rb']*abs(s_)),'headdy':round(1-abs(s_)),'lean':-1,'head':-1,
+                      'legL':(1-0.38*lL,-G['rs']*s_,0),'legR':(1-0.38*lR,G['rs']*s_,0),
+                      'armL':(0.74-0.12*max(0,-s_),G['ra']*s_,-1),'armR':(0.74,-0.4*G['ra']*s_,-1),'far':'R'})
         else:
-            F.append({'bob':-round(1.6*abs(s_)),'legL':(1-0.33*max(0,s_),0,0),'legR':(1-0.33*max(0,-s_),0,0),
+            F.append({'sx':round(1.4*s_),'headdy':round(1-abs(s_)),'bob':-round(2*abs(s_)),'legL':(1-0.33*max(0,s_),0,0),'legR':(1-0.33*max(0,-s_),0,0),
                       'armL':(0.8-0.22*max(0,-s_),1.5*max(0,-s_),-1),'armR':(0.8-0.22*max(0,s_),-1.5*max(0,s_),-1)})
     # sit 2
     F.append({'drop':2,'legL':(0.78,-1 if side else 0,0),'legR':(0.78,-1 if side else 0,0)})
@@ -104,7 +113,7 @@ for name,v in CH.items():
     for di,d in enumerate(DIRS):
         g=grab(v['W' if d=='E' else d]); A=analyse(g)
         view='side' if d in('W','E') else 'front'
-        for i,f in enumerate(frames(view)):
+        for i,f in enumerate(frames(view,name)):
             o=frame(g,A,f,1)
             im=Image.new('RGBA',(TW,TH),(0,0,0,0)); p=im.load()
             for (x,y),c in o.items(): p[(TW-1-x) if d=='E' else x,y]=c+(255,)
