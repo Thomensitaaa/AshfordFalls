@@ -15,8 +15,10 @@ def clean(y0,y1):
             for x in range(1,599):
                 c=N[x,y]
                 if c==BG or lum(c)<40: continue
-                nb=[N[x+dx,y+dy] for dx,dy in((1,0),(-1,0),(0,1),(0,-1))]
-                if any(n==BG for n in nb): rm.append((x,y))
+                dirs=((1,0),(-1,0),(0,1),(0,-1))
+                nbg=sum(N[x+dx,y+dy]==BG for dx,dy in dirs)
+                outside=any(N[x+dx,y+dy]==BG and N[x-dx,y-dy]!=BG and lum(N[x-dx,y-dy])<25 for dx,dy in dirs)
+                if nbg>=3 or outside: rm.append((x,y))
         for x,y in rm: N[x,y]=BG
         cnt+=len(rm)
     return cnt
