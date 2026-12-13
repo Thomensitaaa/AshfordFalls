@@ -26,7 +26,26 @@ def analyse(g):
         if ys<=y<=h+1 and not (lx<=x<=rx and y>=h):
             if x<=tl+3: arms['L'].add((x,y))
             elif x>=tr-3: arms['R'].add((x,y))
-    legs={'L':{p for p in g if p[1]>=h and p[0]<split and p not in arms['L']},'R':{p for p in g if p[1]>=h and p[0]>=split and p not in arms['R']}}
+    # mano completa: absorber píxeles conectados con colores de la mano
+    for k,v in arms.items():
+        if not v: continue
+        yb=max(y for _,y in v)
+        torc={g[p] for p in g if tl+4<=p[0]<=tr-4 and ys+2<=p[1]<h}
+        hc={g[p] for p in v if p[1]>=yb-3 and lum(g[p])>=25 and g[p][0]>g[p][1]>g[p][2] and g[p][1]>0.5*g[p][0]}
+        grow=True
+        while grow:
+            grow=False
+            for (x,y) in list(v):
+                for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                    q=(x+dx,y+dy)
+                    if q in g and q not in v and (g[q] in hc or ((g[q] not in torc or (q[0]<=tl+5 if k=='L' else q[0]>=tr-5)) and lum(g[q])>=25 and g[q][0]>g[q][1]>g[q][2] and g[q][1]>0.5*g[q][0] and g[q][0]-g[q][2]<0.65*g[q][0])) and yb-3<=q[1]<=h+3 and q not in arms['L' if k=='R' else 'R']:
+                        v.add(q); grow=True
+        for p in [p for p in g if p not in v and lum(g[p])<25 and ys<=p[1]<=h+3]:
+            nb=[(p[0]+dx,p[1]+dy) for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))]
+            lit=[q for q in nb if q in g and lum(g[q])>=25]
+            if lit and all(q in v for q in lit): v.add(p)
+    AA=arms['L']|arms['R']
+    legs={'L':{p for p in g if p[1]>=h and p[0]<split and p not in AA},'R':{p for p in g if p[1]>=h and p[0]>=split and p not in AA}}
     body={p for p in g if p not in arms['L'] and p not in arms['R'] and p not in legs['L'] and p not in legs['R']}
     ye={k:max(y for _,y in v) for k,v in arms.items()}
     return dict(h=h,ys=ys,ye=ye,arms=arms,legs=legs,body=body)
