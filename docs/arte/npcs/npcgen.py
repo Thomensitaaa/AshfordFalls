@@ -96,7 +96,7 @@ def build(base, look, tall=0):
         for (x, y), (c, k) in cells.items():
             grid[(x, y)] = maps.get(k, {}).get(c, c)
         # 1b) cabeza propia: se quita la del cuerpo base y se pinta la nueva
-        if look.get('head'):
+        if look.get('head') or look.get('headmap'):
             from heads import Head
             for q in [q for q in grid if q[1] <= 28]: grid.pop(q)
             for q in [q for q, (c, k) in cells.items() if k in ('hair', 'band') and q[1] > 28 and q in grid]: grid.pop(q)
@@ -118,7 +118,16 @@ def build(base, look, tall=0):
                 for x in range(min(xs_), max(xs_) + 1):
                     if (x, y) not in grid:
                         n = min(xs_, key=lambda q: abs(q - x)); grid[(x, y)] = grid[(n, y)]
-            hp, hl = Head(look['head'], v).paint()
+            if look.get('headmap'):
+                import importlib, handheads; importlib.reload(handheads)
+                hm = look['headmap'] if isinstance(look['headmap'], dict) else getattr(handheads, look['headmap'])
+                rows = hm.get(v) or hm.get('S'); pal = hm['pal']
+                hp, hl = {}, {}
+                for jj, row in enumerate(rows):
+                    for ii, ch in enumerate(row):
+                        if ch != '.': hp[(handheads.COL0 + ii, handheads.ROW0 + jj)] = pal[ch]; hl[(handheads.COL0 + ii, handheads.ROW0 + jj)] = 'map'
+            else:
+                hp, hl = Head(look['head'], v).paint()
             for q, c in hp.items():
                 if q[1] <= 28 or q not in grid or cells.get(q, (0, None))[1] in (None, 'skin') or hl[q] in ('fh',):
                     if q[1] > 28 and q in grid and hl[q] == 'out': continue
