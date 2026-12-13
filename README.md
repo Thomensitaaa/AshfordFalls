@@ -2,7 +2,7 @@
 
 > *«Es Ashford Falls, Jason. Aquí nunca pasa nada.»* — Tío Ray
 
-**Ashford Falls** es una aventura de misterio y terror en pixel art isométrico, ambientada en un pueblo estadounidense en **abril de 1986**, la semana en que el cometa Halley vuelve a pasar cerca de la Tierra.
+**Ashford Falls** es una aventura de misterio y terror en pixel art con vista lateral, ambientada en un pueblo estadounidense en **abril de 1986**, la semana en que el cometa Halley vuelve a pasar cerca de la Tierra.
 
 Juegas principalmente como **Jason Dalton**, de 14 años, recién llegado de Portland, que trabaja en el videoclub de su tío, *Rewind Video*. De día: turnos, vecinos, recreativas y nostalgia. De noche: una emisora muerta desde 1962 vuelve a emitir a las **3:33**, y la Señorita Pip empieza a decir nombres de niños.
 

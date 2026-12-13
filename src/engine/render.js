@@ -7,6 +7,7 @@
 //   5. shader de post-proceso (grano, viñeta, terror, destellos)
 import { lightTexture, softTexture, streakTexture, splashTexture, reflectTexture, fogTexture, backdropTexture, starsTexture, cometTexture, gradientTexture } from '../art/props.js';
 import { clamp, lerp } from '../util.js';
+import { WS } from '../iso.js';
 
 const FRAG = `
 precision highp float;
@@ -142,16 +143,17 @@ export class Renderer {
     this.skyTop.width = W; this.skyTop.height = H; this.skyTop.tint = st.skyTop;
     this.skyGrad.width = W; this.skyGrad.height = H * 0.9; this.skyGrad.tint = st.skyBottom;
     // horizonte: detrás de la fila de edificios, a la altura de la cámara
-    const hzWorldY = this.cam.x / 2 - 30;
+    // horizonte: un poco por encima de los tejados (vista lateral)
+    const hzWorldY = -58 * WS;
     const hz = (hzWorldY - this.cam.y) * z + H / 2;
-    const bh = 180 * z;
-    this.backdrop.width = W; this.backdrop.height = bh; this.backdrop.tileScale.set(z); this.backdrop.y = Math.round(hz - bh);
+    const bh = 180 * z * WS;
+    this.backdrop.width = W; this.backdrop.height = bh; this.backdrop.tileScale.set(z * WS); this.backdrop.y = Math.round(hz - bh);
     this.backdrop.tilePosition.x = Math.round(-this.cam.x * z * 0.3); this.backdrop.tint = st.backdropTint;
-    this.backdropE.width = W; this.backdropE.height = bh; this.backdropE.tileScale.set(z); this.backdropE.y = this.backdrop.y; this.backdropE.tilePosition.x = this.backdrop.tilePosition.x;
+    this.backdropE.width = W; this.backdropE.height = bh; this.backdropE.tileScale.set(z * WS); this.backdropE.y = this.backdrop.y; this.backdropE.tilePosition.x = this.backdrop.tilePosition.x;
     this.backdropE.alpha = (1 - st.dayF) * (0.5 + 0.5 * Math.sin(this.time * 3) > 0.5 ? 1 : 0.15) * (st.power ? 1 : 1);
     this.stars.width = W; this.stars.height = Math.max(1, hz); this.stars.tileScale.set(z * 0.5); this.stars.tilePosition.x = -this.cam.x * z * 0.05;
     this.stars.alpha = clamp(1 - st.dayF * 1.4, 0, 1) * (1 - st.cloud);
-    this.comet.scale.set(z * 0.6); this.comet.x = W * 0.72 - this.cam.x * z * 0.08 % W; this.comet.y = Math.max(40, hz - bh * 0.85);
+    this.comet.scale.set(z * 0.6 * WS); this.comet.x = W * 0.72 - this.cam.x * z * 0.08 % W; this.comet.y = Math.max(40, hz - bh * 0.85);
     this.comet.alpha = clamp(1.15 - st.dayF * 1.4, 0, 1) * (1 - st.cloud * 0.9);
   }
   updateWeatherFx(st, dt, W, H) {

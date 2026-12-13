@@ -1,6 +1,6 @@
 // ===== Mundo: construye escenarios por capas, colisiones, rutas y luces =====
 import { paintGround, paintBuilding, paintRoom, paintProp } from '../art/props.js';
-import { toS } from '../iso.js';
+import { toS, toN, WS } from '../iso.js';
 import { clamp, lerp, mkCanvas, hash2 } from '../util.js';
 
 const LIGHT_RULE = { lamp: 'lamp', phone: 'night', barrier: 'blink', counter: 'interior', arcade: 'power', popcorn: 'power', tvstand: 'tv' };
@@ -37,14 +37,15 @@ export class World {
     this.def = def; this.w = def.w; this.h = def.h;
     const art = this.cache[def.id] || (this.cache[def.id] = this.paintScene(def));
     // suelo + versión mojada
-    const gs = new PIXI.Sprite(art.ground.tex); gs.position.set(art.ground.x, art.ground.y); R.worldBack.addChild(gs);
-    this.wetSprite = new PIXI.Sprite(art.ground.wet); this.wetSprite.position.set(art.ground.x, art.ground.y); this.wetSprite.alpha = 0; R.worldBack.addChild(this.wetSprite);
+    const place = (sp, x, y) => { sp.position.set(x * WS, y * WS); sp.scale.set(WS); return sp; };
+    const gs = place(new PIXI.Sprite(art.ground.tex), art.ground.x, art.ground.y); R.worldBack.addChild(gs);
+    this.wetSprite = place(new PIXI.Sprite(art.ground.wet), art.ground.x, art.ground.y); this.wetSprite.alpha = 0; R.worldBack.addChild(this.wetSprite);
     // paredes / edificios
     this.bEmit = [];
-    if (art.room) { const s = new PIXI.Sprite(art.room.tex); s.position.set(art.room.x, art.room.y); R.worldBack.addChild(s); const e = new PIXI.Sprite(art.room.etex); e.position.set(art.room.x, art.room.y); e.blendMode = PIXI.BLEND_MODES.ADD; R.backEmit.addChild(e); this.bEmit.push({ s: e, b: '__room' }); }
+    if (art.room) { const s = place(new PIXI.Sprite(art.room.tex), art.room.x, art.room.y); R.worldBack.addChild(s); const e = place(new PIXI.Sprite(art.room.etex), art.room.x, art.room.y); e.blendMode = PIXI.BLEND_MODES.ADD; R.backEmit.addChild(e); this.bEmit.push({ s: e, b: '__room' }); }
     for (const b of art.buildings) {
-      const s = new PIXI.Sprite(b.tex); s.position.set(b.x, b.y); R.worldBack.addChild(s);
-      const e = new PIXI.Sprite(b.etex); e.position.set(b.x, b.y); e.blendMode = PIXI.BLEND_MODES.ADD; e.alpha = 0; R.backEmit.addChild(e);
+      const s = place(new PIXI.Sprite(b.tex), b.x, b.y); R.worldBack.addChild(s);
+      const e = place(new PIXI.Sprite(b.etex), b.x, b.y); e.blendMode = PIXI.BLEND_MODES.ADD; e.alpha = 0; R.backEmit.addChild(e);
       this.bEmit.push({ s: e, b: b.def.id });
     }
     // colisiones
@@ -60,28 +61,22 @@ export class World {
   setBlock(x, y, v = 1) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.blocked[y][x] = v; }
   addProp(p) {
     const R = this.R, a = propArt(p);
-    const [sx, sy] = toS(p.x, p.y);
+    const [sx, sy] = toN(p.x, p.y);
     const isCar = p.kind === 'car';
     const fw = isCar ? 2 : 1;
-    const obj = { p, a, views: [], emits: [], masks: [], key: p.x + p.y + (isCar ? 1.5 : 1), rule: LIGHT_RULE[p.kind] || null, alpha: 1 };
+    // orden de dibujo: el borde delantero de la huella (en vista lateral solo cuenta la profundidad)
+    const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: LIGHT_RULE[p.kind] || null, alpha: 1 };
     const mkView = (tex, etex, key, crop) => {
       const c = new PIXI.Container();
       const s = new PIXI.Sprite(crop ? new PIXI.Texture(tex.baseTexture, crop) : tex);
       c.addChild(s);
       if (etex) { const e = new PIXI.Sprite(crop ? new PIXI.Texture(etex.baseTexture, crop) : etex); e.alpha = 0; c.addChild(e); obj.emits.push(e); }
       const ox = crop ? crop.x : 0;
-      c.position.set(sx - a.ox + ox, sy - a.oy); c.zIndex = key * 100;
+      c.position.set((sx - a.ox + ox) * WS, (sy - a.oy) * WS); c.scale.set(WS); c.zIndex = key * 100;
       R.worldObj.addChild(c); obj.views.push(c);
-      if (a.mtex) { const m = new PIXI.Sprite(crop ? new PIXI.Texture(a.mtex.baseTexture, crop) : a.mtex); m.position.copyFrom(c.position); m.alpha = 0; R.emit.addChild(m); obj.masks.push(m); }
+      if (a.mtex) { const m = new PIXI.Sprite(crop ? new PIXI.Texture(a.mtex.baseTexture, crop) : a.mtex); m.position.copyFrom(c.position); m.scale.set(WS); m.alpha = 0; R.emit.addChild(m); obj.masks.push(m); }
     };
-    if (isCar) {
-      // el coche se corta en franjas verticales para ordenarse bien con personajes
-      const H = a.canvas.height;
-      for (let k = 0; k < 3; k++) {
-        const x0 = a.ox - 16 + 16 * k - (k === 0 ? 3 : 0), x1 = a.ox + 16 * k + (k === 2 ? 3 : 0);
-        mkView(a.tex, a.etex, p.x + p.y + Math.min(k, 1) + 1, new PIXI.Rectangle(x0, 0, x1 - x0, H));
-      }
-    } else mkView(a.tex, a.etex, obj.key, null);
+    mkView(a.tex, a.etex, obj.key, null);
     if (p.block !== false && !p.deco) for (let i = 0; i < fw; i++) this.setBlock(p.x + i, p.y);
     this.props.push(obj);
     return obj;
@@ -89,11 +84,11 @@ export class World {
   makeLight(L) {
     const R = this.R;
     const s = new PIXI.Sprite(R.tex.light); s.anchor.set(0.5); s.blendMode = PIXI.BLEND_MODES.ADD; s.tint = L.color;
-    const [sx, sy] = toS(L.x, L.y); s.position.set(sx, sy); s.scale.set(L.r / 64, (L.r / 64) * 0.62); s.alpha = 0;
+    const [sx, sy] = toS(L.x, L.y); s.position.set(sx, sy); s.scale.set(L.r / 64 * WS, (L.r / 64) * WS * 0.5); s.alpha = 0;
     R.lightPool.addChild(s);
     const o = { L, s, v: 0, seed: hash2(L.x * 10, L.y * 10, 3) * 100 };
-    if (L.glow) { const g = new PIXI.Sprite(R.tex.soft); g.anchor.set(0.5); g.blendMode = PIXI.BLEND_MODES.ADD; g.tint = L.color; const [gx, gy] = toS(L.x, L.y, L.z || 0); g.position.set(gx, gy); g.scale.set(0.5 + L.r / 200); g.alpha = 0; R.glow.addChild(g); o.g = g; }
-    if (L.refl) { const f = new PIXI.Sprite(R.tex.reflect); f.anchor.set(0.5, 0); f.blendMode = PIXI.BLEND_MODES.ADD; f.tint = L.color; f.position.set(sx, sy - 2); f.scale.set(1, 0.9); f.alpha = 0; R.groundFx.addChild(f); o.f = f; }
+    if (L.glow) { const g = new PIXI.Sprite(R.tex.soft); g.anchor.set(0.5); g.blendMode = PIXI.BLEND_MODES.ADD; g.tint = L.color; const [gx, gy] = toS(L.x, L.y, L.z || 0); g.position.set(gx, gy); g.scale.set((0.5 + L.r / 200) * WS); g.alpha = 0; R.glow.addChild(g); o.g = g; }
+    if (L.refl) { const f = new PIXI.Sprite(R.tex.reflect); f.anchor.set(0.5, 0); f.blendMode = PIXI.BLEND_MODES.ADD; f.tint = L.color; f.position.set(sx, sy - 2 * WS); f.scale.set(WS, 0.9 * WS); f.alpha = 0; R.groundFx.addChild(f); o.f = f; }
     return o;
   }
   // Reglas de encendido según el entorno
@@ -141,8 +136,7 @@ export class World {
   updateFades(px, py) {
     for (const pr of this.props) {
       if (!pr.p.fade) continue;
-      const k = px + py, dx = (px - py) - (pr.p.x + 0.5 - pr.p.y - 0.5);
-      const behind = k < pr.key && pr.key - k < 4 && Math.abs(dx) < 1.6;
+      const behind = py < pr.key && pr.key - py < 5 && Math.abs(px - pr.p.x - 0.5) < 1.4;
       pr.alpha = lerp(pr.alpha, behind ? 0.3 : 1, 0.2);
       for (const v of pr.views) v.alpha = pr.alpha;
     }

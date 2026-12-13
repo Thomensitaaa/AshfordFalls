@@ -2,10 +2,10 @@
 // Todo se pinta en canvas a resolución nativa (1 píxel = 1 píxel de mundo)
 // y luego se escala x2..x5 con filtrado "nearest" para un pixel art nítido.
 import { mkCanvas, poly, rect, crisp, outline, shade, hash2, rng, hex2rgb, rgb2hex, pixelText, pixelTextW, mixHex, clamp } from '../util.js';
-import { fromS } from '../iso.js';
+import { fromN, TXN, TYN } from '../iso.js';
 
 const OUT = '#1a1220';
-export const P0 = (ox, oy) => (a, b, z = 0) => [ox + 16 * (a - b), oy + 8 * (a + b) - z];
+export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
 export function box(x, P, a0, b0, a1, b1, z0, z1, top, left, right) {
   poly(x, [P(a0, b1, z0), P(a1, b1, z0), P(a1, b1, z1), P(a0, b1, z1)], left);
   poly(x, [P(a1, b0, z0), P(a1, b1, z0), P(a1, b1, z1), P(a1, b0, z1)], right);
@@ -13,8 +13,9 @@ export function box(x, P, a0, b0, a1, b1, z0, z1, top, left, right) {
 }
 const box3 = (x, P, a0, b0, a1, b1, z0, z1, c) => box(x, P, a0, b0, a1, b1, z0, z1, shade(c, 0.12), c, shade(c, -0.25));
 // Dibuja un lienzo plano sobre un plano vertical (fachadas, paredes)
-export function onPlaneY(x, flat, X0, Y0) { x.save(); x.setTransform(1, 0.5, 0, 1, Math.round(X0), Math.round(Y0)); x.drawImage(flat, 0, 0); x.restore(); }
-export function onPlaneX(x, flat, X0, Y0) { x.save(); x.setTransform(1, -0.5, 0, 1, Math.round(X0), Math.round(Y0)); x.drawImage(flat, 0, 0); x.restore(); }
+// Vista lateral: los planos de fachada (y constante) se ven de frente; los de x constante, de canto (no se ven).
+export function onPlaneY(x, flat, X0, Y0) { x.drawImage(flat, Math.round(X0), Math.round(Y0)); }
+export function onPlaneX() {}
 
 // ---------------------------------------------------------------- ruido
 function vnoise(x, y, s, wrap = 0) {
@@ -88,13 +89,13 @@ function groundColor(t, fx, fy, px, py, deco) {
 
 export function paintGround(sc) {
   const e = sc.ext;
-  const minX = 16 * (e.x0 - e.y1), maxX = 16 * (e.x1 - e.y0), minY = 8 * (e.x0 + e.y0), maxY = 8 * (e.x1 + e.y1);
+  const minX = TXN * e.x0, maxX = TXN * e.x1, minY = TYN * e.y0, maxY = TYN * e.y1;
   const W = maxX - minX, H = maxY - minY;
   const [c, x] = mkCanvas(W, H), [w, wx] = mkCanvas(W, H);
   const img = x.createImageData(W, H), wim = wx.createImageData(W, H), a = img.data, b = wim.data;
   const deco = sc.groundDeco || {};
   for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
-    const [fx, fy] = fromS(px + minX, py + minY);
+    const [fx, fy] = fromN(px + minX + 0.5, py + minY + 0.5);
     if (fx < e.x0 || fy < e.y0 || fx >= e.x1 || fy >= e.y1) continue;
     const t = sc.groundAt(Math.floor(fx), Math.floor(fy));
     if (!t) continue;
@@ -211,9 +212,9 @@ export function paintFacade(B) {
 
 export function paintBuilding(B) {
   const { x0, x1, D, H } = B;
-  const minX = 16 * (x0 - D - 1.2) - 4, maxX = 16 * x1 + 6, minY = 8 * x0 - H - 44, maxY = 8 * (x1 + D + 1.2) + 6;
+  const minX = TXN * x0 - 6, maxX = TXN * x1 + 6, minY = -H - 50, maxY = TYN * (D + 1.2) + 6;
   const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
-  const P = (a, b, z = 0) => [16 * (a - b) - minX, 8 * (a + b) - z - minY];
+  const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
   const { c: flat, e: flatE } = paintFacade(B);
   // cara lateral derecha (plano x = x1)
   const [side, sx] = mkCanvas(16 * D, H);
@@ -265,9 +266,9 @@ export function paintBuilding(B) {
 // ---------------------------------------------------------------- interior (paredes)
 export function paintRoom(R) {
   const { W, D, H } = R;
-  const minX = 16 * (-D - 0.5) - 4, maxX = 16 * (W + 0.5) + 4, minY = -H - 12, maxY = 8 * (W + D) + 4;
+  const minX = -8, maxX = TXN * W + 8, minY = -H - 12, maxY = TYN * D + 4;
   const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
-  const P = (a, b, z = 0) => [16 * (a - b) - minX, 8 * (a + b) - z - minY];
+  const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
   // pared del fondo (plano y = 0), de a=0 a a=W
   const [bw, bx] = mkCanvas(16 * W, H), [bwe, bxe] = mkCanvas(16 * W, H);
   R.paintBack(bx, bxe, 16 * W, H);
@@ -277,7 +278,9 @@ export function paintRoom(R) {
   R.paintLeft(lx, lxe, 16 * D, H);
   onPlaneX(x, lw, ...P(0, D, H)); onPlaneX(ex, lwe, ...P(0, D, H));
   // canto superior
-  poly(x, [P(-0.2, -0.2, H), P(W, -0.2, H), P(W, 0, H), P(0, 0, H), P(0, D, H), P(-0.2, D, H)], '#16101e');
+  // cantos: techo del fondo y pared izquierda/derecha vistas de canto (columnas oscuras)
+  poly(x, [P(-0.3, 0, H + 4), P(W + 0.3, 0, H + 4), P(W + 0.3, 0, H), P(-0.3, 0, H)], '#16101e');
+  for (const a of [-0.3, W]) poly(x, [P(a, 0, H + 4), P(a + 0.3, 0, H + 4), P(a + 0.3, D, 0), P(a, D, 0)], '#16101e');
   crisp(c); crisp(e);
   return { canvas: c, emissive: e, x: minX, y: minY };
 }
@@ -416,6 +419,9 @@ const PAINTERS = {
     // faros en la cara +x (delanteros o traseros según el sentido)
     const fc = p.rear ? '#d02020' : '#f4f0c0', fe = p.rear ? '#ff3030' : '#fffbe0';
     for (const b of [0.28, 0.66]) { poly(x, [P(1.92, b, 6), P(1.92, b + 0.08, 6), P(1.92, b + 0.08, 9), P(1.92, b, 9)], fc); if (p.lights) poly(ex, [P(1.92, b, 6), P(1.92, b + 0.08, 6), P(1.92, b + 0.08, 9), P(1.92, b, 9)], fe); }
+    // vista lateral: faro delantero y piloto trasero en el costado visible
+    { const [fx, fy] = P(1.86, 0.82, 9); rect(x, fx - 2, fy, 3, 2, '#f4f0c0'); if (p.lights) rect(ex, fx - 2, fy, 3, 2, '#fffbe0');
+      const [rx, ry] = P(0.08, 0.82, 9); rect(x, rx, ry, 2, 2, '#d02020'); if (p.lights) rect(ex, rx, ry, 2, 2, '#ff3030'); }
     poly(x, [P(1.92, 0.36, 5), P(1.92, 0.64, 5), P(1.92, 0.64, 8), P(1.92, 0.36, 8)], '#9a9aa0');
   },
   // ---- interior ----

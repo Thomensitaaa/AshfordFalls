@@ -6,19 +6,16 @@ Objetivo: que **todo** el pixel art de Ashford Falls (mapa, edificios, props, pe
 
 | Elemento | Tamaño |
 |---|---|
-| **Baldosa isométrica** | **24 × 12 px** (proyección 2:1) |
-| **Personaje (frame)** | **24 × 36 px** (estilo de caras grandes; ver `arte/personaje_*.png`) |
-| Planta de edificio | Múltiplos de la baldosa (24 × 12) |
-| Altura de un piso | 24 px |
-| Props pequeños (papelera, boca de incendios) | Máx. 1 baldosa de base, ≤ 16 px de alto |
+| **Vista** | **Lateral 2.5D** (ronda 25): la calle se recorre de izquierda a derecha y hay una franja de profundidad |
+| **Tile del mundo** | 16 px de ancho × 6 px de fondo en el decorado, que se dibuja a **escala ×2** (`src/iso.js`: `TXN`, `TYN`, `WS`) |
+| **Personaje (frame)** | **34 × 52 px** (modelo 2, figura ≈ 24 × 46) a escala ×1; hojas en `assets/sprites/` |
+| Fachadas | Planas, de frente; la altura de un piso ≈ 38 px nativos (76 px en pantalla de mundo) |
 
-> ⚠️ **Estado actual del código**: el Día 1 todavía usa baldosas de **32 × 16** (`src/iso.js`) y personajes de **20 × 32** (`src/art/characters.js`). La migración es la **primera tarea de arte** (ver `PENDIENTE.md`).
->
-> ⚠️ **Por revisar**: con personajes de 24 × 36 y baldosas de 24 × 12, cada personaje mide 3 baldosas de alto. Habrá que comprobarlo en una captura del mapa.
+> ⚠️ **Provisional**: los NPC que aún no tienen hoja del modelo 2 (Ray, Dot, Mercer, Holloway, Gus, Whitaker, peatones y Danny) usan el generador antiguo de 20 × 32 px a escala ×2 (Danny ×1,5). Hay que dibujarles hojas con vistas de frente, espalda y perfil.
 
 ## Estilo de detalle (inspirado en *FNAF: Into the Pit*)
 
-Se mantiene la **vista isométrica**. Del estilo de referencia se toma solo el acabado del pixel art:
+Desde la ronda 25 el mapa es en **vista lateral**. Del estilo de referencia se toma solo el acabado del pixel art:
 - **Proporciones poco chibi**: cabeza de 12 × 13 px (un tercio de la altura), cara delgada con mentón y mandíbula sombreada, cuello visible, torso y piernas largos, brazos que llegan a la cadera.
 - **Caras expresivas, pero no «kawaii»**: ojos pequeños (2 × 2) con párpado superior marcado y pupila de 1 px, cejas bajas y rectas, nariz con sombra, sin colorete.
 - **Pelo trabajado**: volumen que sobresale del cráneo, flequillo de puntas irregulares, mechones oscuros y brillo arriba a la izquierda. Expresiones mínimas: normal, sarcástico, miedo, enfado, hablar y parpadeo.

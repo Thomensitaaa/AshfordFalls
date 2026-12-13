@@ -28,7 +28,7 @@ export const NPCS = [
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
   { id: 'danny', name: 'Danny', home: 'arcadeDoor', rain: 'inside', speed: 1.7,
-    spec: { skin: '#f0c8a0', hair: '#d8a040', hairStyle: 'short', top: '#28a0e0', topStyle: 'stripes', top2: '#f4f0e6', bottom: '#4a6aa0', shoes: '#e0e0e0', acc: ['glasses'], portraitBg: '#1a2a3a' },
+    spec: { kid: true, skin: '#f0c8a0', hair: '#d8a040', hairStyle: 'short', top: '#28a0e0', topStyle: 'stripes', top2: '#f4f0e6', bottom: '#4a6aa0', shoes: '#e0e0e0', acc: ['glasses'], portraitBg: '#1a2a3a' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 12, outMin: 10 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
   { id: 'carla', name: 'Carla', rain: 'shelter', speed: 1.4,
     spec: { skin: '#d8a880', hair: '#2a1810', hairStyle: 'long', top: '#ff6ab0', outer: 'jacket', outerColor: '#4a6aa0', bottom: '#1a1a24', shoes: '#f2f2f2', acc: ['walkman'], portraitBg: '#3a1a33' },

@@ -1,6 +1,6 @@
 // ===== Entidades: personajes, NPC con rutinas, tráfico y el Rezagado =====
-import { toS, VIEW, dirFromTile, DIR_VEC } from '../iso.js';
-import { POSE_INDEX, CH } from '../art/characters.js';
+import { toS, toN, VIEW, VIEW4, WS, dirFromTile, DIR_VEC } from '../iso.js';
+import { POSE_INDEX, CH, SHEET, SHEET_ANIM } from '../art/characters.js';
 import { paintProp } from '../art/props.js';
 import { clamp, lerp, dist, pick } from '../util.js';
 
@@ -10,24 +10,43 @@ export class Character {
     this.radius = 0.22; this.visible = true; this.zBias = 0;
     this.view = new PIXI.Container(); this.view.__entity = true;
     this.shadow = new PIXI.Sprite(shadowTex); this.shadow.anchor.set(0.5);
-    this.body = new PIXI.Sprite(); this.body.anchor.set(0.5, (CH - 1.5) / CH);
+    this.body = new PIXI.Sprite();
+    this.setArt(art);
     this.view.addChild(this.shadow, this.body);
     this.stepT = 0;
   }
+  // Hojas del modelo 2 a escala 1; personajes del generador antiguo (20×32) a escala del decorado
+  setArt(art) {
+    this.art = art;
+    if (art.sheet) { this.body.anchor.set(0.5, (SHEET.FOOT + 0.5) / SHEET.FH); this.k = 1; }
+    else { this.body.anchor.set(0.5, (CH - 1.5) / CH); this.k = art.kid ? 1.5 : WS; }
+    this.body.scale.set(this.k); this.shadow.scale.set(art.sheet ? 1.3 : this.k * 0.75, art.sheet ? 1 : this.k * 0.6);
+  }
   setPose(p) { if (this.pose !== p) { this.pose = p; this.frame = 0; this.animT = 0; } }
   animate(dt) {
+    if (this.art.sheet) {
+      const [, n, fps, hold] = SHEET_ANIM[this.pose] || SHEET_ANIM.idle;
+      this.animT += dt * fps; this.frame = hold ? Math.min(n - 1, Math.floor(this.animT)) : Math.floor(this.animT) % n;
+      return;
+    }
     const fps = this.pose === 'walk' ? 8 : this.pose === 'run' ? 12 : this.pose === 'idle' ? 1.6 : 1;
     const n = this.pose === 'walk' || this.pose === 'run' ? 4 : this.pose === 'idle' ? 2 : 1;
     this.animT += dt * fps; this.frame = Math.floor(this.animT) % n;
   }
   refresh() {
-    const [v, m] = VIEW[this.dir];
-    const tex = this.art.frames[v][POSE_INDEX[this.pose + this.frame]];
+    let tex, m = 1;
+    if (this.art.sheet) {
+      const [c0, n] = SHEET_ANIM[this.pose] || SHEET_ANIM.idle;
+      tex = this.art.frames[VIEW4[this.dir]][c0 + Math.min(this.frame, n - 1)];
+    } else {
+      const [v, mm] = VIEW[this.dir]; m = mm;
+      tex = this.art.frames[v][POSE_INDEX[this.pose + this.frame]];
+    }
     if (this.body.texture !== tex) this.body.texture = tex;
-    this.body.scale.x = m;
+    this.body.scale.x = m * this.k;
     const [sx, sy] = toS(this.x, this.y);
     this.view.position.set(Math.round(sx), Math.round(sy));
-    this.view.zIndex = (this.x + this.y) * 100 + this.zBias;
+    this.view.zIndex = this.y * 100 + this.zBias + this.x * 0.001;
     this.view.visible = this.visible;
     this.shadow.visible = this.pose !== 'sit';
   }
@@ -177,18 +196,13 @@ export class Car {
     const key = color + lane.dir;
     if (!carArt.has(key)) { const a = paintProp('car', { color, rear: lane.dir < 0, lights: true }); carArt.set(key, { a, tex: PIXI.Texture.from(a.canvas), etex: PIXI.Texture.from(a.emissive) }); }
     const { a, tex, etex } = carArt.get(key); this.a = a;
-    this.views = [];
-    for (let k = 0; k < 3; k++) {
-      const x0 = a.ox - 16 + 16 * k - (k === 0 ? 3 : 0), x1 = a.ox + 16 * k + (k === 2 ? 3 : 0);
-      const c = new PIXI.Container(); c.__entity = true;
-      const s = new PIXI.Sprite(new PIXI.Texture(tex.baseTexture, new PIXI.Rectangle(x0, 0, x1 - x0, a.canvas.height)));
-      const e = new PIXI.Sprite(new PIXI.Texture(etex.baseTexture, new PIXI.Rectangle(x0, 0, x1 - x0, a.canvas.height))); e.alpha = 0;
-      c.addChild(s, e); c.cropX = x0; c.k = k; c.e = e;
-      this.views.push(c); g.R.worldObj.addChild(c);
-    }
+    const c = new PIXI.Container(); c.__entity = true;
+    const sp = new PIXI.Sprite(tex), e = new PIXI.Sprite(etex); e.alpha = 0;
+    c.addChild(sp, e); c.e = e; c.scale.set(WS * (lane.dir > 0 ? 1 : -1), WS);
+    this.views = [c]; g.R.worldObj.addChild(c);
     // faros
     const R = g.R;
-    this.beams = [0, 1].map(() => { const s = new PIXI.Sprite(R.tex.light); s.anchor.set(0.5); s.blendMode = PIXI.BLEND_MODES.ADD; s.tint = lane.dir > 0 ? 0xfff2c8 : 0xff3020; s.scale.set(lane.dir > 0 ? 0.9 : 0.4, lane.dir > 0 ? 0.5 : 0.25); R.lightPool.addChild(s); return s; });
+    this.beams = [0, 1].map(() => { const s = new PIXI.Sprite(R.tex.light); s.anchor.set(0.5); s.blendMode = PIXI.BLEND_MODES.ADD; s.tint = lane.dir > 0 ? 0xfff2c8 : 0xff3020; s.scale.set((lane.dir > 0 ? 0.9 : 0.4) * WS, (lane.dir > 0 ? 0.35 : 0.2) * WS); R.lightPool.addChild(s); return s; });
   }
   update(dt) {
     const g = this.g, pl = g.player;
@@ -201,14 +215,16 @@ export class Car {
     this.v = lerp(this.v, target, Math.min(1, dt * (target ? 1.2 : 5)));
     this.x += this.v * this.dir * dt;
     const yTop = this.y - 0.5;
-    const [sx, sy] = toS(this.x, yTop);
+    const [nx, ny] = toN(this.x, yTop);
     const night = g.env.night;
     for (const c of this.views) {
-      c.position.set(Math.round(sx - this.a.ox + c.cropX), Math.round(sy - this.a.oy));
-      c.zIndex = (this.x + yTop + Math.min(c.k, 1) + 1) * 100;
+      // reflejado cuando va hacia la izquierda: el origen pasa al otro extremo (2 tiles)
+      const ox = this.dir > 0 ? nx - this.a.ox : nx + 32 + this.a.ox;
+      c.position.set(Math.round(ox * WS), Math.round((ny - this.a.oy) * WS));
+      c.zIndex = (yTop + 0.9) * 100;
       c.e.alpha = night > 0.3 ? 1 : 0;
     }
-    const fx = this.dir > 0 ? this.x + 2.6 : this.x - 0.3;
+    const fx = this.dir > 0 ? this.x + 2.6 : this.x - 0.6;
     this.beams.forEach((b, i) => { const [bx, by] = toS(fx, yTop + 0.25 + i * 0.5); b.position.set(bx, by); b.alpha = night > 0.3 ? 0.9 : 0; });
     const T = g.sceneDef('street').traffic;
     this.dead = this.x < T.x0 - 1 || this.x > T.x1 + 1;

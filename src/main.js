@@ -9,6 +9,14 @@
 // x 12 columnas de 20x32 px (ver art/characters.js -> atlasToFrames).
 // Sustituir audio: game.audio.useFile('door', 'sfx/door.mp3'); game.audio.useMusicFile('streetDay', 'music/day.mp3');
 import { Game } from './engine/game.js';
+import { SHEET_URL, PORTRAIT_URL } from './art/characters.js';
+
+// Personajes con hoja dibujada (modelo 2)
+export const SHEETS = {};
+const loadImg = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('No se ha podido cargar ' + src)); i.src = src; });
+async function loadSheets() {
+  await Promise.all(['jason', 'kevin', 'carla'].map(async n => { SHEETS[n] = { img: await loadImg(SHEET_URL(n)), portrait: await loadImg(PORTRAIT_URL(n)).catch(() => null) }; }));
+}
 
 const boot = document.getElementById('boot');
 function fail(e) { console.error(e); boot.innerHTML = '<p>No se ha podido iniciar el juego.</p><p class="small">' + String(e && e.message || e).replace(/</g, '&lt;') + '</p>'; boot.classList.add('err'); }
@@ -23,7 +31,8 @@ window.addEventListener('error', e => { if (!window.game) fail(e.error || e.mess
     if (!window.PIXI) throw new Error('No se ha cargado PixiJS (¿sin conexión?)');
     await (document.fonts && document.fonts.ready);
     await new Promise(r => setTimeout(r, 30));
-    window.game = new Game(document.getElementById('game'));
+    await loadSheets();
+    window.game = new Game(document.getElementById('game'), SHEETS);
     boot.classList.add('gone'); setTimeout(() => boot.remove(), 800);
     window.game.ui.fade(0, 900);
   } catch (e) { fail(e); }

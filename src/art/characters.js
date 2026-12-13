@@ -251,3 +251,22 @@ export function buildRezagado() {
   }
   return tex;
 }
+
+// ---------------------------------------------------------------- modelo 2 (hojas dibujadas)
+// Hoja de 25 columnas × 4 filas (S, N, E, W) de 34×52 px. Ver docs/arte/modelo2/animaciones/.
+export const SHEET = { FW: 34, FH: 52, FOOT: 50, ROWS: ['S', 'N', 'E', 'W'] };
+// pose -> [columna inicial, nº de fotogramas, fps, ¿se queda en el último?]
+export const SHEET_ANIM = { idle: [0, 4, 3, false], walk: [4, 8, 11, false], run: [12, 8, 15, false], sit: [20, 2, 6, true], act: [22, 3, 10, true] };
+export const SHEET_URL = name => `assets/sprites/${name}.png`;
+export const PORTRAIT_URL = name => `assets/sprites/${name}_retrato.png`;
+// Recibe las imágenes ya cargadas (ver main.js) y devuelve el mismo formato que buildCharacter
+export function buildSheet(img, portraitImg, spec) {
+  const base = PIXI.BaseTexture.from(img, { scaleMode: PIXI.SCALE_MODES.NEAREST });
+  const frames = {};
+  SHEET.ROWS.forEach((v, r) => { frames[v] = Array.from({ length: 25 }, (_, c) => new PIXI.Texture(base, new PIXI.Rectangle(c * SHEET.FW, r * SHEET.FH, SHEET.FW, SHEET.FH))); });
+  const [pc, px] = mkCanvas(96, 96);
+  px.imageSmoothingEnabled = false;
+  if (portraitImg) px.drawImage(portraitImg, 0, 0, 96, 96);
+  else { px.fillStyle = spec.portraitBg || '#2a1f3d'; px.fillRect(0, 0, 96, 96); }
+  return { sheet: true, frames, portrait: pc };
+}

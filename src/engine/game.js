@@ -6,25 +6,26 @@ import { Audio } from './audio.js';
 import { UI, esc } from './ui.js';
 import { Clock, Weather, environment } from './weather.js';
 import { Character, NPC, Car } from './entities.js';
-import { buildCharacter, shadowTexture, buildRezagado } from '../art/characters.js';
+import { buildCharacter, buildSheet, shadowTexture, buildRezagado } from '../art/characters.js';
 import { SCENES } from '../data/scenes.js';
 import { JASON, NPCS, pedSpec } from '../data/npcs.js';
 import * as STORY from '../data/story.js';
-import { toS, tileDirFromInput, dirFromTile, DIR_VEC } from '../iso.js';
+import { toS, tileDirFromInput, dirFromTile, DIR_VEC, WS, TW, TYN } from '../iso.js';
 import { clamp, lerp, dist, wait, pick, pixelText } from '../util.js';
 
 const SAVE_KEY = 'ashfordfalls.save.v1';
 const PED_NAMES = ['Vecino', 'Vecina', 'Señor Kowalski', 'Señora Pratt', 'Estudiante', 'Repartidor', 'Señor Lee', 'Señora Ortiz', 'Cartero'];
 
 export class Game {
-  constructor(host) {
+  constructor(host, sheets = {}) {
+    this.sheets = sheets;
     this.R = new Renderer(host);
     this.world = new World(this.R);
     this.input = new Input(); this.audio = new Audio(); this.ui = new UI(this);
     this.clock = new Clock(); this.weather = new Weather();
     this.data = STORY; this.mode = 'title'; this.env = { night: 0, dayF: 1 }; this.locked = false; this.userZoom = null;
     this.shadowTex = shadowTexture();
-    this.player = new Character('jason', buildCharacter(JASON.spec), this.shadowTex);
+    this.player = new Character('jason', this.artFor('jason', JASON.spec), this.shadowTex);
     this.portraits = { jason: this.player.art.portrait };
     this.pedArts = Array.from({ length: 10 }, (_, i) => buildCharacter(pedSpec(1000 + i * 37)));
     this.rezTex = buildRezagado();
@@ -40,7 +41,7 @@ export class Game {
     this.inv = { items: [], docs: [], col: [], notes: [] };
     this.qs = {}; this.sides = {};
     if (this.npcs) for (const n of this.npcs) this.detachNPC(n);
-    this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, buildCharacter(d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
+    this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, this.artFor(d.id, d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
     if (this.rez) { this.rez.view.destroy(); this.rez = null; }
     this.clock = new Clock(); this.weather = new Weather();
     const g = this;
@@ -50,6 +51,12 @@ export class Game {
       done(id) { g.qs[id] = 'done'; },
       refresh() { g._qdirty = true; },
     };
+  }
+  // Personaje con hoja del modelo 2 si la hay; si no, el generador antiguo (provisional)
+  artFor(id, spec) {
+    const sh = this.sheets[id];
+    if (sh) return buildSheet(sh.img, sh.portrait, spec);
+    const a = buildCharacter(spec); a.kid = !!spec.kid; return a;
   }
   sceneDef(id) { return SCENES[id]; }
   get sceneId() { return this.scene.id; }
@@ -78,14 +85,15 @@ export class Game {
     this.locked = false;
     this.onEnter(id);
   }
-  zoomDefault() { return clamp(Math.round(this.R.H / 250), 2, 5); }
+  zoomDefault() { return clamp(Math.round(this.R.H / 330), 2, 6); }
+  // Vista lateral: la cámara sigue en horizontal y encuadra desde el tejado hasta el borde delantero
   camBounds() {
-    const b = this.scene.bounds, top = this.scene.outdoor ? 120 : 84;
-    return { x0: 16 * (b.x0 - b.y1) - 24, x1: 16 * (b.x1 - b.y0) + 24, y0: 8 * (b.x0 + b.y0) - top, y1: 8 * (b.x1 + b.y1) + 24 };
+    const b = this.scene.bounds, top = this.scene.outdoor ? 150 : 96;
+    return { x0: TW * (b.x0 - 1), x1: TW * (b.x1 + 1), y0: (TYN * b.y0 - top) * WS, y1: (TYN * b.y1 + 14) * WS };
   }
   camTarget() {
     if (this.mode === 'title') { const t = this.R.time * 0.6; return toS(8 + (Math.sin(t * 0.08) * 0.5 + 0.5) * 24, 9, 30); }
-    return toS(this.player.x, this.player.y, 18);
+    return toS(this.player.x, this.player.y, 26);
   }
   clampCam() {
     const c = this.R.cam, B = this.camBounds(), hw = this.R.W / 2 / c.z, hh = this.R.H / 2 / c.z;
@@ -281,7 +289,7 @@ export class Game {
     this.spawnRez();
   }
   spawnRez() {
-    const s = new PIXI.Sprite(this.rezTex[0]); s.anchor.set(0.5, 0.97);
+    const s = new PIXI.Sprite(this.rezTex[0]); s.anchor.set(0.5, 0.97); s.scale.set(WS);
     const c = new PIXI.Container(); c.__entity = true; c.addChild(s); this.R.worldObj.addChild(c);
     this.rez = { view: c, s, x: 35.6, y: 7.6, active: false, seen: false, jumpT: 0, ft: 0 };
   }
@@ -526,7 +534,7 @@ export class Game {
     const p = this.player;
     z.view.visible = this.sceneId === 'street';
     z.ft -= dt; if (z.ft <= 0) { z.ft = 0.08 + Math.random() * 0.25; z.s.texture = this.rezTex[Math.floor(Math.random() * 3)]; z.s.alpha = 0.85 + Math.random() * 0.15; }
-    const [sx, sy] = toS(z.x, z.y); z.view.position.set(Math.round(sx), Math.round(sy)); z.view.zIndex = (z.x + z.y) * 100;
+    const [sx, sy] = toS(z.x, z.y); z.view.position.set(Math.round(sx), Math.round(sy)); z.view.zIndex = z.y * 100;
     if (this.sceneId !== 'street') { this.st.terrorTarget = this.st.flags.dayOver ? 0 : 0.12; return; }
     const d = dist(z.x, z.y, p.x, p.y);
     this.st.terrorTarget = clamp(1.05 - d / 12, 0.15, 0.75);
