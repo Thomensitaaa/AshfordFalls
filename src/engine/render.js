@@ -68,7 +68,10 @@ export class Renderer {
     this.lightRoot = new PIXI.Container();
     this.ambient = new PIXI.Sprite(PIXI.Texture.WHITE); this.lightRoot.addChild(this.ambient);
     this.lightsWorld = new PIXI.Container(); this.lightRoot.addChild(this.lightsWorld);
-    this.lightPool = new PIXI.Container(); this.emit = new PIXI.Container(); this.lightsWorld.addChild(this.lightPool, this.emit);
+    this.lightPool = new PIXI.Container(); this.emit = new PIXI.Container();
+    // interiores: luz de la calle por el escaparate, zonas en penumbra (MULTIPLY) y las luces que hay dentro de ellas
+    this.winLight = new PIXI.Container(); this.shade = new PIXI.Container(); this.lightTop = new PIXI.Container();
+    this.lightsWorld.addChild(this.winLight, this.lightPool, this.shade, this.lightTop, this.emit);
     this.makeRTs();
     this.lightSprite = new PIXI.Sprite(this.rt.light); this.lightSprite.blendMode = PIXI.BLEND_MODES.MULTIPLY;
 

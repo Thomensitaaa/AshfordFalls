@@ -4,6 +4,7 @@
 // y el porche, los escalones y la marquesina se proyectan delante con P(a, b, z).
 import { mkCanvas, poly, rect, crisp, outline, shade, hash2, rng, pixelText, pixelTextW, mixHex } from '../util.js';
 import { TXN, TYN } from '../iso.js';
+import { PERRO_PAINTERS } from './perro.js';
 
 const OUT = '#1a1220';
 const GLASS = '#26324c', GLASS_HI = '#5a6e94';
@@ -387,6 +388,7 @@ function grow(o, w, h, ox, oy) {
   Object.assign(o, { c, x, e, ex, ox, oy, P: (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z] });
 }
 export const CASAS_PAINTERS = {
+  ...PERRO_PAINTERS, // Toby, animado (art/perro.js)
   // valla de estacas (un tile); p.color, p.post (poste al principio), p.end (poste al final)
   picket(o, p) {
     const { x, P } = o, col = p.color || '#f2eee2', dk = shade(col, -0.25);
@@ -432,6 +434,8 @@ export const CASAS_PAINTERS = {
     if (p.name) { rect(x, hx + 3, hy - 21, pixelTextW(p.name) + 2, 6, '#f4e8c8'); pixelText(x, p.name, hx + 4, hy - 20, '#5a2a1a'); }
     // caseta vacía: cadena suelta y cuenco volcado
     if (p.empty) { const [dx, dy] = P(0.95, 0.7, 0); for (let k = 0; k < 10; k++) rect(x, hx + 12 + k, hy - 2 + ((k & 1) ? 1 : 0), 1, 1, '#9a9a9a'); rect(x, dx - 2, dy - 2, 6, 2, '#3a6ab0'); rect(x, dx - 1, dy - 3, 3, 1, '#8ab0e0'); return; }
+    // p.solo: solo caseta y cuenco (el perro va aparte, animado: prop 'toby')
+    if (p.solo) { const [dx, dy] = P(0.95, 0.7, 0); rect(x, dx - 14, dy - 2, 6, 2, '#3a6ab0'); rect(x, dx - 13, dy - 3, 4, 1, '#8ab0e0'); return; }
     // perro sentado, de perfil (mira a la derecha)
     const [dx, dy] = P(0.95, 0.7, 0), fur = p.fur || '#c8a070', dk = shade(fur, -0.35);
     rect(x, dx - 4, dy - 9, 8, 8, fur); rect(x, dx - 5, dy - 3, 10, 3, fur); rect(x, dx - 4, dy - 9, 1, 8, dk);

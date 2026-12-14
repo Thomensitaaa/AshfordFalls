@@ -356,3 +356,6 @@ Object.assign(GREET, GREET_ELM); Object.assign(TALK, TALK_ELM); Object.assign(IN
 // Interiores de la Calle Mayor centro (cine, cómics, correos)
 import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';
 Object.assign(DOCS, DOCS_INT); Object.assign(GREET, GREET_INT); Object.assign(TALK, TALK_INT); Object.assign(INTERACT, INTERACT_INT);
+// Casa de Jason (Elm Street nº 33)
+import { ITEMS_CASA, DOCS_CASA, INTERACT_CASA } from './textos_casa.js';
+Object.assign(ITEMS, ITEMS_CASA); Object.assign(DOCS, DOCS_CASA); Object.assign(INTERACT, INTERACT_CASA);

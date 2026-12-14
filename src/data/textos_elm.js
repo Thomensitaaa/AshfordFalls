@@ -1,5 +1,6 @@
 // ===== Elm Street: saludos, conversaciones e interacciones (se mezclan en story.js) =====
 import { pick } from '../util.js';
+import { tobyBark } from './zonas/toby.js';
 
 export const GREET_ELM = {
   dempsey: '¡Eh, chaval! Cuidado con el aspersor, que no distingue.',
@@ -30,7 +31,7 @@ export const TALK_ELM = {
     await A(pick([
       'Los flamencos son Fred y Ginger. Bailan cuando nadie mira. Lo sé porque por las mañanas no están donde los dejé.',
       'Mi Harold veía el Canal 9 cada noche antes de… bueno. Antes. La tele sigue encendiéndose sola a las tres y pico. Qué cosas.',
-      'La casa de al lado lleva vacía desde el 79. Los Fenwick se fueron sin llevarse ni los platos. Y aun así, a veces hay luz.',
+      'La casa de al lado lleva vacía desde el 79. Los Hadley se fueron sin llevarse ni los platos. Y aun así, a veces hay luz.',
       'Tu madre trabaja demasiado, tesoro. Si necesitáis algo, yo tengo tarta de ruibarbo. Siempre. No sé hacer otra cosa.',
     ]));
   },
@@ -38,12 +39,6 @@ export const TALK_ELM = {
 
 const J = (g, t) => g.say('jason', t);
 export const INTERACT_ELM = {
-  async jasonDoor(g) {
-    const h = g.clock.hourAbs;
-    if (h < 21.8) return J(g, pick(['Mi casa. Bueno, la casa. Todavía huele a cajas de mudanza. Y aún no he acabado el turno: si entro, mamá me pregunta por qué no estoy en el videoclub.',
-      'Mamá ha dejado una nota en la puerta: "Cena en la nevera. Rebobina tú también, cariño". Muy graciosa. Primero, el turno.']));
-    return J(g, 'La luz del porche está encendida. Mamá la deja así hasta que llego. Todavía no… primero tengo que terminar lo del tío Ray.');
-  },
   async jasonMail(g) {
     if (g.st.flags.elmMail) return J(g, 'Solo publicidad. "¡LLEGA EL COMETA! ¡TELESCOPIOS A PLAZOS!". El cometa ya pagó al contado.');
     g.st.flags.elmMail = true;
@@ -51,9 +46,9 @@ export const INTERACT_ELM = {
     await J(g, 'Dentro solo hay un papel mojado. Pone "33" en lápiz. Mi número de casa. O una hora. Vale, no pienso dormir.');
   },
   async jasonBike(g) { await J(g, pick(['Mi bici. Roja, rápida y con una rueda que hace "clic" cada vuelta. Hoy voy andando: el tío Ray dice que en el centro la roban hasta los patos.', 'La pata de cabra está doblada. Igual que mi moral desde que nos mudamos.'])); },
-  async jasonWindow(g) { await J(g, g.env && g.env.night > 0.5 ? 'Se ve a mamá en el sofá con la tele puesta. Está dormida. La tele, no.' : 'El salón, lleno de cajas. Mamá ha etiquetado una como "COSAS DE JASON (NO TOCAR)". La ha tocado.'); },
+  async jasonWindow(g) { await J(g, g.env && g.env.night > 0.5 ? 'La tele del salón está encendida y no hay nadie mirándola. Mamá está de turno en el hospital. La tele, al parecer, también.' : 'El salón, lleno de cajas. Mamá ha etiquetado una como "COSAS DE JASON (NO TOCAR)". La ha tocado.'); },
   async elmDog(g) {
-    g.ui.bubbleAt(52.2, 4.4, '¡GUAU!', 1.6);
+    tobyBark(g, '¡GUAU!', 1.6);
     await J(g, pick(['Toby. Pequeño, peludo y convencido de que es un lobo. Me ladra como si le debiera dinero.', 'Le tiendo la mano. Me la huele, se calla y mira fijamente hacia la alcantarilla. Gracias, Toby. Muy tranquilizador.']));
   },
   async maxHouse(g) { await J(g, '"MAX". La caseta de los Miller. La cadena está suelta y el cuenco lleno de agua… aunque no ha llovido. Tres días sin el perro, dicen.'); },

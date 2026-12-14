@@ -90,12 +90,18 @@ export class Game {
   zoomDefault() { return clamp(Math.round(this.R.H / 330), 2, 6); }
   // Vista lateral: la cámara sigue en horizontal y encuadra desde el tejado hasta el borde delantero
   camBounds() {
-    const b = this.scene.bounds, top = this.scene.outdoor ? 150 : 96;
+    const b = this.scene.bounds, top = Math.max(this.scene.outdoor ? 150 : 96, this.scene.cam && this.scene.cam.top != null ? TYN * b.y0 - this.scene.cam.top : 0);
     return { x0: TW * (b.x0 - 1), x1: TW * (b.x1 + 1), y0: (TYN * b.y0 - top) * WS, y1: (TYN * b.y1 + 14) * WS };
   }
   camTarget() {
     if (this.mode === 'title') { const t = this.R.time * 0.6; return toS(8 + (Math.sin(t * 0.08) * 0.5 + 0.5) * 24, 9, 30); }
-    return toS(this.player.x, this.player.y, 26);
+    const [x, y] = toS(this.player.x, this.player.y, 26), C = this.scene.cam;
+    if (!C || C.top == null) return [x, y];
+    // scene.cam.top (px nativos sobre la fila 0): mientras el jugador está al fondo (filas < cam.desde) la cámara sube
+    // lo justo para que se vea hasta esa altura (p. ej. tejados altos), sin dejar sus pies fuera; vuelve a lo normal en cam.hasta
+    const hh = this.R.H / 2 / this.R.cam.z, feet = toS(0, this.player.y)[1];
+    const yr = Math.max(Math.min(y, C.top * WS + hh), feet - hh + (C.margen ?? 14) * WS);
+    return [x, lerp(yr, y, clamp((this.player.y - (C.desde ?? 8.5)) / ((C.hasta ?? 12) - (C.desde ?? 8.5)), 0, 1))];
   }
   clampCam() {
     const c = this.R.cam, B = this.camBounds(), hw = this.R.W / 2 / c.z, hh = this.R.H / 2 / c.z;

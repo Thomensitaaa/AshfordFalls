@@ -68,8 +68,11 @@ export function environment(clock, weather, scene, story) {
   const out = scene.outdoor;
   if (!out) {
     const on = story.lightsOn && story.power;
-    amb = on ? [0.9, 0.88, 0.9] : [0.1 + dayF * 0.08, 0.1 + dayF * 0.08, 0.17 + dayF * 0.1];
+    // de día, luz blanca; de noche, más oscuro y cálido (las lámparas y pantallas hacen el resto). scene.ambiente lo ajusta
+    const A = scene.ambiente || {}, D = A.dia || [0.84, 0.82, 0.84], N = A.noche || [0.42, 0.36, 0.38];
+    amb = on ? D.map((v, i) => lerp(v, N[i], night)) : [0.1 + dayF * 0.08, 0.1 + dayF * 0.08, 0.17 + dayF * 0.1];
   }
+  if (!out && scene.ambAt) amb = scene.ambAt(dayF, story.lightsOn && story.power); // interiores con luz propia (casa de Jason)
   if (story.blackout && out) amb = amb.map(v => v * 0.75);
   const flash = out ? weather.flash : weather.flash * 0.25;
   amb = amb.map(v => clamp(v + flash * 0.9, 0, 1));

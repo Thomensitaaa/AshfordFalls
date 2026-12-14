@@ -1,7 +1,8 @@
 // ===== Mundo: construye escenarios por capas, colisiones, rutas y luces =====
 import { paintGround, paintBuilding, paintRoom, paintProp } from '../art/props.js';
+import { paintEscaparate, paintVentanas } from '../art/ambiente.js';
 import { toS, toN, WS } from '../iso.js';
-import { clamp, lerp, mkCanvas, hash2 } from '../util.js';
+import { clamp, lerp, mkCanvas, hash2, rgbNum } from '../util.js';
 
 const LIGHT_RULE = { lamp: 'lamp', phone: 'night', barrier: 'blink', counter: 'interior', arcade: 'power', popcorn: 'power', tvstand: 'tv' };
 function whiteMask(c) {
@@ -27,12 +28,16 @@ export class World {
     const g = paintGround(def);
     const out = { ground: { tex: PIXI.Texture.from(g.canvas), wet: PIXI.Texture.from(g.wet), x: g.x, y: g.y }, buildings: [], room: null };
     if (def.room) { const r = paintRoom(def.room); out.room = { tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }; }
+    if (def.room && !def.outdoor) { // luz de la calle que entra por el escaparate y ventanas del fondo (art/ambiente.js)
+      const A = def.ambiente || {}, T = o => o && { dia: PIXI.Texture.from(o.dia), noche: PIXI.Texture.from(o.noche), x: o.x, y: o.y };
+      out.amb = { esc: A.escaparate === false ? null : T(paintEscaparate(def.room.W, def.room.D, A.escaparate)), ven: def.room.ventanas ? T(paintVentanas(def.room.W, def.room.H, def.room.ventanas)) : null };
+    }
     for (const b of def.buildings || []) { const r = paintBuilding(b); out.buildings.push({ def: b, tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }); }
     return out;
   }
   load(def) {
     const R = this.R;
-    for (const c of [R.worldBack, R.lightPool, R.emit, R.backEmit, R.groundFx, R.glow]) c.removeChildren().forEach(ch => ch.destroy && ch.destroy({ children: true }));
+    for (const c of [R.worldBack, R.lightPool, R.emit, R.backEmit, R.groundFx, R.glow, R.shade, R.winLight, R.lightTop]) c.removeChildren().forEach(ch => ch.destroy && ch.destroy({ children: true }));
     for (const ch of [...R.worldObj.children]) if (!ch.__entity) { R.worldObj.removeChild(ch); ch.destroy({ children: true }); }
     this.def = def; this.w = def.w; this.h = def.h;
     const art = this.cache[def.id] || (this.cache[def.id] = this.paintScene(def));
@@ -57,6 +62,31 @@ export class World {
     // luces
     this.lights = def.lights.map(L => this.makeLight(L));
     this.interact = def.interact;
+    this.loadAmbiente(def, art);
+  }
+  // Interiores: escaparate (día/noche, en el mapa de luz), ventanas del fondo y zonas más oscuras (def.ambiente.zonas,
+  // p. ej. una sala de cine: { x0, y0, x1, y1, dia: [r,g,b], noche: [r,g,b] } que multiplica la luz ambiente)
+  loadAmbiente(def, art) {
+    const R = this.R, A = def.ambiente || {}, place = (sp, x, y) => { sp.position.set(x * WS, y * WS); sp.scale.set(WS); return sp; };
+    this.amb = { zonas: [], lay: [] };
+    if (!art.amb) return;
+    for (const z of A.zonas || []) {
+      const g = new PIXI.Graphics(), [x0, y0] = toS(z.x0, z.y0, (def.room.H || 70) + 8), [x1, y1] = toS(z.x1, z.y1);
+      g.beginFill(0xffffff).drawRect(x0, y0, x1 - x0, y1 - y0).endFill(); g.blendMode = PIXI.BLEND_MODES.MULTIPLY;
+      R.shade.addChild(g); this.amb.zonas.push({ g, z });
+      // las luces de dentro de la zona (p. ej. la pantalla) se suman después de oscurecerla
+      for (const o of this.lights) if (o.L.x >= z.x0 && o.L.x <= z.x1 && o.L.y >= z.y0 && o.L.y <= z.y1) R.lightTop.addChild(o.s);
+    }
+    const lay = (L, parent, k) => { if (!L) return; for (const t of ['dia', 'noche']) { if (!L[t]) continue; const s = place(new PIXI.Sprite(L[t]), L.x, L.y); s.blendMode = PIXI.BLEND_MODES.ADD; s.alpha = 0; parent.addChild(s); this.amb.lay.push({ s, t, k }); } };
+    // escaparate: el sol se suma al color del suelo (capa emisiva); la luz azul de la noche entra en el mapa de luz
+    if (art.amb.esc) { lay({ ...art.amb.esc, noche: null }, R.backEmit, A.sol ?? 0.55); lay({ ...art.amb.esc, dia: null }, R.winLight, A.luzCalle ?? 1); }
+    lay(art.amb.ven, R.backEmit, 1);
+    this.amb.techo = A.techoNoche ?? 0.3;
+  }
+  updateAmbiente(env) {
+    if (!this.amb) return;
+    for (const { g, z } of this.amb.zonas) { const D = z.dia || [1, 1, 1], N = z.noche || D; g.tint = rgbNum(...D.map((v, i) => lerp(v, N[i], env.night))); }
+    for (const l of this.amb.lay) l.s.alpha = (l.t === 'dia' ? clamp(1 - env.night * 1.3, 0, 1) : clamp(env.night * 1.3 - 0.3, 0, 1)) * l.k;
   }
   setBlock(x, y, v = 1) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.blocked[y][x] = v; }
   addProp(p) {
@@ -104,6 +134,7 @@ export class World {
       case 'ceiling': case 'bulb': case 'interior': return pw && env.lightsOn;
       case 'always': case 'power': return pw;
       case 'tv': return env.tvOn;
+      case 'day': return env.dayF > 0.42; // ventanas de interior: luz de día
       case 'flicker': return pw && Math.sin(env.time * 23) + Math.sin(env.time * 7.3) > -1.3; // proyector: casi siempre encendido, con parpadeos
       default: return false;
     }
@@ -116,16 +147,18 @@ export class World {
       if (target && L.flicker && Math.sin(env.time * 13 + o.seed) + Math.sin(env.time * 31 + o.seed * 2) > 2 - L.flicker * 3) target = 0.15;
       if (L.kind === 'tv' && target) target = 0.7 + Math.random() * 0.3;
       o.v = L.kind === 'blink' || L.kind === 'tv' ? target : lerp(o.v, target, Math.min(1, dt * 6));
-      o.s.alpha = o.v * (L.k || 1);
+      // de noche, dentro, las lámparas del techo bajan y mandan las luces puntuales (neones, pantallas, máquinas)
+      const boost = env.outdoor ? 1 : L.kind === 'ceiling' ? lerp(1, this.amb ? this.amb.techo ?? 1 : 1, env.night) : 1 + env.night * 0.2;
+      o.s.alpha = o.v * (L.k || 1) * boost;
       if (o.g) o.g.alpha = o.v * L.glow * 0.35 * (env.outdoor ? env.night : 1);
       if (o.f) o.f.alpha = o.v * env.wet * env.night * 0.55;
     }
     for (const be of this.bEmit) {
       const open = be.b === '__room' ? env.power : env.open[be.b];
-      be.s.alpha = be.b === '__room' ? (env.power ? (env.lightsOn ? 0.5 : 1) : 0) : (env.power ? env.night * (open ? 1 : 0.3) : 0);
+      be.s.alpha = be.b === '__room' ? (env.power ? (env.lightsOn ? 0.5 + env.night * 0.35 : 1) : 0) : (env.power ? env.night * (open ? 1 : 0.3) : 0);
     }
     for (const pr of this.props) {
-      if (pr.frames) { const a = pr.frames[Math.floor(env.time * (pr.p.fps || 8)) % pr.frames.length]; pr.views[0].children[0].texture = a.tex; if (pr.emits[0] && a.etex) pr.emits[0].texture = a.etex; if (pr.masks[0] && a.mtex) pr.masks[0].texture = a.mtex; }
+      if (pr.frames) { const a = pr.frames[pr.frame ?? Math.floor(env.time * (pr.p.fps || 8)) % pr.frames.length]; /* pr.frame: fotograma fijado por la escena */ pr.views[0].children[0].texture = a.tex; if (pr.emits[0] && a.etex) pr.emits[0].texture = a.etex; if (pr.masks[0] && a.mtex) pr.masks[0].texture = a.mtex; }
       if (!pr.rule) continue;
       let v = this.lightOn(pr.rule, env) ? 1 : 0;
       if (pr.rule === 'lamp' || pr.rule === 'night') v *= 1;
@@ -134,6 +167,7 @@ export class World {
       for (const m of pr.masks) m.alpha = v;
     }
     this.wetSprite.alpha = env.outdoor ? env.wet * 0.85 : 0;
+    this.updateAmbiente(env);
   }
   // Oclusión: objetos marcados como "fade" se transparentan si el jugador queda detrás
   updateFades(px, py) {

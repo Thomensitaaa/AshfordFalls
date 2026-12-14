@@ -4,6 +4,8 @@
 // al este se sale andando a la Calle Mayor (oeste).
 // Filas: 0-3 casas · 4-6 jardines (valla en la 6) · 7-8 acera · 9-13 calzada · 14-15 acera · 16-17 césped.
 import { rng, pick } from '../../util.js';
+import { toby, tobyTick, tobyBark, tobyDrain } from './toby.js';
+import { TOBY_FRAMES } from '../../art/perro.js';
 
 const props = [];
 const add = (kind, x, y, p = {}) => props.push({ kind, x, y, ...p });
@@ -72,7 +74,8 @@ add('bike', 29, 4, { color: '#d8282c' });                                       
 add('sprinkler', 18, 5, { block: false });                                        // el aspersor del señor Dempsey
 add('flamingo', 40, 5); add('flamingo', 42, 5, { block: false }); add('flamingo', 43, 4);
 add('car', 34, 4, { color: '#e2d6b8', model: 'wagon' });                          // ranchera en la entrada
-add('dog', 51, 5, { name: 'TOBY', fur: '#d8c8a8' });                              // el perro de los Becker
+add('dog', 51, 5, { name: 'TOBY', solo: true });                                  // la caseta de los Becker
+add('toby', 51, 5, { id: 'toby', fur: '#d8c8a8', frames: TOBY_FRAMES, block: false, deco: true }); // Toby, animado (zonas/toby.js)
 add('forsale', 58, 5);
 add('shrub', 31, 4, { w: 7, h: 7, flower: '#c86ae0' }); add('shrub', 24, 4, { w: 6, h: 6, flower: '#ff8ab0' }); add('shrub', 47, 4, { w: 7, h: 7 });
 add('shrub', 11, 5, { w: 7, h: 6, flower: '#ffe23c' }); add('shrub', 20, 4, { w: 7, h: 7 });
@@ -102,10 +105,11 @@ const RHYME = ['Uno, dos… el cometa ya llegó…', 'Tres, cuatro… cierra bie
 function elmTick(g, dt) {
   ELM_T.bark -= dt; ELM_T.rhyme -= dt; ELM_T.night -= dt;
   const p = g.player; if (g.mode !== 'play') return;
-  const dd = Math.hypot(p.x - 52, p.y - 5.4);
-  if (dd < 3.2 && ELM_T.bark <= 0) { ELM_T.bark = 4 + Math.random() * 3; g.ui.bubbleAt(52.2, 4.4, pick(['¡GUAU!', '¡Guau, guau!', '¡GUAU GUAU GUAU!', 'Grrrr…', '¡Wuf!']), 1.8); }
-  // de noche, el perro ladra a la alcantarilla aunque no haya nadie
-  if (g.env && g.env.night > 0.6 && dd < 14 && ELM_T.night <= 0) { ELM_T.night = 14 + Math.random() * 10; g.ui.bubbleAt(52.2, 4.4, pick(['(ladra mirando a la alcantarilla)', '¡Auuuuu…!', 'Grrr… (mira hacia la calle, al vacío)']), 2.6); }
+  tobyTick(g, dt);
+  const dd = Math.hypot(p.x - toby.x, p.y - toby.y);
+  if (dd < 3.2 && ELM_T.bark <= 0 && toby.drainT <= 0) { ELM_T.bark = 4 + Math.random() * 3; tobyBark(g, pick(['¡GUAU!', '¡Guau, guau!', '¡GUAU GUAU GUAU!', 'Grrrr…', '¡Wuf!']), 1.8); }
+  // de noche, el perro ladra a la alcantarilla aunque no haya nadie (y se planta delante, con el pelo erizado)
+  if (g.env && g.env.night > 0.6 && dd < 14 && ELM_T.night <= 0) { ELM_T.night = 14 + Math.random() * 10; tobyDrain(g, pick(['(ladra mirando a la alcantarilla)', '¡Auuuuu…!', 'Grrr… (mira hacia la calle, al vacío)'])); }
   const b = g.npc('becky');
   if (b && b.state === 'out' && b.scene === g.sceneId && !b.talking && Math.hypot(p.x - b.x, p.y - b.y) < 4.5 && ELM_T.rhyme <= 0) {
     ELM_T.rhyme = 5.5; g.ui.bubble(b, RHYME[ELM_T.ri++ % RHYME.length], 3);
@@ -117,6 +121,7 @@ const PORCH = [6.5, 15.6, 26, 39.4, 49.5, 57.5];
 export const ELM = {
   id: 'elm', name: 'Elm Street', w: 60, h: 18, outdoor: true,
   ext: { x0: -10, y0: -1, x1: 70, y1: 28 },
+  cam: { top: -120 },                                 // tejados altos: con Jason en la acera de atrás la cámara sube para verlos enteros
   groundAt(x, y) {
     if (x < 1) return y >= 9 && y <= 13 ? 'dirt' : 'grass';
     if (y <= 6) return DRIVE(x) && y >= 3 ? 'concrete' : (y >= 4 && PATH(x)) ? 'concrete' : 'grass';
@@ -146,6 +151,8 @@ export const ELM = {
   pedDoors: [{ id: 'millerDoor', until: 23 }, { id: 'dempseyDoor', until: 22 }, { id: 'beckerDoor', until: 22 }],
   // poco tráfico y coches despacio (calle residencial)
   traffic: { lanes: [{ y: 10.45, dir: 1 }, { y: 12.55, dir: -1 }], x0: -9, x1: 68, speed: 0.55, every: 2.2 },
+  // la puerta de casa de Jason (nº 33) siempre está abierta: lleva al salón (data/zonas/casa_salon.js)
+  doors: [{ id: 'jasonDoor', x: 26, y: 4.3, r: 0.7, to: 'casaSalon', tx: 3.4, ty: 8.0, dir: 'N', label: 'Entrar en casa' }],
   sideExits: { right: { to: 'mayorOeste', tx: 72, ty: 5.4, dir: 'S' } },
   // qué casas tienen la luz encendida (lienzo emisivo de las fachadas)
   openAt: ha => ({ casaMiller: ha < 23, casaDempsey: ha < 22.5, casaJason: true, casaAbernathy: ha < 24.5, casaBecker: ha < 22, casaVacia: true }),
@@ -164,7 +171,6 @@ export const ELM = {
     ...[8, 10, 12, 14].map(y => ({ kind: 'blink', x: 1.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
   ],
   interact: [
-    { id: 'jasonDoor', x: 26, y: 4.3, r: 0.8, label: 'Casa (tu puerta)' },
     { id: 'jasonMail', x: 25.5, y: 6.6, r: 0.9, label: 'Buzón de casa' },
     { id: 'jasonBike', x: 29.8, y: 4.6, r: 1.0, label: 'Tu bici' },
     { id: 'jasonWindow', x: 30.9, y: 4.3, r: 0.7, label: 'Ventana del salón' },

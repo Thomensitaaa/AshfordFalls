@@ -179,7 +179,7 @@ function paintVideoBack(x, ex, W, H) {
   // reloj de pared
   rect(x, 92, 8, 9, 9, '#f4f0e6'); rect(x, 96, 9, 1, 4, '#222'); rect(x, 96, 12, 3, 1, '#222');
   // ventanuco alto en la trastienda
-  rect(x, tx + 20, 8, 16, 10, '#1a2238'); rect(x, tx + 27, 8, 1, 10, '#555'); rect(ex, tx + 20, 8, 16, 10, 'rgba(120,150,200,0.35)');
+  rect(x, tx + 19, 7, 18, 12, '#5a5a60'); rect(x, tx + 20, 8, 16, 10, '#1a2238'); rect(x, tx + 27, 8, 1, 10, '#555'); rect(x, tx + 19, 18, 18, 1, '#8a8a90'); // cristal: room.ventanas
 }
 function paintVideoLeft(x, ex, W, H) {
   rect(x, 0, 0, W, H, shade('#2f6f78', -0.15));
@@ -208,7 +208,8 @@ export const VIDEO = {
     ao: (fx, fy) => Math.max(fx < 0.4 ? (0.4 - fx) * 1.1 : 0, fy < 0.4 ? (0.4 - fy) * 1.1 : 0),
     decals: [{ k: 'rug', x: 6.5, y: 9.5, w: 0.9, h: 0.45 }],
   },
-  room: { W: 14, D: 10, H: 70, paintBack: paintVideoBack, paintLeft: paintVideoLeft },
+  room: { W: 14, D: 10, H: 70, paintBack: paintVideoBack, paintLeft: paintVideoLeft, ventanas: [{ u: 10 * 16 + 8 + 20, v: 8, w: 16, h: 10, montantes: [7] }] },
+  ambiente: { escaparate: { x0: 0, x1: 10 } },   // de noche: luz de la calle por el escaparate (la trastienda no tiene)
   props: vp,
   bounds: { x0: 0, y0: 0, x1: 14, y1: 10 },
   exit: { x0: 5.7, x1: 7.3, y: 9.62, to: 'street', tx: 14.5, ty: 4.75, dir: 'S', label: 'Salir a la calle' },

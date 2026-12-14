@@ -28,6 +28,8 @@ export const CINEMA = {
     decals: [{ k: 'rug', x: 5.5, y: 9.5, w: 0.9, h: 0.45 }],
   },
   room: { W: 18, D: 10, H: 70, paintBack: paintCineBack, paintLeft: paintLeftPlain('#4a1420') },
+  // las puertas de cristal dan al vestíbulo; la Sala 2 queda en penumbra (y casi a oscuras de noche: solo la pantalla)
+  ambiente: { escaparate: { x0: 0, x1: 11 }, zonas: [{ x0: 11.5, y0: 0, x1: 18, y1: 7.7, dia: [0.6, 0.54, 0.62], noche: [0.34, 0.28, 0.38] }] },
   props: cp,
   bounds: { x0: 0, y0: 0, x1: 18, y1: 10 },
   exit: { x0: 4.7, x1: 6.3, y: 9.62, to: 'street', tx: 49.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },

@@ -15,6 +15,8 @@ const SONGS = {
   cinema: { bpm: 72, chords: [[50, 'min7'], [55, 'maj7'], [48, 'maj7'], [45, 'min7']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.9, arpVol: 0.4 },
   comics: { bpm: 116, chords: [[48, 'maj'], [53, 'maj'], [57, 'min'], [55, 'maj']], drums: 'light', arp: 'up', bass: 'eighths', pad: 0.5, arpVol: 0.35 },
   post: { bpm: 84, chords: [[53, 'maj7'], [50, 'min7'], [55, 'sus'], [48, 'maj7']], drums: 'lofi', arp: 'sparse', bass: 'whole', pad: 0.7, arpVol: 0.25 },
+  casa: { bpm: 66, chords: [[48, 'maj7'], [45, 'min7'], [53, 'maj7'], [43, 'sus']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.8, arpVol: 0.22 },
+  casaNoche: { bpm: 60, chords: [[45, 'min7'], [41, 'maj7'], [48, 'maj7'], [44, 'dim']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.9, arpVol: 0.18 },
   silence: null,
 };
 
@@ -167,6 +169,7 @@ export class Audio {
       case 'pickup': [784, 988, 1318].forEach((fq, i) => this.osc('square', fq, t + i * 0.07, 0.12, 0.05, S, 4000)); break;
       case 'quest': [523, 659, 784, 1046].forEach((fq, i) => this.osc('triangle', fq, t + i * 0.09, 0.3, 0.07, S)); break;
       case 'door': this.noiseHit(t, 0.25, 0.25, S, 'lowpass', 500); this.osc('triangle', 90, t, 0.2, 0.15, S); this.osc('sine', 1800, t + 0.02, 0.4, 0.03, S); this.osc('sine', 2400, t + 0.05, 0.4, 0.02, S); break;
+      case 'gota': { const o = this.osc('sine', 1500, t, 0.09, opt.vol || 0.05, S); o.frequency.exponentialRampToValueAtTime(600, t + 0.08); break; } // gota de agua (casa de Jason)
       case 'switch': this.noiseHit(t, 0.03, 0.3, S, 'highpass', 3000); this.osc('square', 140, t, 0.03, 0.08, S); break;
       case 'thunder': { const n = this.noiseHit(t, 3.5, 0.7, S, 'lowpass', 300); n.fl.frequency.setValueAtTime(900, t); n.fl.frequency.exponentialRampToValueAtTime(80, t + 3); break; }
       case 'ring': for (let i = 0; i < 2; i++) for (let k = 0; k < 10; k++) { const s = t + i * 0.45 + k * 0.04; this.osc('square', 440, s, 0.03, 0.025, S, 2500); this.osc('square', 480, s + 0.02, 0.03, 0.025, S, 2500); } break;

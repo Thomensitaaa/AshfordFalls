@@ -7,6 +7,7 @@ import { paintCar, paintGap, shopInteriorExtra, paintMarquee } from './mayor.js'
 import { OESTE_PAINTERS } from './oeste.js';
 import { paintHouse, CASAS_PAINTERS } from './casas.js';
 import { INTERIOR_PAINTERS, sueloInterior } from './interiores.js';
+import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -78,7 +79,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -509,6 +510,7 @@ const PAINTERS = {
 };
 
 Object.assign(PAINTERS, CASAS_PAINTERS);
+Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
 export function paintProp(kind, params = {}) {
   const size = kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);
