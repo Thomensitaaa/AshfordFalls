@@ -77,6 +77,8 @@ export const STREET = {
   points: {
     videoDoor: [14.5, 4.35], hwDoor: [5.5, 4.35], dinerDoor: [23.5, 4.35], arcadeDoor: [32.5, 4.35],
     edgeL1: [1.4, 5.3], edgeR1: [78.6, 5.3], edgeL2: [1.4, 12.7], edgeR2: [78.6, 12.7], cinemaDoor: [49.5, 4.35], comicsDoor: [58.5, 4.35], postDoor: [69.5, 4.35],
+    cinemaBooth: [48.3, 4.95], comicsSpot: [57.2, 4.95], comicsSpot2: [60.2, 5.4], postSpot: [68.2, 4.95], arcadeBoss: [37.3, 4.95], benchS2: [55.5, 6.66],
+    sweep1: [44.5, 12.7], sweep2: [52.5, 13.2], sweep3: [60.5, 12.8], sweep4: [47.5, 5.7], kids1: [62.6, 5.5], kids2: [65.4, 5.3], kids3: [64, 6.3],
     benchP1: [10.5, 14.66], benchP2: [16.5, 14.66], benchP3: [26.5, 14.66], benchS: [17.5, 6.66],
     tableA: [21.15, 5.62], tableB: [25.85, 5.62],
     gusSpot: [5.4, 4.9], dot1: [22.2, 4.6], dot2: [24.4, 4.6], dot3: [23.5, 6.3], dot4: [20.2, 6.2],

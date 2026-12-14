@@ -8,7 +8,7 @@ import { Clock, Weather, environment } from './weather.js';
 import { Character, NPC, Car } from './entities.js';
 import { buildCharacter, buildSheet, shadowTexture, buildRezagado } from '../art/characters.js';
 import { SCENES } from '../data/scenes.js';
-import { JASON, NPCS, pedSpec } from '../data/npcs.js';
+import { JASON, NPCS, PEDS, pedSpec } from '../data/npcs.js';
 import * as STORY from '../data/story.js';
 import { toS, tileDirFromInput, dirFromTile, DIR_VEC, WS, TW, TYN } from '../iso.js';
 import { clamp, lerp, dist, wait, pick, pixelText } from '../util.js';
@@ -27,7 +27,8 @@ export class Game {
     this.shadowTex = shadowTexture();
     this.player = new Character('jason', this.artFor('jason', JASON.spec), this.shadowTex);
     this.portraits = { jason: this.player.art.portrait };
-    this.pedArts = Array.from({ length: 10 }, (_, i) => buildCharacter(pedSpec(1000 + i * 37)));
+    this.pedArts = PEDS.filter(([s]) => this.sheets[s]).map(([s, names]) => ({ art: buildSheet(this.sheets[s].img, null, { portraitBg: '#2a1f3d' }), names }));
+    if (!this.pedArts.length) this.pedArts = Array.from({ length: 10 }, (_, i) => ({ art: buildCharacter(pedSpec(1000 + i * 37)), names: PED_NAMES }));
     this.rezTex = buildRezagado();
     this.npcDefs = NPCS;
     this.resetState();
@@ -41,7 +42,7 @@ export class Game {
     this.inv = { items: [], docs: [], col: [], notes: [] };
     this.qs = {}; this.sides = {};
     if (this.npcs) for (const n of this.npcs) this.detachNPC(n);
-    this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, this.artFor(d.id, d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
+    this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, this.artFor(d.sheet || d.id, d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
     if (this.rez) { this.rez.view.destroy(); this.rez = null; }
     this.clock = new Clock(); this.weather = new Weather();
     const g = this;
@@ -484,11 +485,13 @@ export class Game {
     const peds = this.npcs.filter(n => n.def.ped);
     if (peds.length >= max) return;
     const sd = SCENES.street, from = pick(sd.edges);
-    const doors = ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : [])];
+    const doors = ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : []), ...(ha < 24 ? ['cinemaDoor'] : []), ...(ha < 20 ? ['comicsDoor'] : []), ...(ha < 17 ? ['postDoor'] : [])];
     let target = Math.random() < 0.3 ? pick(doors) : pick(sd.edges.filter(e => e !== from));
     const id = 'ped' + (this.pedN++);
-    const def = { id, name: pick(PED_NAMES), scene: 'street', ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
-    const n = new NPC(def, pick(this.pedArts), this.shadowTex, this);
+    const pa = pick(this.pedArts);
+    const def = { id, name: pick(pa.names), scene: 'street', ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
+    const n = new NPC(def, pa.art, this.shadowTex, this);
+    this.portraits[id] = pa.art.portrait;
     this.npcs.push(n); n.appear(from);
   }
   updateTraffic(dt) {

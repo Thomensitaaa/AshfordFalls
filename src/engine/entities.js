@@ -18,7 +18,7 @@ export class Character {
   // Hojas del modelo 2 a escala 1; personajes del generador antiguo (20×32) a escala del decorado
   setArt(art) {
     this.art = art;
-    if (art.sheet) { this.body.anchor.set(0.5, (SHEET.FOOT + 0.5) / SHEET.FH); this.k = 1; }
+    if (art.sheet) { this.body.anchor.set(0.5, ((art.foot ?? SHEET.FOOT) + 0.5) / (art.fh || SHEET.FH)); this.k = 1; }
     else { this.body.anchor.set(0.5, (CH - 1.5) / CH); this.k = art.kid ? 1.5 : WS; }
     this.body.scale.set(this.k); this.shadow.scale.set(art.sheet ? 1.3 : this.k * 0.75, art.sheet ? 1 : this.k * 0.6);
   }

@@ -259,14 +259,27 @@ export const SHEET = { FW: 34, FH: 52, FOOT: 50, ROWS: ['S', 'N', 'E', 'W'] };
 export const SHEET_ANIM = { idle: [0, 4, 3, false], walk: [4, 8, 11, false], run: [12, 8, 15, false], sit: [20, 2, 6, true], act: [22, 3, 10, true] };
 export const SHEET_URL = name => `assets/sprites/${name}.png`;
 export const PORTRAIT_URL = name => `assets/sprites/${name}_retrato.png`;
+export const NPC_SHEET_URL = name => `assets/sprites/npc/${name}.png`;
 // Recibe las imágenes ya cargadas (ver main.js) y devuelve el mismo formato que buildCharacter
 export function buildSheet(img, portraitImg, spec) {
+  // Alto de fotograma variable (adultos más altos, niños más bajos): 4 filas siempre
+  const FH = Math.round(img.height / 4);
   const base = PIXI.BaseTexture.from(img, { scaleMode: PIXI.SCALE_MODES.NEAREST });
   const frames = {};
-  SHEET.ROWS.forEach((v, r) => { frames[v] = Array.from({ length: 25 }, (_, c) => new PIXI.Texture(base, new PIXI.Rectangle(c * SHEET.FW, r * SHEET.FH, SHEET.FW, SHEET.FH))); });
+  SHEET.ROWS.forEach((v, r) => { frames[v] = Array.from({ length: 25 }, (_, c) => new PIXI.Texture(base, new PIXI.Rectangle(c * SHEET.FW, r * FH, SHEET.FW, FH))); });
+  // fila de los pies: la última con píxeles del primer fotograma
+  const [fc, fx] = mkCanvas(SHEET.FW, FH); fx.drawImage(img, 0, 0, SHEET.FW, FH, 0, 0, SHEET.FW, FH);
+  const d = fx.getImageData(0, 0, SHEET.FW, FH).data; let foot = FH - 2, top = 0;
+  for (let y = FH - 1; y >= 0; y--) { let any = false; for (let x = 0; x < SHEET.FW; x++) if (d[(y * SHEET.FW + x) * 4 + 3]) { any = true; break; } if (any) { foot = y; break; } }
+  for (let y = 0; y < FH; y++) { let any = false; for (let x = 0; x < SHEET.FW; x++) if (d[(y * SHEET.FW + x) * 4 + 3]) { any = true; break; } if (any) { top = y; break; } }
   const [pc, px] = mkCanvas(96, 96);
   px.imageSmoothingEnabled = false;
+  px.fillStyle = spec.portraitBg || '#2a1f3d'; px.fillRect(0, 0, 96, 96);
   if (portraitImg) px.drawImage(portraitImg, 0, 0, 96, 96);
-  else { px.fillStyle = spec.portraitBg || '#2a1f3d'; px.fillRect(0, 0, 96, 96); }
-  return { sheet: true, frames, portrait: pc };
+  else {
+    // retrato a partir de la cabeza del fotograma de frente
+    const k = 4, hw = 24, hh = 24;
+    px.drawImage(img, 5, Math.max(0, top - 1), hw, hh, (96 - hw * k) / 2, 4, hw * k, hh * k);
+  }
+  return { sheet: true, frames, portrait: pc, fh: FH, foot };
 }

@@ -9,13 +9,16 @@
 // x 12 columnas de 20x32 px (ver art/characters.js -> atlasToFrames).
 // Sustituir audio: game.audio.useFile('door', 'sfx/door.mp3'); game.audio.useMusicFile('streetDay', 'music/day.mp3');
 import { Game } from './engine/game.js';
-import { SHEET_URL, PORTRAIT_URL } from './art/characters.js';
+import { SHEET_URL, PORTRAIT_URL, NPC_SHEET_URL } from './art/characters.js';
+import { NPC_SHEETS } from './data/npcs.js';
 
 // Personajes con hoja dibujada (modelo 2)
 export const SHEETS = {};
 const loadImg = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('No se ha podido cargar ' + src)); i.src = src; });
 async function loadSheets() {
   await Promise.all(['jason', 'kevin', 'carla'].map(async n => { SHEETS[n] = { img: await loadImg(SHEET_URL(n)), portrait: await loadImg(PORTRAIT_URL(n)).catch(() => null) }; }));
+  // NPC del modelo 2 (generados desde la base de Jason): sin retrato dibujado, se recorta la cabeza
+  await Promise.all(NPC_SHEETS.map(async n => { if (!SHEETS[n]) SHEETS[n] = { img: await loadImg(NPC_SHEET_URL(n)), portrait: null }; }));
 }
 
 const boot = document.getElementById('boot');

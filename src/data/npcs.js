@@ -9,34 +9,64 @@ export const JASON = {
 };
 
 export const NPCS = [
-  { id: 'ray', name: 'Tío Ray', scene: 'video', speed: 1.3,
+  { id: 'ray', sheet: 'ray', name: 'Tío Ray', scene: 'video', speed: 1.3,
     spec: { skin: '#e8b890', hair: '#4a2e1e', hairStyle: 'short', top: '#2f8a6a', bottom: '#2e4a7a', shoes: '#5a3a2a', acc: ['mustache'], beard: '#3a2418', portraitBg: '#1f3a33' },
     schedule: [{ from: 0, to: 99, act: 'wander', pts: ['rayCounter', 'rayCounter', 'rayCounter', 'rayShelf1', 'rayCounter', 'rayShelf2'], key: 'rayWork' }] },
-  { id: 'dot', name: 'Dot', home: 'dinerDoor', rain: 'inside', speed: 1.2,
+  { id: 'dot', sheet: 'dot', name: 'Dot', home: 'dinerDoor', rain: 'inside', speed: 1.2,
     spec: { skin: '#f0c8a8', hair: '#c8502a', hairStyle: 'bun', top: '#e88aa8', topStyle: 'dress', outer: 'apron', bottomStyle: 'skirt', legs: '#e8c0a0', shoes: '#f4f4f4', portraitBg: '#3a1f28' },
     schedule: [{ from: 0, to: 23, act: 'wander', pts: ['dot1', 'dot2', 'dot3', 'dot4'], door: 'dinerDoor', insideChance: 0.2, key: 'dotWork' }, { from: 23, to: 99, act: 'inside', door: 'dinerDoor' }] },
-  { id: 'hank', name: 'Agente Mercer', home: 'edgeR2', rain: null, speed: 1.2,
+  { id: 'hank', sheet: 'mercer', name: 'Agente Mercer', home: 'edgeR2', rain: null, speed: 1.2,
     spec: { skin: '#d8a07a', hair: '#3a2a1a', hairStyle: 'cap', hatColor: '#1f2a55', top: '#7a9ac8', topStyle: 'uniform', bottom: '#1f2a45', shoes: '#141414', acc: ['mustache'], beard: '#3a2a1a', portraitBg: '#1a2340' },
     schedule: [{ from: 16, to: 24.5, act: 'patrol' }, { from: 24.5, to: 99, act: 'absent' }] },
-  { id: 'edna', name: 'Señora Holloway', rain: 'leave', speed: 0.8,
+  { id: 'edna', sheet: 'holloway', name: 'Señora Holloway', rain: 'leave', speed: 0.8,
     spec: { skin: '#f2d2b8', hair: '#dcdcdc', hairStyle: 'bun', top: '#6a8ac0', topStyle: 'dress', outer: 'jacket', outerColor: '#9a6a8a', bottomStyle: 'skirt', legs: '#c8a890', shoes: '#4a3a30', acc: ['glasses'], portraitBg: '#2a2340' },
     schedule: [{ from: 16, to: 18.6, act: 'sit', at: 'benchP2', dir: 'S' }, { from: 18.6, to: 19.2, act: 'leave', edge: 'edgeL2' }, { from: 19.2, to: 99, act: 'absent' }] },
-  { id: 'gus', name: 'Gus', home: 'hwDoor', rain: 'shelter', speed: 1.1,
+  { id: 'gus', sheet: 'gus', name: 'Gus', home: 'hwDoor', rain: 'shelter', speed: 1.1,
     spec: { skin: '#c88a60', hair: '#8a8a8a', hairStyle: 'bald', top: '#a83a2a', outer: 'apron', bottom: '#4a4a3a', shoes: '#3a2a1a', acc: ['beard'], beard: '#9a9a9a', portraitBg: '#2f2a1a' },
     schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusSpot', dir: 'SW', wanderR: 1.4 }, { from: 19, to: 19.4, act: 'inside', door: 'hwDoor' }, { from: 19.4, to: 19.8, act: 'leave', edge: 'edgeL1' }, { from: 19.8, to: 99, act: 'absent' }] },
   { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
-  { id: 'danny', name: 'Danny', home: 'arcadeDoor', rain: 'inside', speed: 1.7,
+  { id: 'danny', sheet: 'danny', name: 'Danny', home: 'arcadeDoor', rain: 'inside', speed: 1.7,
     spec: { kid: true, skin: '#f0c8a0', hair: '#d8a040', hairStyle: 'short', top: '#28a0e0', topStyle: 'stripes', top2: '#f4f0e6', bottom: '#4a6aa0', shoes: '#e0e0e0', acc: ['glasses'], portraitBg: '#1a2a3a' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 12, outMin: 10 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
   { id: 'carla', name: 'Carla', rain: 'shelter', speed: 1.4,
     spec: { skin: '#d8a880', hair: '#2a1810', hairStyle: 'long', top: '#ff6ab0', outer: 'jacket', outerColor: '#4a6aa0', bottom: '#1a1a24', shoes: '#f2f2f2', acc: ['walkman'], portraitBg: '#3a1a33' },
     schedule: [{ from: 16.8, to: 18, act: 'wander', pts: ['dot4', 'benchS', 'arcade3', 'dot3'] }, { from: 18, to: 19.6, act: 'sit', at: 'tableA', dir: 'E' }, { from: 19.6, to: 20.1, act: 'leave', edge: 'edgeL1' }, { from: 20.1, to: 99, act: 'absent' }] },
-  { id: 'whit', name: 'Señor Whitaker', rain: null, speed: 0.9,
+  { id: 'whit', sheet: 'whitaker', name: 'Señor Whitaker', rain: null, speed: 0.9,
     spec: { skin: '#e0c0a8', hair: '#c8c8c8', hairStyle: 'fedora', hatColor: '#5a4a3a', top: '#d8d0c0', outer: 'coat', outerColor: '#8a7a5a', bottom: '#3a3a3a', shoes: '#2a2020', portraitBg: '#2a2a2a' },
     schedule: [{ from: 20, to: 22.6, act: 'stand', at: 'whit', dir: 'N', spawn: 'edgeR2' }, { from: 22.6, to: 23.2, act: 'leave', edge: 'edgeR2' }, { from: 23.2, to: 99, act: 'absent' }] },
 ];
+
+// Trabajadores y vecinos fijos de la Calle Mayor centro (hojas del modelo 2)
+NPCS.push(
+  { id: 'marge', sheet: 'mujer3', name: 'Marge', home: 'cinemaDoor', rain: 'shelter', speed: 1.0, spec: { portraitBg: '#3a1a1a' },
+    schedule: [{ from: 0, to: 23.5, act: 'stand', at: 'cinemaBooth', dir: 'S', wanderR: 0.8 }, { from: 23.5, to: 99, act: 'inside', door: 'cinemaDoor' }] },
+  { id: 'spike', sheet: 'hombre7', name: 'Spike', home: 'comicsDoor', rain: 'inside', speed: 1.1, spec: { portraitBg: '#1a2a3a' },
+    schedule: [{ from: 0, to: 20, act: 'wander', pts: ['comicsSpot', 'comicsSpot', 'comicsSpot2'], door: 'comicsDoor', insideChance: 0.3, key: 'spikeWork' }, { from: 20, to: 99, act: 'inside', door: 'comicsDoor' }] },
+  { id: 'pratt', sheet: 'mujer4', name: 'Señora Pratt', home: 'postDoor', rain: 'inside', speed: 0.9, spec: { portraitBg: '#2a2a3a' },
+    schedule: [{ from: 0, to: 17, act: 'stand', at: 'postSpot', dir: 'S', wanderR: 1.0 }, { from: 17, to: 17.5, act: 'inside', door: 'postDoor' }, { from: 17.5, to: 18, act: 'leave', edge: 'edgeR1' }, { from: 18, to: 99, act: 'absent' }] },
+  { id: 'lou', sheet: 'gordo2', name: 'Lou', home: 'arcadeDoor', rain: 'inside', speed: 0.9, spec: { portraitBg: '#1a1030' },
+    schedule: [{ from: 0, to: 22, act: 'stand', at: 'arcadeBoss', dir: 'S', wanderR: 1.2 }, { from: 22, to: 99, act: 'inside', door: 'arcadeDoor' }] },
+  { id: 'bud', sheet: 'hombre6', name: 'Bud', rain: 'shelter', speed: 0.8, spec: { portraitBg: '#1a2a1a' },
+    schedule: [{ from: 0, to: 20.5, act: 'wander', pts: ['sweep1', 'sweep2', 'sweep3', 'sweep4'], key: 'budWork' }, { from: 20.5, to: 21, act: 'leave', edge: 'edgeL2' }, { from: 21, to: 99, act: 'absent' }] },
+  { id: 'kowalski', sheet: 'abuela', name: 'Señora Kowalski', rain: 'leave', speed: 0.7, spec: { portraitBg: '#2a1a2a' },
+    schedule: [{ from: 16, to: 19, act: 'sit', at: 'benchS2', dir: 'S' }, { from: 19, to: 19.6, act: 'leave', edge: 'edgeR2' }, { from: 19.6, to: 99, act: 'absent' }] },
+  { id: 'lucy', sheet: 'nina3', name: 'Lucy', rain: 'leave', speed: 1.6, spec: { kid: true, portraitBg: '#2a2a10' },
+    schedule: [{ from: 16, to: 19, act: 'wander', pts: ['kids1', 'kids2', 'kids3'], key: 'kidsPlay' }, { from: 19, to: 19.5, act: 'leave', edge: 'edgeR1', run: true }, { from: 19.5, to: 99, act: 'absent' }] },
+  { id: 'tommy', sheet: 'nino3', name: 'Tommy', rain: 'leave', speed: 1.7, spec: { kid: true, portraitBg: '#10202a' },
+    schedule: [{ from: 16, to: 19, act: 'wander', pts: ['kids2', 'kids3', 'kids1'], key: 'kidsPlay2' }, { from: 19, to: 19.5, act: 'leave', edge: 'edgeR1', run: true }, { from: 19.5, to: 99, act: 'absent' }] },
+);
+
+// Peatones: hoja + nombres que le pegan
+export const PEDS = [
+  ['hombre1', ['Señor Jackson', 'Vecino']], ['hombre2', ['Señor Brennan', 'Contable']], ['hombre3', ['Señor Ortiz', 'Jubilado']],
+  ['hombre4', ['Señor Novak', 'Vendedor']], ['hombre5', ['Estudiante', 'Repartidor']], ['gordo1', ['Camionero', 'Señor Hoyt']],
+  ['mujer1', ['Señorita Lane', 'Vecina']], ['mujer2', ['Señora Ortiz', 'Enfermera']], ['mujer5', ['Estudiante', 'Vecina']],
+  ['mujer6', ['Señora Reyes', 'Vecina']], ['gorda1', ['Señora Bishop', 'Vecina']], ['abuelo2', ['Abuelo Hendricks', 'Jubilado']],
+  ['nina1', ['Niña']], ['nina2', ['Niña']], ['nino1', ['Niño']], ['nino2', ['Niño']], ['nino4', ['Niño']],
+];
+export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 
 // Generador de peatones con ropa de la época
 const SKINS = ['#f2d0b0', '#e8b890', '#c88a60', '#8a5a3a', '#f0c8a0', '#d8a07a', '#6a4028'];

@@ -54,9 +54,29 @@ export const CHATTER = {
   kids: [['¡Te he machacado otra vez!', '¡El joystick estaba roto! ¡Revancha!'], ['¿Quién será R.V.?', 'Un adulto. O un fantasma. O un adulto fantasma.']],
 };
 export const GREET = {
+  marge: 'Sesión de las diez. Mayores de trece. ¿Tienes trece?', spike: 'No toques los de plástico.', pratt: 'Si traes un paquete, a la cola.', lou: 'Fichas, cinco por un dólar.',
+  bud: '(barre exactamente la misma baldosa)', kowalski: 'Chico, ¿te gustan las palomas?', lucy: '¡No pisas la raya! ¡Pierdes!', tommy: '¡Tú la llevas!',
   dot: '¡Hola, cariño!', hank: 'Buenas tardes, chaval.', edna: 'Hola, cielo.', gus: '¡Eh, chico nuevo!', kevin: '¡Eh! ¿Juegas a COMET RUN?', danny: 'Hola…', carla: '…', whit: '…', ray: '¡Jason!',
 };
-export const PED_GREET = ['Buenas.', 'Hola, chico.', '¿Qué tal?', 'Bonita tarde.', '(silba una canción de la radio)', 'Perdona.', 'Uf, qué prisa llevo.'];
+export const PED_GREET = ['Buenas.', 'Hola, chico.', '¿Qué tal?', 'Bonita tarde.', '(silba una canción de la radio)', 'Perdona.', 'Uf, qué prisa llevo.',
+  // cosas sin sentido
+  'Las palomas trabajan para alguien. No digo más.', '¿Has visto mi otro calcetín? Se ha ido sin despedirse.', 'Hoy huele a martes.',
+  'Mi pez se llama Kevin. Tu Kevin no. Otro Kevin.', 'Los patos no tienen rodillas. Piénsalo.', 'Si me buscas, estoy aquí.',
+  'He soñado que era una tostadora. Muy realista.', 'Ojo con el bordillo: muerde.', 'Llevo tres días sin parpadear. Bueno, dos.',
+  // memes
+  'Esto está bien. Todo está bien. (no está bien)', 'Ay, madre. Ya empezamos otra vez.', 'Se viene, se viene…',
+  'Es que no sé, Rick… parece falso.', 'Y yo con estos pelos.', 'Nadie: … Absolutamente nadie: … Yo: ¡hola!',
+  '¿Qué? ¿Qué? ¿QUÉÉÉ?', 'Shhh. Es secreto. No hay secreto.', 'Hmm. Sospechoso. Muy sospechoso.'];
+export const PED_TALK = [
+  '¿Eres nuevo? Bienvenido a Ashford Falls. No hay mucho que hacer, pero el pastel de Dot compensa.', 'Perdona, tengo prisa.',
+  'Dicen que el sábado habrá telescopios en el museo. Mi hijo no habla de otra cosa.', 'Esta semana duermo fatal. Sueño con agua. Con mucha agua.',
+  '¿Has visto la antena de la colina? Mi abuela dice que vuelve a funcionar. Mi abuela dice muchas cosas.',
+  'He comprado un walkman. Ahora camino con banda sonora. Soy el protagonista. Tú eres un extra.',
+  'Si las palomas pudieran votar, ganarían. Son muchísimas.', 'No me mires así. Bueno, sí. Mírame así. Me gusta.',
+  'Mi cuñado dice que el cometa es un ovni. Mi cuñado también dice que la sopa es una bebida.',
+  '¿Sabes qué es lo peor de los lunes? Que vuelven. SIEMPRE vuelven.', 'Esto es fino. Todo es fino. Muy fino.',
+  'Una vez gané a un ganso a mirarnos fijamente. Me sigue odiando.', 'Ayer vi un perro conduciendo. Bueno, iba en el asiento del copiloto. Pero con actitud.',
+  '¿Tú también oyes un zumbido en la cabina de teléfono? No, ¿verdad? Vale. Vale, vale.', 'Mi horóscopo dice que hoy conoceré a alguien importante. ¿Eres importante? No. Vale.'];
 
 // ---------------------------------------------------------------- diálogos con NPC
 export const TALK = {
@@ -175,7 +195,15 @@ export const TALK = {
       }
     } else await W('Bien. El miedo es útil. Chico… esta noche no dejes ninguna tele encendida.');
   },
-  async ped(g, n) { await g.say(n.def.name, pick(['¿Eres nuevo? Bienvenido a Ashford Falls. No hay mucho que hacer, pero el pastel de Dot compensa.', 'Perdona, tengo prisa.', 'Dicen que el sábado habrá telescopios en el museo. Mi hijo no habla de otra cosa.', 'Esta semana duermo fatal. Sueño con agua. Con mucha agua.', '¿Has visto la antena de la colina? Mi abuela dice que vuelve a funcionar. Mi abuela dice muchas cosas.'])); },
+  async ped(g, n) { await g.say(n.id, pick(PED_TALK)); },
+  async marge(g, n) { await g.say('marge', pick(['Llevo veinte años vendiendo entradas. He visto "Noche Roja" ciento doce veces. Al final se muere el lago. Ups.', 'Las palomitas son de ayer. Las de ayer son de anteayer. Es tradición.', 'Si oyes ruidos en la sala tres, no son ratas. Son ratas MUY grandes.', '¿Una entrada de niño? Ponte de puntillas. Más. Ahí. Vale, adulto.'])); },
+  async spike(g, n) { await g.say('spike', pick(['¿Cosmic Cop número 1? No está a la venta. Ni por tu bici. Ni por tu alma. Bueno, por tu alma igual sí.', 'Los cómics no son para niños. Son para gente que no ha crecido. Es distinto.', '¿Quién ganaría: Cosmic Cop o un oso con láseres? Exacto. Nadie lo sabe. Ciencia.', 'El número 13 de "Lago" no existe. Lo dice todo el mundo. Todo el mundo miente.'])); },
+  async pratt(g, n) { await g.say('pratt', pick(['Hoy han llegado once cartas sin remitente. Todas para el mismo buzón. Del pueblo viejo. Bajo el agua. Qué cosas.', 'Sellos de Halley, a veinte centavos. Coleccionables. Como los resfriados.', 'No, no puedes enviar a tu hermana por correo. Lo he mirado.', 'Si ves al cartero, dile que vuelva. Lleva desde el martes repartiendo en círculos.'])); },
+  async lou(g, n) { await g.say('lou', pick(['COMET RUN se traga monedas. Y a veces escupe otras. De 1959. No preguntes.', 'El récord lo tiene un tal R.V. Nadie sabe quién es. Yo tampoco. No me mires.', 'Si le das una patada a la máquina, la máquina te da una patada a ti. Respeto mutuo.', 'Esto es un negocio serio. Mira mi barba. Es una barba seria.'])); },
+  async bud(g, n) { await g.say('bud', pick(['Llevo barriendo esta baldosa desde las cuatro. Está casi limpia. Casi.', 'La escoba y yo tenemos un acuerdo. Yo no pregunto y ella no habla.', 'Anoche las alcantarillas cantaban. Bajito. Como una nana. Seguro que era el viento.', 'Esto es fino. Todo es fino. (barre)'])); },
+  async kowalski(g, n) { await g.say('kowalski', pick(['Esta es Gertrudis. Esa, Bernardo. Aquella, también Bernardo. Hay muchos Bernardos.', 'Mi Stanley decía que las palomas saben cosas. Murió en 1971. Las palomas no fueron al entierro. Sospechoso.', 'Ay, el cometa. Cuando pasó en el 10 mi abuela se encerró en el sótano con una pistola de agua.'])); },
+  async lucy(g, n) { await g.say('lucy', pick(['¿Sabías que si pisas la raya se te cae la casa? Lo dice Tommy. Tommy no sabe nada.', 'Mi gorro tiene una bola. La bola se llama Pompón. Es mi mejor amiga.', 'Cuando sea mayor voy a ser astronauta. O pez. Lo que haya.'])); },
+  async tommy(g, n) { await g.say('tommy', pick(['¡Te la quedas! ¡No vale decir que no juegas!', 'Mi hermano dice que en el callejón vive un señor que solo come cables. Mola.', 'He visto un ovni. Bueno, era un pájaro. Pero un pájaro muy raro.'])); },
 };
 
 // ---------------------------------------------------------------- interacciones con el escenario
