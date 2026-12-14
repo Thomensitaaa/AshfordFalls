@@ -5,6 +5,7 @@ import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { UI, esc } from './ui.js';
 import { Clock, Weather, environment } from './weather.js';
+import { pickFresh, SALUDOS } from '../data/dialogos.js';
 import { Character, NPC, Car } from './entities.js';
 import { buildCharacter, buildSheet, shadowTexture, buildRezagado } from '../art/characters.js';
 import { SCENES } from '../data/scenes.js';
@@ -27,7 +28,7 @@ export class Game {
     this.shadowTex = shadowTexture();
     this.player = new Character('jason', this.artFor('jason', JASON.spec), this.shadowTex);
     this.portraits = { jason: this.player.art.portrait };
-    this.pedArts = PEDS.filter(([s]) => this.sheets[s]).map(([s, names]) => ({ art: buildSheet(this.sheets[s].img, null, { portraitBg: '#2a1f3d' }), names }));
+    this.pedArts = PEDS.filter(([s]) => this.sheets[s]).map(([s, names]) => ({ art: buildSheet(this.sheets[s].img, null, { portraitBg: '#2a1f3d' }), names, sheet: s }));
     if (!this.pedArts.length) this.pedArts = Array.from({ length: 10 }, (_, i) => ({ art: buildCharacter(pedSpec(1000 + i * 37)), names: PED_NAMES }));
     this.rezTex = buildRezagado();
     this.npcDefs = NPCS;
@@ -463,7 +464,7 @@ export class Game {
         const n = T.npc; n.talking = true; n.face(this.player.x, this.player.y); this.player.face(n.x, n.y);
         const fn = STORY.TALK[n.def.ped ? 'ped' : n.id];
         if (fn) await fn(this, n);
-        this.mem(n.id).talks++; n.talking = false; n.greeted = true;
+        this.mem(n.id).talks++; n.talking = false; n.greetAt = performance.now() + 60000;
       } else if (T.it) {
         this.player.face(T.it.x, T.it.y); this.player.setPose('act'); this.player.refresh();
         const fn = STORY.INTERACT[T.it.id]; if (fn) await fn(this, T.it);
@@ -495,7 +496,7 @@ export class Game {
     let target = Math.random() < 0.3 ? pick(doors) : pick(sd.edges.filter(e => e !== from));
     const id = 'ped' + (this.pedN++);
     const pa = pick(this.pedArts);
-    const def = { id, name: pick(pa.names), scene: this.sceneId, ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
+    const def = { id, name: pick(pa.names), sheet: pa.sheet, scene: this.sceneId, ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
     const n = new NPC(def, pa.art, this.shadowTex, this);
     this.portraits[id] = pa.art.portrait;
     this.npcs.push(n); n.appear(from);
@@ -517,9 +518,9 @@ export class Game {
     for (let i = 0; i < idle.length; i++) for (let j = i + 1; j < idle.length; j++) {
       const a = idle[i], b = idle[j];
       if (dist(a.x, a.y, b.x, b.y) > 2.6) continue;
-      const kids = [a.id, b.id].every(id => id === 'kevin' || id === 'danny');
+      const kids = [a, b].every(n => n.id === 'kevin' || n.id === 'danny' || n.id === 'lucy' || n.id === 'tommy' || (n.def.sheet || '').startsWith('nin'));
       const pool = kids ? STORY.CHATTER.kids : this.weather.raining ? STORY.CHATTER.rain : this.env && this.env.night > 0.6 ? STORY.CHATTER.night : STORY.CHATTER.day;
-      const [l1, l2] = pick(pool);
+      const [l1, l2] = pickFresh('chat_' + (kids ? 'kids' : pool === STORY.CHATTER.rain ? 'rain' : pool === STORY.CHATTER.night ? 'night' : 'day'), pool);
       if (!a.sitting) a.face(b.x, b.y); if (!b.sitting) b.face(a.x, a.y);
       this.ui.bubble(a, l1, 3); setTimeout(() => { if (b.state === 'out') this.ui.bubble(b, l2, 3); }, 2600);
       a.chatCD = b.chatCD = 28 + Math.random() * 20;
@@ -530,10 +531,12 @@ export class Game {
     if (this.mode !== 'play' || this.ui.dlgOpen) return;
     const p = this.player;
     for (const n of this.npcs) {
-      if (n.scene !== this.sceneId || n.state !== 'out' || n.greeted || n.talking) continue;
+      if (n.scene !== this.sceneId || n.state !== 'out' || n.talking || (n.greetAt && performance.now() < n.greetAt)) continue;
       if (dist(n.x, n.y, p.x, p.y) < 1.7) {
-        n.greeted = true;
-        const line = n.def.ped ? (Math.random() < 0.45 ? pick(STORY.PED_GREET) : null) : STORY.GREET[n.id];
+        // Vuelven a saludar pasado un rato, y nunca repiten frase hasta agotar su repertorio
+        n.greetAt = performance.now() + (n.def.ped ? 90000 : 50000 + Math.random() * 30000);
+        const g = STORY.GREET[n.id], k = n.def.ped && STORY.pedKind(this, n);
+        const line = n.def.ped ? (Math.random() < 0.5 ? pickFresh('pedgreet_' + k, SALUDOS[k]) : null) : Array.isArray(g) ? pickFresh('greet_' + n.id, g) : g;
         if (line) this.ui.bubble(n, line, 2.4);
       }
     }
