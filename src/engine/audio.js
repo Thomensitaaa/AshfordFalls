@@ -12,6 +12,9 @@ const SONGS = {
   streetNight: { bpm: 78, chords: [[52, 'min'], [48, 'maj'], [57, 'min'], [47, 'maj']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 1, arpVol: 0.3 },
   video: { bpm: 92, chords: [[53, 'maj7'], [52, 'min7'], [50, 'min7'], [48, 'maj7']], drums: 'lofi', arp: 'sparse', bass: 'groove', pad: 0.6, arpVol: 0.35 },
   terror: { bpm: 60, chords: [[40, 'dim'], [41, 'min'], [40, 'dim'], [39, 'min']], drums: 'heart', arp: 'none', bass: 'drone', pad: 0.5, arpVol: 0 },
+  cinema: { bpm: 72, chords: [[50, 'min7'], [55, 'maj7'], [48, 'maj7'], [45, 'min7']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.9, arpVol: 0.4 },
+  comics: { bpm: 116, chords: [[48, 'maj'], [53, 'maj'], [57, 'min'], [55, 'maj']], drums: 'light', arp: 'up', bass: 'eighths', pad: 0.5, arpVol: 0.35 },
+  post: { bpm: 84, chords: [[53, 'maj7'], [50, 'min7'], [55, 'sus'], [48, 'maj7']], drums: 'lofi', arp: 'sparse', bass: 'whole', pad: 0.7, arpVol: 0.25 },
   silence: null,
 };
 

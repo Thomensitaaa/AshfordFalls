@@ -1,6 +1,8 @@
 // ===== Historia del Día 1: objetos, documentos, misiones, diálogos e interacciones =====
 import { pickFresh, SALUDOS, CHARLAS, CHARLA_PAREJAS, TRABAJO } from './dialogos.js';
 import { wait, pick } from '../util.js';
+import { GREET_OESTE, TALK_OESTE, INTERACT_OESTE } from './textos_oeste.js';
+import { GREET_ELM, TALK_ELM, INTERACT_ELM } from './textos_elm.js';
 
 export const ITEMS = {
   tape_terror: { name: 'Cinta: La Noche del Espantapájaros', desc: 'Devuelta sin rebobinar. Sección: TERROR.', genre: 'terror' },
@@ -344,3 +346,13 @@ export const BROADCAST = [
   '…TOMMY… BRIGGS.',
   'DULCES SUEÑOS, TOMMY.',
 ];
+
+// Calle Mayor oeste
+Object.assign(GREET, GREET_OESTE);
+Object.assign(TALK, TALK_OESTE);
+Object.assign(INTERACT, INTERACT_OESTE);
+// Elm Street
+Object.assign(GREET, GREET_ELM); Object.assign(TALK, TALK_ELM); Object.assign(INTERACT, INTERACT_ELM);
+// Interiores de la Calle Mayor centro (cine, cómics, correos)
+import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';
+Object.assign(DOCS, DOCS_INT); Object.assign(GREET, GREET_INT); Object.assign(TALK, TALK_INT); Object.assign(INTERACT, INTERACT_INT);

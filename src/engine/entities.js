@@ -192,7 +192,7 @@ const carArt = new Map();
 export class Car {
   constructor(g, lane, color, model) {
     this.g = g; this.dir = lane.dir; this.y = lane.y; const T = g.scene.traffic;
-    this.x = lane.dir > 0 ? T.x0 : T.x1; this.speed = 4.2 + Math.random() * 1.5; this.v = this.speed; this.honked = 0;
+    this.x = lane.dir > 0 ? T.x0 : T.x1; this.speed = (T.speed || 1) * (4.2 + Math.random() * 1.5); this.v = this.speed; this.honked = 0;
     const key = color + lane.dir + model;
     if (!carArt.has(key)) { const a = paintProp('car', { color, model, rear: lane.dir < 0, lights: true }); carArt.set(key, { a, tex: PIXI.Texture.from(a.canvas), etex: PIXI.Texture.from(a.emissive) }); }
     const { a, tex, etex } = carArt.get(key); this.a = a;

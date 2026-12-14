@@ -89,8 +89,8 @@ const G = {
   J: '..#..#..##.#.#.',
   K: '#.##.###.#.##.#',
   L: '#..#..#..#..###',
-  M: '#.########.##.#',
-  N: '####.##.##.##.#',
+  M: '#...###.###.#.##...##...#',
+  N: '#..###.##.###..##..#',
   O: '.#.#.##.##.#.#.',
   P: '##.#.###.#..#..',
   Q: '.#.#.##.###..##',
@@ -99,7 +99,7 @@ const G = {
   T: '###.#..#..#..#.',
   U: '#.##.##.##.####',
   V: '#.##.##.##.#.#.',
-  W: '#.##.########.#',
+  W: '#...##...##.#.###.###...#',
   X: '#.##.#.#.#.##.#',
   Y: '#.##.#.#..#..#.',
   Z: '###..#.#.#..###',
@@ -131,12 +131,12 @@ export function pixelText(x, str, px, py, col, s = 1) {
   let cx = px;
   for (let ch of str.toUpperCase()) {
     ch = ACC[ch] || ch;
-    const g = G[ch] || G[' '];
-    for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) if (g[j * 3 + i] === '#') x.fillRect(cx + i * s, py + j * s, s, s);
-    cx += 4 * s;
+    const g = G[ch] || G[' '], gw = g.length / 5; // M y W miden 5 de ancho, N 4; el resto, 3
+    for (let j = 0; j < 5; j++) for (let i = 0; i < gw; i++) if (g[j * gw + i] === '#') x.fillRect(cx + i * s, py + j * s, s, s);
+    cx += (gw + 1) * s;
   }
 }
-export const pixelTextW = (str, s = 1) => str.length * 4 * s - s;
+export const pixelTextW = (str, s = 1) => [...str.toUpperCase()].reduce((w, ch) => w + ((G[ACC[ch] || ch] || G[' ']).length / 5 + 1) * s, 0) - s;
 
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const pick = (arr, r = Math.random) => arr[Math.floor(r() * arr.length)];

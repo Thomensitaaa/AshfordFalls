@@ -1,6 +1,9 @@
 // ===== Personajes: fichas visuales, rutinas y comportamiento =====
 // Horas absolutas: 16 = 16:00 del Día 1; 27.5 = 3:30 de la madrugada siguiente.
 import { rng, pick } from '../util.js';
+import { NPCS_OESTE } from './npcs_oeste.js';
+import { NPCS_ELM } from './npcs_elm.js';
+import { NPCS_INTERIORES } from './npcs_interiores.js';
 
 export const JASON = {
   id: 'jason', name: 'Jason',
@@ -58,6 +61,8 @@ NPCS.push(
     schedule: [{ from: 16, to: 19, act: 'wander', pts: ['kids2', 'kids3', 'kids1'], key: 'kidsPlay2' }, { from: 19, to: 19.5, act: 'leave', edge: 'edgeR1', run: true }, { from: 19.5, to: 99, act: 'absent' }] },
 );
 
+NPCS.push(...NPCS_INTERIORES); // dependientes de cine, cómics y correos
+
 // Peatones: hoja + nombres que le pegan
 export const PEDS = [
   ['hombre1', ['Señor Jackson', 'Vecino']], ['hombre2', ['Señor Brennan', 'Contable']], ['hombre3', ['Señor Ortiz', 'Jubilado']],
@@ -66,6 +71,8 @@ export const PEDS = [
   ['mujer6', ['Señora Reyes', 'Vecina']], ['gorda1', ['Señora Bishop', 'Vecina']], ['abuelo2', ['Abuelo Hendricks', 'Jubilado']],
   ['nina1', ['Niña']], ['nina2', ['Niña']], ['nino1', ['Niño']], ['nino2', ['Niño']], ['nino4', ['Niño']],
 ];
+NPCS.push(...NPCS_OESTE);
+NPCS.push(...NPCS_ELM);
 export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 
 // Generador de peatones con ropa de la época

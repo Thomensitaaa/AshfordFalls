@@ -371,6 +371,7 @@ export class Game {
     for (const n of this.npcs) { if (n.scene !== this.sceneId) continue; if (n.state === 'inside') n.insideTick(); n.update(dt); if (n.state === 'out') n.refresh(); }
     this.npcs = this.npcs.filter(n => !(n.def.ped && n.gone));
     if (this.scene.outdoor) { if (this.scene.edges) this.spawnPeds(dt); if (this.scene.traffic) this.updateTraffic(dt); }
+    if (this.scene.tick) this.scene.tick(this, dt);
     this.chatter(dt); this.greetings();
     this.updateRez(dt);
     // entorno
@@ -378,6 +379,8 @@ export class Game {
     const env = this.env = environment(this.clock, this.weather, this.scene, this.st);
     env.power = this.st.power; env.lightsOn = this.st.lightsOn; env.tvOn = this.st.tvOn; env.time = this.R.time;
     env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, alley: true, plaza: true };
+    for (const b of this.scene.buildings || []) if (!(b.id in env.open)) env.open[b.id] = b.gap ? true : b.openUntil ? h >= (b.openFrom ?? 7) && h < b.openUntil : true; // horario de tiendas de otras zonas
+    if (this.scene.openAt) Object.assign(env.open, this.scene.openAt(ha));
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
     env.lightOverride = this.st.lightOverride;
     this.world.updateLights(env, dt);
@@ -392,7 +395,7 @@ export class Game {
     this.R.frame(env, dt);
     // audio
     if (this.audio.ready) {
-      let song = this.mode === 'title' ? 'title' : this.st.terrorMusic ? 'terror' : this.sceneId === 'video' ? (this.st.rayGone ? 'streetNight' : 'video') : env.night > 0.55 ? 'streetNight' : 'streetDay';
+      let song = this.mode === 'title' ? 'title' : this.st.terrorMusic ? 'terror' : this.sceneId === 'video' ? (this.st.rayGone ? 'streetNight' : 'video') : !this.scene.outdoor && this.scene.music ? this.scene.music[env.night > 0.55 ? 'night' : 'day'] : env.night > 0.55 ? 'streetNight' : 'streetDay';
       if (this.st.flags.dayOver && this.mode === 'play' && !this.st.free) song = 'silence';
       this.audio.setSong(song);
       this.audio.setTension(clamp(this.st.terror * 1.2, 0, 1));
@@ -424,7 +427,10 @@ export class Game {
     } else if (p.pose !== 'sit') p.setPose('idle');
     // puertas y salida automáticas
     const sc = this.scene;
-    if (sc.doors) for (const d of sc.doors) if (dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { this.goScene(d.to, d.tx, d.ty, d.dir); return; }
+    if (sc.doors) for (const d of sc.doors) if (dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) {
+      if (!this.doorOpen(d)) { if (!(this.R.time < this._doorNag)) { this._doorNag = this.R.time + 6; this.doInteract({ it: d }); } continue; }
+      this.goScene(d.to, d.tx, d.ty, d.dir); return;
+    }
     if (sc.exit && p.y > sc.exit.y && p.x > sc.exit.x0 && p.x < sc.exit.x1 && iy > 0.4) { this.goScene(sc.exit.to, sc.exit.tx, sc.exit.ty, sc.exit.dir); return; }
     // salir andando por un lateral hacia la calle de al lado
     if (sc.sideExits) {
@@ -438,6 +444,8 @@ export class Game {
     this.actCD = (this.actCD || 0) - dt;
     if (T && this.actCD <= 0 && I.consume('act')) this.doInteract(T);
   }
+  // Puertas con horario (d.shop): solo se entra si la tienda está abierta
+  doorOpen(d) { return !d.shop || !!(this.env.open && this.env.open[d.shop]); }
   findTarget() {
     const p = this.player, f = DIR_VEC[p.dir], sc = this.scene;
     let best = null, bs = 1e9;
@@ -456,7 +464,8 @@ export class Game {
   }
   async doInteract(T) {
     if (this.busyInteract) return;
-    if (T.door) return this.goScene(T.door.to, T.door.tx, T.door.ty, T.door.dir);
+    if (T.door && !this.doorOpen(T.door)) T = { it: T.door };
+    else if (T.door) return this.goScene(T.door.to, T.door.tx, T.door.ty, T.door.dir);
     if (T.exit) return this.goScene(T.exit.to, T.exit.tx, T.exit.ty, T.exit.dir);
     this.locked = true; this.busyInteract = true; this.ui.prompt('');
     try {
@@ -505,7 +514,7 @@ export class Game {
     this.carT -= dt;
     const hh = this.clock.hour;
     if (this.carT <= 0 && !this.st.blackout && this.cars.length < 2 && (hh > 6 || hh < 1)) {
-      this.carT = 6 + Math.random() * 12 + (hh > 21 || hh < 6 ? 20 : 0);
+      this.carT = (6 + Math.random() * 12 + (hh > 21 || hh < 6 ? 20 : 0)) * (this.scene.traffic.every || 1);
       const lane = pick(this.scene.traffic.lanes);
       if (!this.cars.some(c => c.dir === lane.dir)) this.cars.push(new Car(this, lane, pick(['#3a6ab0', '#b83a3a', '#e8e0c8', '#2f8a6a', '#6a3a8a', '#d8a020', '#5a3a2a', '#9aa0a8']), pick(['sedan', 'sedan', 'wagon', 'pickup', 'van', 'hatch', 'muscle', 'taxi', 'police'])));
     }

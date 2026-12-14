@@ -1,0 +1,9 @@
+// ===== Vecinos de Elm Street (hojas el_* generadas para esta calle) =====
+export const NPCS_ELM = [
+  { id: 'dempsey', sheet: 'el_dempsey', name: 'Señor Dempsey', scene: 'elm', home: 'dempseyDoor', rain: 'inside', speed: 0.8, spec: { portraitBg: '#1a2a1a' },
+    schedule: [{ from: 0, to: 20, act: 'stand', at: 'dempseySpot', dir: 'E', wanderR: 0.4 }, { from: 20, to: 99, act: 'inside', door: 'dempseyDoor' }] },
+  { id: 'becky', sheet: 'el_becky', name: 'Becky', scene: 'elm', home: 'beckerDoor', rain: 'inside', speed: 1.5, spec: { kid: true, portraitBg: '#3a2a10' },
+    schedule: [{ from: 0, to: 19.5, act: 'wander', pts: ['becky1', 'becky2', 'becky3', 'becky4'], key: 'beckyPlay' }, { from: 19.5, to: 99, act: 'inside', door: 'beckerDoor' }] },
+  { id: 'abernathy', sheet: 'el_abernathy', name: 'Señora Abernathy', scene: 'elm', home: 'aberDoor', rain: 'inside', speed: 0.7, spec: { portraitBg: '#3a1a2a' },
+    schedule: [{ from: 0, to: 21.5, act: 'stand', at: 'aberSpot', dir: 'S', wanderR: 0.5 }, { from: 21.5, to: 99, act: 'inside', door: 'aberDoor' }] },
+];

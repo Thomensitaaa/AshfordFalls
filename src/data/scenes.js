@@ -22,8 +22,8 @@ add('mailbox', 70, 6); add('newsbox', 47, 6); add('bench', 55, 6); add('trash', 
 add('phone', 50, 12, { id: 'phone2' }); add('hydrant', 61, 12); add('trash', 46, 12); [43, 59, 70].forEach(x => add('bench', x, 14)); add('planter', 66, 15);
 add('planter', 18, 15);
 for (let x = 0; x < 80; x++) add('hedge', x, 17);
-for (let y = 7; y <= 11; y++) { add('barrier', 0, y); add('barrier', 79, y); }
-[4, 5, 6, 12, 13, 14, 15, 16].forEach(y => { add('hedge', 0, y); add('hedge', 79, y); });
+for (let y = 7; y <= 11; y++) add('barrier', 79, y);   // el lado oeste enlaza con la Calle Mayor oeste
+[4, 5, 6, 12, 13, 14, 15, 16].forEach(y => add('hedge', 79, y));
 add('car', 3, 7, { color: '#3a6ab0', model: 'sedan' }); add('car', 16, 7, { color: '#e2d6b8', model: 'wagon', id: 'raycar' });
 add('car', 29, 7, { color: '#b83a3a', model: 'hatch' }); add('car', 8, 11, { color: '#2f8a6a', model: 'pickup' }); add('car', 33, 11, { color: '#d8d0c0', model: 'sedan' });
 add('car', 45, 7, { color: '#1c1f2a', model: 'police', id: 'copcar' }); add('car', 53, 7, { color: '#7a3a2a', model: 'muscle' }); add('car', 69, 7, { color: '#e8e0c8', model: 'van' });
@@ -73,6 +73,10 @@ export const STREET = {
   bounds: { x0: 1, y0: 4, x1: 79, y1: 17 },
   doors: [
     { id: 'videoDoor', x: 14.5, y: 4.3, r: 0.6, to: 'video', tx: 6.5, ty: 8.9, dir: 'N', label: 'Entrar en Rewind Video' },
+    // interiores de cine, cómics y correos: shop = horario (env.open); si está cerrado, INTERACT[id] dice la frase
+    { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, to: 'cinema', tx: 5.5, ty: 8.9, dir: 'N', label: 'Entrar en el Cine Rialto', shop: 'cinema' },
+    { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, to: 'comics', tx: 7.0, ty: 7.9, dir: 'N', label: 'Entrar en Kapow Comics', shop: 'comics' },
+    { id: 'postDoor', x: 69.5, y: 4.3, r: 0.6, to: 'post', tx: 7.5, ty: 7.9, dir: 'N', label: 'Entrar en Correos', shop: 'post' },
   ],
   points: {
     videoDoor: [14.5, 4.35], hwDoor: [5.5, 4.35], dinerDoor: [23.5, 4.35], arcadeDoor: [32.5, 4.35],
@@ -107,7 +111,6 @@ export const STREET = {
     { kind: 'shop', b: 'comics', x: 57, y: 4.7, color: 0xa0c0ff, r: 60 }, { kind: 'shop', b: 'post', x: 68, y: 4.7, color: 0xfff0c0, r: 55 },
     { kind: 'always', x: 41.5, y: 3.6, z: 50, color: 0xffd890, r: 34, glow: 0.4 },
     { kind: 'lamp', x: 73.6, y: 4.6, z: 56, color: 0xffe0a0, r: 50, glow: 0.8 }, { kind: 'lamp', x: 79.4, y: 4.6, z: 56, color: 0xffe0a0, r: 50, glow: 0.8 },
-    ...[7, 9, 11].map(y => ({ kind: 'blink', x: 0.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
     ...[8, 10].map(y => ({ kind: 'blink', x: 79.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
   ],
   interact: [
@@ -123,7 +126,6 @@ export const STREET = {
     { id: 'hwDoor', x: 5.5, y: 4.3, r: 0.6, label: 'Ferretería' },
     { id: 'dinerDoor', x: 23.5, y: 4.3, r: 0.6, label: "Dot's Diner" },
     { id: 'arcadeDoor', x: 32.5, y: 4.3, r: 0.6, label: 'Galaxy Arcade' },
-    { id: 'barrierL', x: 1.2, y: 9.5, r: 1.2, label: 'Calle cortada' },
     { id: 'barrierR', x: 78.8, y: 9.5, r: 1.2, label: 'Calle cortada' },
     { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, label: 'Cine Rialto' },
     { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, label: 'Kapow Comics' },
@@ -137,6 +139,7 @@ export const STREET = {
   ],
   music: { day: 'streetDay', night: 'streetNight' },
 };
+STREET.sideExits = { left: { to: 'mayorOeste', tx: 78.4, ty: 5.6, dir: 'W' } };
 
 // ------------------------------------------------------------------ VIDEOCLUB "REWIND VIDEO"
 const vp = [];

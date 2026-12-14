@@ -4,6 +4,9 @@
 import { mkCanvas, poly, rect, crisp, outline, shade, hash2, rng, hex2rgb, rgb2hex, pixelText, pixelTextW, mixHex, clamp } from '../util.js';
 import { fromN, TXN, TYN } from '../iso.js';
 import { paintCar, paintGap, shopInteriorExtra, paintMarquee } from './mayor.js';
+import { OESTE_PAINTERS } from './oeste.js';
+import { paintHouse, CASAS_PAINTERS } from './casas.js';
+import { INTERIOR_PAINTERS, sueloInterior } from './interiores.js';
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -75,7 +78,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -213,6 +216,7 @@ export function paintFacade(B) {
 }
 
 export function paintBuilding(B) {
+  if (B.house) return paintHouse(B);
   const { x0, x1, D, H } = B;
   const minX = TXN * x0 - 6, maxX = TXN * x1 + 6, minY = -H - 50, maxY = TYN * (D + 1.2) + 6;
   const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
@@ -329,6 +333,7 @@ function circlePix(x, cx, cy, r, colFn) {
 }
 
 const PAINTERS = {
+  ...INTERIOR_PAINTERS, // cine, cómics y correos (art/interiores.js)
   lamp(o, p) {
     const { x, ex, P } = o;
     box3(x, P, 0.38, 0.38, 0.62, 0.62, 0, 6, '#2d3a36');
@@ -414,6 +419,7 @@ const PAINTERS = {
     onPlaneY(x, f, ...P(0.05, 0.5, 36));
   },
   car(o, p) { paintCar(o, p); },
+  ...OESTE_PAINTERS,
   // ---- interior ----
   shelf(o, p) {
     const { x, ex, P } = o;
@@ -458,12 +464,23 @@ const PAINTERS = {
   standee(o) {
     const { x, P } = o;
     box3(x, P, 0.25, 0.45, 0.75, 0.6, 0, 3, '#8a7050');
-    const [f, fx] = mkCanvas(16, 44);
-    rect(fx, 6, 1, 5, 6, '#f0c8a0'); rect(fx, 5, 0, 7, 2, '#2a1a10'); rect(fx, 7, 3, 3, 1, '#111');
-    rect(fx, 4, 7, 9, 16, '#3a6ab0'); rect(fx, 2, 8, 2, 12, '#3a6ab0'); rect(fx, 13, 8, 2, 4, '#3a6ab0'); rect(fx, 14, 5, 2, 3, '#bbb');
-    rect(fx, 5, 23, 3, 16, '#222'); rect(fx, 9, 23, 3, 16, '#222'); rect(fx, 4, 39, 4, 2, '#555'); rect(fx, 9, 39, 4, 2, '#555');
-    rect(fx, 0, 37, 16, 7, '#ffe15a'); pixelText(fx, 'COP2', 1, 38, '#c8283c');
-    onPlaneY(x, f, ...P(0.25, 0.55, 46));
+    // figura de cartón de Cosmic Cop: borde blanco recortado, casco, visera, placa y pistola láser
+    const [f, fx] = mkCanvas(18, 44);
+    const fig = (c, d) => {
+      rect(fx, 5 - d, 0 - d, 8 + 2 * d, 7 + 2 * d, c);                                    // casco
+      rect(fx, 4 - d, 7 - d, 10 + 2 * d, 16 + 2 * d, c);                                  // torso
+      rect(fx, 1 - d, 8 - d, 3 + 2 * d, 11 + 2 * d, c); rect(fx, 14 - d, 7 - d, 3 + 2 * d, 4 + 2 * d, c); rect(fx, 15 - d, 3 - d, 3 + 2 * d, 5 + 2 * d, c); // brazos y pistola en alto
+      rect(fx, 5 - d, 23 - d, 3 + 2 * d, 14 + 2 * d, c); rect(fx, 10 - d, 23 - d, 3 + 2 * d, 14 + 2 * d, c); // piernas
+    };
+    fig('#e8e0cc', 1); fig('#1a1a24', 0);
+    rect(fx, 6, 1, 6, 5, '#d8dce8'); rect(fx, 6, 1, 6, 1, '#ffffff'); rect(fx, 6, 3, 6, 2, '#28c0e0'); rect(fx, 7, 3, 2, 1, '#c8f4ff'); // casco y visera
+    rect(fx, 5, 8, 8, 14, '#3a6ab0'); rect(fx, 5, 8, 8, 2, '#5a8ad0'); rect(fx, 8, 10, 2, 12, '#2a4a8a');          // traje
+    rect(fx, 10, 11, 2, 2, '#ffd040'); rect(fx, 5, 19, 8, 2, '#c8283c'); rect(fx, 8, 19, 2, 2, '#ffd040');            // placa y cinturón
+    rect(fx, 2, 9, 2, 9, '#3a6ab0'); rect(fx, 2, 17, 2, 2, '#d8dce8'); rect(fx, 14, 8, 2, 2, '#3a6ab0');               // brazos y guantes
+    rect(fx, 15, 4, 2, 4, '#9aa0a8'); rect(fx, 15, 3, 2, 1, '#ff5060');                                              // pistola
+    rect(fx, 6, 24, 1, 12, '#2a3a5a'); rect(fx, 11, 24, 1, 12, '#2a3a5a'); rect(fx, 5, 33, 3, 4, '#d8dce8'); rect(fx, 10, 33, 3, 4, '#d8dce8'); // botas
+    rect(fx, 0, 37, 18, 7, '#ffe15a'); rect(fx, 0, 37, 18, 1, '#c8a020'); pixelText(fx, 'COP', 4, 38, '#c8283c');
+    onPlaneY(x, f, ...P(0.22, 0.55, 46));
   },
   wallx(o, p) { const { x, P } = o; const c = p.color || '#2f6f78'; box(x, P, 0, 0.38, 1, 0.62, 0, 70, '#16101e', c, shade(c, -0.3)); poly(x, [P(0, 0.62, 0), P(1, 0.62, 0), P(1, 0.62, 6), P(0, 0.62, 6)], '#1a1a22'); },
   wally(o, p) { const { x, P } = o; const c = p.color || '#2f6f78'; box(x, P, 0.38, 0, 0.62, 1, 0, 70, '#16101e', shade(c, -0.15), shade(c, -0.35)); poly(x, [P(0.62, 0, 0), P(0.62, 1, 0), P(0.62, 1, 6), P(0.62, 0, 6)], '#1a1a22'); },
@@ -491,6 +508,7 @@ const PAINTERS = {
   plant(o) { const { x, P } = o; box3(x, P, 0.32, 0.32, 0.68, 0.68, 0, 9, '#c86a3a'); const [cx, cy] = P(0.5, 0.5, 9); const r = rng(9); for (let k = 0; k < 9; k++) { const ang = -Math.PI / 2 + (r() - 0.5) * 2.4, len = 7 + r() * 9; for (let s = 0; s < len; s++) rect(x, cx + Math.cos(ang) * s, cy + Math.sin(ang) * s * 0.9 + s * s * 0.03, 2, 1, s > len * 0.6 ? '#5fae44' : '#2f7a34'); } },
 };
 
+Object.assign(PAINTERS, CASAS_PAINTERS);
 export function paintProp(kind, params = {}) {
   const size = kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);

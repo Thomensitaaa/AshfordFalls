@@ -65,7 +65,7 @@ export class World {
     const isCar = p.kind === 'car';
     const fw = isCar ? 3 : 1;
     // orden de dibujo: el borde delantero de la huella (en vista lateral solo cuenta la profundidad)
-    const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: LIGHT_RULE[p.kind] || null, alpha: 1 };
+    const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: p.light || LIGHT_RULE[p.kind] || null, alpha: 1 };
     const mkView = (tex, etex, key, crop) => {
       const c = new PIXI.Container();
       const s = new PIXI.Sprite(crop ? new PIXI.Texture(tex.baseTexture, crop) : tex);
@@ -77,6 +77,7 @@ export class World {
       if (a.mtex) { const m = new PIXI.Sprite(crop ? new PIXI.Texture(a.mtex.baseTexture, crop) : a.mtex); m.position.copyFrom(c.position); m.scale.set(WS); m.alpha = 0; R.emit.addChild(m); obj.masks.push(m); }
     };
     mkView(a.tex, a.etex, obj.key, null);
+    if (p.frames) obj.frames = Array.from({ length: p.frames }, (_, k) => propArt({ ...p, frame: k })); // objetos animados (p. ej. poste de barbero)
     if (p.block !== false && !p.deco) for (let i = 0; i < fw; i++) this.setBlock(p.x + i, p.y);
     this.props.push(obj);
     return obj;
@@ -103,6 +104,7 @@ export class World {
       case 'ceiling': case 'bulb': case 'interior': return pw && env.lightsOn;
       case 'always': case 'power': return pw;
       case 'tv': return env.tvOn;
+      case 'flicker': return pw && Math.sin(env.time * 23) + Math.sin(env.time * 7.3) > -1.3; // proyector: casi siempre encendido, con parpadeos
       default: return false;
     }
   }
@@ -123,6 +125,7 @@ export class World {
       be.s.alpha = be.b === '__room' ? (env.power ? (env.lightsOn ? 0.5 : 1) : 0) : (env.power ? env.night * (open ? 1 : 0.3) : 0);
     }
     for (const pr of this.props) {
+      if (pr.frames) { const a = pr.frames[Math.floor(env.time * (pr.p.fps || 8)) % pr.frames.length]; pr.views[0].children[0].texture = a.tex; if (pr.emits[0] && a.etex) pr.emits[0].texture = a.etex; if (pr.masks[0] && a.mtex) pr.masks[0].texture = a.mtex; }
       if (!pr.rule) continue;
       let v = this.lightOn(pr.rule, env) ? 1 : 0;
       if (pr.rule === 'lamp' || pr.rule === 'night') v *= 1;
