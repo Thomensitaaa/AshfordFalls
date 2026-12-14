@@ -369,7 +369,7 @@ export class Game {
     // NPC
     for (const n of this.npcs) { if (n.scene !== this.sceneId) continue; if (n.state === 'inside') n.insideTick(); n.update(dt); if (n.state === 'out') n.refresh(); }
     this.npcs = this.npcs.filter(n => !(n.def.ped && n.gone));
-    if (this.sceneId === 'street') { this.spawnPeds(dt); this.updateTraffic(dt); }
+    if (this.scene.outdoor) { if (this.scene.edges) this.spawnPeds(dt); if (this.scene.traffic) this.updateTraffic(dt); }
     this.chatter(dt); this.greetings();
     this.updateRez(dt);
     // entorno
@@ -425,6 +425,12 @@ export class Game {
     const sc = this.scene;
     if (sc.doors) for (const d of sc.doors) if (dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { this.goScene(d.to, d.tx, d.ty, d.dir); return; }
     if (sc.exit && p.y > sc.exit.y && p.x > sc.exit.x0 && p.x < sc.exit.x1 && iy > 0.4) { this.goScene(sc.exit.to, sc.exit.tx, sc.exit.ty, sc.exit.dir); return; }
+    // salir andando por un lateral hacia la calle de al lado
+    if (sc.sideExits) {
+      const L = sc.sideExits.left, Rr = sc.sideExits.right;
+      if (L && SCENES[L.to] && p.x < sc.bounds.x0 + 0.4 && ix < -0.4) { this.goScene(L.to, L.tx, L.ty, L.dir || 'W'); return; }
+      if (Rr && SCENES[Rr.to] && p.x > sc.bounds.x1 - 0.4 && ix > 0.4) { this.goScene(Rr.to, Rr.tx, Rr.ty, Rr.dir || 'E'); return; }
+    }
     // objetivo de interacción
     const T = this.target = this.findTarget();
     this.ui.prompt(T ? T.label : '');
@@ -484,12 +490,12 @@ export class Game {
     const max = hh >= 7 && hh < 19 ? 4 : hh < 21 ? 2 : hh < 23 ? 1 : 0;
     const peds = this.npcs.filter(n => n.def.ped);
     if (peds.length >= max) return;
-    const sd = SCENES.street, from = pick(sd.edges);
-    const doors = ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : []), ...(ha < 24 ? ['cinemaDoor'] : []), ...(ha < 20 ? ['comicsDoor'] : []), ...(ha < 17 ? ['postDoor'] : [])];
+    const sd = this.scene, from = pick(sd.edges);
+    const doors = sd.pedDoors ? sd.pedDoors.filter(d => !d.until || ha < d.until).map(d => d.id) : ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : []), ...(ha < 24 ? ['cinemaDoor'] : []), ...(ha < 20 ? ['comicsDoor'] : []), ...(ha < 17 ? ['postDoor'] : [])];
     let target = Math.random() < 0.3 ? pick(doors) : pick(sd.edges.filter(e => e !== from));
     const id = 'ped' + (this.pedN++);
     const pa = pick(this.pedArts);
-    const def = { id, name: pick(pa.names), scene: 'street', ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
+    const def = { id, name: pick(pa.names), scene: this.sceneId, ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
     const n = new NPC(def, pa.art, this.shadowTex, this);
     this.portraits[id] = pa.art.portrait;
     this.npcs.push(n); n.appear(from);
@@ -499,7 +505,7 @@ export class Game {
     const hh = this.clock.hour;
     if (this.carT <= 0 && !this.st.blackout && this.cars.length < 2 && (hh > 6 || hh < 1)) {
       this.carT = 6 + Math.random() * 12 + (hh > 21 || hh < 6 ? 20 : 0);
-      const lane = pick(SCENES.street.traffic.lanes);
+      const lane = pick(this.scene.traffic.lanes);
       if (!this.cars.some(c => c.dir === lane.dir)) this.cars.push(new Car(this, lane, pick(['#3a6ab0', '#b83a3a', '#e8e0c8', '#2f8a6a', '#6a3a8a', '#d8a020', '#5a3a2a', '#9aa0a8']), pick(['sedan', 'sedan', 'wagon', 'pickup', 'van', 'hatch', 'muscle', 'taxi', 'police'])));
     }
     for (const c of this.cars) c.update(dt);

@@ -78,7 +78,7 @@ export class NPC extends Character {
     if (this.def.override) return this.def.override;
     let a = (this.def.schedule || []).find(s => h >= s.from && h < s.to) || { act: 'absent' };
     const w = this.g.weather;
-    if (w.rain > 0.35 && this.scene === 'street' && this.def.rain && !['absent', 'inside'].includes(a.act)) {
+    if (w.rain > 0.35 && this.g.sceneDef(this.scene)?.outdoor && this.def.rain && !['absent', 'inside'].includes(a.act)) {
       if (this.def.rain === 'shelter') a = { act: 'shelter', key: 'rainShelter' };
       else if (this.def.rain === 'inside') a = { act: 'inside', door: this.def.home, key: 'rainIn' };
       else if (this.def.rain === 'leave') a = { act: 'leave', run: true, key: 'rainLeave' };
@@ -191,7 +191,7 @@ export class NPC extends Character {
 const carArt = new Map();
 export class Car {
   constructor(g, lane, color, model) {
-    this.g = g; this.dir = lane.dir; this.y = lane.y; const T = g.sceneDef('street').traffic;
+    this.g = g; this.dir = lane.dir; this.y = lane.y; const T = g.scene.traffic;
     this.x = lane.dir > 0 ? T.x0 : T.x1; this.speed = 4.2 + Math.random() * 1.5; this.v = this.speed; this.honked = 0;
     const key = color + lane.dir + model;
     if (!carArt.has(key)) { const a = paintProp('car', { color, model, rear: lane.dir < 0, lights: true }); carArt.set(key, { a, tex: PIXI.Texture.from(a.canvas), etex: PIXI.Texture.from(a.emissive) }); }
@@ -226,7 +226,7 @@ export class Car {
     }
     const fx = this.dir > 0 ? this.x + 3.6 : this.x - 0.6;
     this.beams.forEach((b, i) => { const [bx, by] = toS(fx, yTop + 0.25 + i * 0.5); b.position.set(bx, by); b.alpha = night > 0.3 ? 0.9 : 0; });
-    const T = g.sceneDef('street').traffic;
+    const T = g.scene.traffic;
     this.dead = this.x < T.x0 - 1 || this.x > T.x1 + 1;
     return dist(pl.x, pl.y, this.x + 1.5, this.y);
   }

@@ -241,4 +241,5 @@ export const VIDEO = {
   music: { day: 'video', night: 'video' },
 };
 
-export const SCENES = { street: STREET, video: VIDEO };
+import { ZONAS } from './zonas/index.js';
+export const SCENES = { street: STREET, video: VIDEO, ...ZONAS };
