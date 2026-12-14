@@ -190,11 +190,11 @@ export class NPC extends Character {
 // ---------------------------------------------------------------- tráfico
 const carArt = new Map();
 export class Car {
-  constructor(g, lane, color) {
+  constructor(g, lane, color, model) {
     this.g = g; this.dir = lane.dir; this.y = lane.y; const T = g.sceneDef('street').traffic;
     this.x = lane.dir > 0 ? T.x0 : T.x1; this.speed = 4.2 + Math.random() * 1.5; this.v = this.speed; this.honked = 0;
-    const key = color + lane.dir;
-    if (!carArt.has(key)) { const a = paintProp('car', { color, rear: lane.dir < 0, lights: true }); carArt.set(key, { a, tex: PIXI.Texture.from(a.canvas), etex: PIXI.Texture.from(a.emissive) }); }
+    const key = color + lane.dir + model;
+    if (!carArt.has(key)) { const a = paintProp('car', { color, model, rear: lane.dir < 0, lights: true }); carArt.set(key, { a, tex: PIXI.Texture.from(a.canvas), etex: PIXI.Texture.from(a.emissive) }); }
     const { a, tex, etex } = carArt.get(key); this.a = a;
     const c = new PIXI.Container(); c.__entity = true;
     const sp = new PIXI.Sprite(tex), e = new PIXI.Sprite(etex); e.alpha = 0;
@@ -207,7 +207,7 @@ export class Car {
   update(dt) {
     const g = this.g, pl = g.player;
     // frenar si el jugador está delante en el carril
-    const ahead = (pl.x - (this.x + (this.dir > 0 ? 2 : 0))) * this.dir;
+    const ahead = (pl.x - (this.x + (this.dir > 0 ? 3 : 0))) * this.dir;
     const inLane = g.mode === 'play' && Math.abs(pl.y - (this.y)) < 0.8;
     const target = inLane && ahead > -0.6 && ahead < 2.6 ? 0 : this.speed;
     if (target === 0 && this.honked <= 0 && this.v > 1) { g.audio.play('horn'); this.honked = 4; g.ui.bubbleAt(this.x + 1, this.y, '¡Eh, chaval, aparta!', 2.2); }
@@ -219,16 +219,16 @@ export class Car {
     const night = g.env.night;
     for (const c of this.views) {
       // reflejado cuando va hacia la izquierda: el origen pasa al otro extremo (2 tiles)
-      const ox = this.dir > 0 ? nx - this.a.ox : nx + 32 + this.a.ox;
+      const ox = this.dir > 0 ? nx - this.a.ox : nx + 48 + this.a.ox;
       c.position.set(Math.round(ox * WS), Math.round((ny - this.a.oy) * WS));
       c.zIndex = (yTop + 0.9) * 100;
       c.e.alpha = night > 0.3 ? 1 : 0;
     }
-    const fx = this.dir > 0 ? this.x + 2.6 : this.x - 0.6;
+    const fx = this.dir > 0 ? this.x + 3.6 : this.x - 0.6;
     this.beams.forEach((b, i) => { const [bx, by] = toS(fx, yTop + 0.25 + i * 0.5); b.position.set(bx, by); b.alpha = night > 0.3 ? 0.9 : 0; });
     const T = g.sceneDef('street').traffic;
     this.dead = this.x < T.x0 - 1 || this.x > T.x1 + 1;
-    return dist(pl.x, pl.y, this.x + 1, this.y);
+    return dist(pl.x, pl.y, this.x + 1.5, this.y);
   }
-  destroy() { for (const c of this.views) c.destroy({ children: true }); for (const b of this.beams) b.destroy(); }
+  destroy() { for (const c of this.views) if (!c.destroyed) c.destroy({ children: true }); for (const b of this.beams) if (!b.destroyed) b.destroy(); }
 }

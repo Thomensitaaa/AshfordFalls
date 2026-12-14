@@ -3,6 +3,7 @@
 // y luego se escala x2..x5 con filtrado "nearest" para un pixel art nítido.
 import { mkCanvas, poly, rect, crisp, outline, shade, hash2, rng, hex2rgb, rgb2hex, pixelText, pixelTextW, mixHex, clamp } from '../util.js';
 import { fromN, TXN, TYN } from '../iso.js';
+import { paintCar, paintGap, shopInteriorExtra, paintMarquee } from './mayor.js';
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -138,6 +139,7 @@ function wallTexture(x, W, H, kind, col, seed) {
 }
 function shopInterior(x, ex, X, Y, W, H, kind, seed) {
   const r = rng(seed);
+  if (shopInteriorExtra(x, ex, X, Y, W, H, kind, seed, moviePoster)) { for (let k = 0; k < Math.min(W, H); k++) if (k + 3 < W) rect(x, X + k + 3, Y + k, 1, 1, 'rgba(255,255,255,0.14)'); return; }
   const back = { video: '#2a2050', diner: '#5a2a2a', arcade: '#120a24', hardware: '#3a3a30', none: '#222' }[kind] || '#222';
   rect(x, X, Y, W, H, back); rect(ex, X, Y, W, H, shade(back, 0.35));
   if (kind === 'video') {
@@ -215,6 +217,13 @@ export function paintBuilding(B) {
   const minX = TXN * x0 - 6, maxX = TXN * x1 + 6, minY = -H - 50, maxY = TYN * (D + 1.2) + 6;
   const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
   const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
+  if (B.gap) {
+    const W = 16 * (x1 - x0), [g, gx] = mkCanvas(W, H), [ge, gex] = mkCanvas(W, H);
+    paintGap(B, W, H, gx, gex);
+    onPlaneY(x, g, ...P(x0, D, H)); onPlaneY(ex, ge, ...P(x0, D, H));
+    crisp(c); crisp(e);
+    return { canvas: c, emissive: e, x: minX, y: minY };
+  }
   const { c: flat, e: flatE } = paintFacade(B);
   // cara lateral derecha (plano x = x1)
   const [side, sx] = mkCanvas(16 * D, H);
@@ -259,6 +268,8 @@ export function paintBuilding(B) {
     }
     poly(x, [P(A.a1, D, zt), P(A.a1, D + out, zb), P(A.a1, D + out, zb - 4), P(A.a1, D, zt - 2)], shade(A.c1, -0.35));
   }
+  if (B.marquee) paintMarquee(x, ex, P, B);
+  if (B.flag) { const [fx, fy] = P(B.flag, D + 0.3, 0); rect(x, fx, fy - H - 6, 1, H + 6, '#c8ccd4'); for (let j = 0; j < 9; j++) rect(x, fx + 1, fy - H - 6 + j, 14, 1, j < 5 ? (j % 2 ? '#f4efe0' : '#c8283c') : (j % 2 ? '#f4efe0' : '#c8283c')); rect(x, fx + 1, fy - H - 6, 6, 5, '#2a4a8a'); }
   crisp(c); outline(c, OUT, false); crisp(e);
   return { canvas: c, emissive: e, x: minX, y: minY };
 }
@@ -402,28 +413,7 @@ const PAINTERS = {
     pixelText(fx, 'FERIA', 2, 10, '#ffe15a'); pixelText(fx, 'COMETA', 1, 16, '#ff6ab0');
     onPlaneY(x, f, ...P(0.05, 0.5, 36));
   },
-  car(o, p) {
-    const { x, ex, P } = o;
-    const col = p.color || '#3a6ab0', dk = shade(col, -0.3);
-    const wh = (a, b) => box(x, P, a, b, a + 0.28, b + 0.1, 0, 6, '#222', '#18181c', '#101014');
-    wh(0.3, 0.78); wh(1.4, 0.78); wh(0.3, 0.12); wh(1.4, 0.12);
-    box(x, P, 0.08, 0.18, 1.92, 0.82, 3, 11, shade(col, 0.12), col, dk);
-    if (p.wood) { poly(x, [P(0.12, 0.82, 5), P(1.88, 0.82, 5), P(1.88, 0.82, 9), P(0.12, 0.82, 9)], '#8a5a30'); poly(x, [P(0.12, 0.82, 8.6), P(1.88, 0.82, 8.6), P(1.88, 0.82, 9.2), P(0.12, 0.82, 9.2)], '#d8b070'); }
-    poly(x, [P(0.08, 0.82, 4), P(1.92, 0.82, 4), P(1.92, 0.82, 5), P(0.08, 0.82, 5)], '#c8c8cc');
-    const ca = p.wagon ? 0.35 : 0.55, cb = p.wagon ? 1.5 : 1.45;
-    box(x, P, ca, 0.22, cb, 0.78, 11, 18, shade(col, 0.15), col, dk);
-    const gl = '#2b3c58';
-    poly(x, [P(ca + 0.08, 0.78, 11.5), P(cb - 0.08, 0.78, 11.5), P(cb - 0.12, 0.78, 17), P(ca + 0.12, 0.78, 17)], gl);
-    poly(x, [P(cb, 0.28, 11.5), P(cb, 0.72, 11.5), P(cb, 0.7, 17), P(cb, 0.3, 17)], shade(gl, -0.2));
-    const [hx, hy] = P(ca + 0.3, 0.78, 16); rect(x, hx, hy, 4, 1, 'rgba(255,255,255,0.35)');
-    // faros en la cara +x (delanteros o traseros según el sentido)
-    const fc = p.rear ? '#d02020' : '#f4f0c0', fe = p.rear ? '#ff3030' : '#fffbe0';
-    for (const b of [0.28, 0.66]) { poly(x, [P(1.92, b, 6), P(1.92, b + 0.08, 6), P(1.92, b + 0.08, 9), P(1.92, b, 9)], fc); if (p.lights) poly(ex, [P(1.92, b, 6), P(1.92, b + 0.08, 6), P(1.92, b + 0.08, 9), P(1.92, b, 9)], fe); }
-    // vista lateral: faro delantero y piloto trasero en el costado visible
-    { const [fx, fy] = P(1.86, 0.82, 9); rect(x, fx - 2, fy, 3, 2, '#f4f0c0'); if (p.lights) rect(ex, fx - 2, fy, 3, 2, '#fffbe0');
-      const [rx, ry] = P(0.08, 0.82, 9); rect(x, rx, ry, 2, 2, '#d02020'); if (p.lights) rect(ex, rx, ry, 2, 2, '#ff3030'); }
-    poly(x, [P(1.92, 0.36, 5), P(1.92, 0.64, 5), P(1.92, 0.64, 8), P(1.92, 0.36, 8)], '#9a9aa0');
-  },
+  car(o, p) { paintCar(o, p); },
   // ---- interior ----
   shelf(o, p) {
     const { x, ex, P } = o;
@@ -502,7 +492,7 @@ const PAINTERS = {
 };
 
 export function paintProp(kind, params = {}) {
-  const size = kind === 'car' ? [72, 64, 24, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
+  const size = kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);
   PAINTERS[kind](o, params);
   return done(o, { outline: true });

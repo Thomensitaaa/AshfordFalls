@@ -7,28 +7,34 @@ import { moviePoster } from '../art/props.js';
 // ------------------------------------------------------------------ CALLE PRINCIPAL
 const streetProps = [];
 const add = (kind, x, y, p = {}) => streetProps.push({ kind, x, y, ...p });
-[3, 11, 19, 27, 35].forEach(x => add('lamp', x, 6, { poster: x === 11, id: 'lamp' + x }));
-[7, 23, 31].forEach(x => add('lamp', x, 13, { flip: true, id: 'lampF' + x }));
+const BACK_LAMPS = [3, 11, 19, 27, 35, 44, 52, 61, 75], FRONT_LAMPS = [7, 23, 31, 40, 48, 56, 64, 72];
+BACK_LAMPS.forEach(x => add('lamp', x, 6, { poster: x === 11, id: 'lamp' + x }));
+FRONT_LAMPS.forEach(x => add('lamp', x, 13, { flip: true, id: 'lampF' + x }));
 [7, 15, 31].forEach((x, i) => add('tree', x, 6, { seed: 10 + i, blossom: i === 1 }));
 add('mailbox', 13, 6); add('newsbox', 9, 6); add('trash', 22, 6); add('trash', 34, 6); add('bench', 17, 6);
 add('table', 21, 5); add('table', 25, 5); add('planter', 2, 4); add('planter', 38, 4);
 add('phone', 14, 12, { id: 'phone' }); add('hydrant', 27, 12); add('trash', 19, 12);
 add('board', 20, 14);
 [10, 16, 26].forEach(x => add('bench', x, 14));
-[4, 13, 22, 30, 36].forEach((x, i) => add('tree', x, 15, { seed: 20 + i, blossom: i % 2 === 0 }));
+[4, 13, 22, 30, 36, 44, 52, 60, 68, 75].forEach((x, i) => add('tree', x, 15, { seed: 20 + i, blossom: i % 2 === 0, fade: true }));
+[42, 57].forEach((x, i) => add('tree', x, 6, { seed: 40 + i, blossom: i === 1 }));
+add('mailbox', 70, 6); add('newsbox', 47, 6); add('bench', 55, 6); add('trash', 50, 6); add('trash', 63, 6); add('planter', 66, 5); add('planter', 72, 5);
+add('phone', 50, 12, { id: 'phone2' }); add('hydrant', 61, 12); add('trash', 46, 12); [43, 59, 70].forEach(x => add('bench', x, 14)); add('planter', 66, 15);
 add('planter', 18, 15);
-for (let x = 0; x < 40; x++) add('hedge', x, 17);
-for (let y = 7; y <= 11; y++) { add('barrier', 0, y); add('barrier', 39, y); }
-[4, 5, 6, 12, 13, 14, 15, 16].forEach(y => { add('hedge', 0, y); add('hedge', 39, y); });
-add('car', 4, 7, { color: '#3a6ab0' }); add('car', 16, 7, { color: '#e2d6b8', wood: true, wagon: true, id: 'raycar' });
-add('car', 29, 7, { color: '#b83a3a' }); add('car', 9, 11, { color: '#2f8a6a' }); add('car', 33, 11, { color: '#d8d0c0' });
+for (let x = 0; x < 80; x++) add('hedge', x, 17);
+for (let y = 7; y <= 11; y++) { add('barrier', 0, y); add('barrier', 79, y); }
+[4, 5, 6, 12, 13, 14, 15, 16].forEach(y => { add('hedge', 0, y); add('hedge', 79, y); });
+add('car', 3, 7, { color: '#3a6ab0', model: 'sedan' }); add('car', 16, 7, { color: '#e2d6b8', model: 'wagon', id: 'raycar' });
+add('car', 29, 7, { color: '#b83a3a', model: 'hatch' }); add('car', 8, 11, { color: '#2f8a6a', model: 'pickup' }); add('car', 33, 11, { color: '#d8d0c0', model: 'sedan' });
+add('car', 45, 7, { color: '#1c1f2a', model: 'police', id: 'copcar' }); add('car', 53, 7, { color: '#7a3a2a', model: 'muscle' }); add('car', 69, 7, { color: '#e8e0c8', model: 'van' });
+add('car', 49, 11, { color: '#9aa0a8', model: 'sedan' }); add('car', 66, 11, { color: '#e8b820', model: 'taxi' }); add('car', 74, 11, { color: '#3a7a8a', model: 'hatch' });
 // árboles decorativos fuera del área jugable
 const rr = rng(99);
-for (let x = -8; x < 48; x += 2 + Math.floor(rr() * 3)) for (const y of [19, 22, 25]) if (rr() > 0.3) add('tree', x + Math.floor(rr() * 2), y + Math.floor(rr() * 2), { seed: x * 7 + y, deco: true, blossom: rr() > 0.75 });
+for (let x = -8; x < 88; x += 2 + Math.floor(rr() * 3)) for (const y of [19, 22, 25]) if (rr() > 0.3) add('tree', x + Math.floor(rr() * 2), y + Math.floor(rr() * 2), { seed: x * 7 + y, deco: true, blossom: rr() > 0.75 });
 
 export const STREET = {
-  id: 'street', name: 'Calle Principal', w: 40, h: 18, outdoor: true,
-  ext: { x0: -10, y0: -1, x1: 50, y1: 28 },
+  id: 'street', name: 'Calle Mayor · centro', w: 80, h: 18, outdoor: true,
+  ext: { x0: -10, y0: -1, x1: 90, y1: 28 },
   groundAt(x, y) { if (y < 7) return 'sidewalk'; if (y < 12) return 'road'; if (y < 14) return 'sidewalk'; return 'grass'; },
   groundDeco: {
     lanes: 9.5, roadY: [7, 12], curbs: [7], curbsTop: [12],
@@ -36,7 +42,7 @@ export const STREET = {
     decals: [
       { k: 'manhole', x: 12.5, y: 9.9 }, { k: 'manhole', x: 27.5, y: 8.6 },
       { k: 'drain', x: 6.5, y: 6.98 }, { k: 'drain', x: 24.5, y: 6.98 },
-      { k: 'stain', x: 18, y: 8.3, r: 0.5 }, { k: 'stain', x: 33, y: 10.4, r: 0.4 }, { k: 'stain', x: 6, y: 10, r: 0.35 },
+      { k: 'stain', x: 18, y: 8.3, r: 0.5 }, { k: 'manhole', x: 52.5, y: 9.9 }, { k: 'manhole', x: 71.5, y: 8.6 }, { k: 'drain', x: 46.5, y: 6.98 }, { k: 'drain', x: 64.5, y: 6.98 }, { k: 'stain', x: 58, y: 9.3, r: 0.45 }, { k: 'stain', x: 33, y: 10.4, r: 0.4 }, { k: 'stain', x: 6, y: 10, r: 0.35 },
     ],
   },
   buildings: [
@@ -52,30 +58,40 @@ export const STREET = {
     { id: 'arcade', x0: 28, x1: 40, D: 4, H: 80, wall: 'brick', color: '#3a3050', trim: '#ff3cac', roof: '#3a3444', seed: 41, litChance: 0.3,
       sign: { text: 'GALAXY ARCADE', fg: '#28e0ff', bg: '#0a0614', neon: true }, door: 32, shop: 'arcade', doorColor: '#1a1030',
       roofSign: { text: 'GALAXY', fg: '#ff3cac', bg: '#0a0614', scale: 2 }, openUntil: 22 },
+    { id: 'alley', gap: 'alley', x0: 40, x1: 43, D: 4, H: 74, seed: 51 },
+    { id: 'cinema', x0: 43, x1: 55, D: 4, H: 92, wall: 'tile', color: '#e6d2a8', trim: '#a8202c', roof: '#4a4048', seed: 61, litChance: 0.5,
+      door: 49, shop: 'cinema', doorColor: '#7a1820', marquee: { a0: 44, a1: 54, l1: 'HOY: NOCHE ROJA', l2: 'Y COSMIC COP', blade: 'RIALTO' } },
+    { id: 'comics', x0: 55, x1: 62, D: 4, H: 72, wall: 'brick', color: '#3e5a86', trim: '#ffe23c', roof: '#3a3a48', seed: 71,
+      sign: { text: 'KAPOW COMICS', fg: '#ffe23c', bg: '#c8283c' }, door: 58, shop: 'comics', doorColor: '#2a3a6a',
+      awning: { a0: 55.5, a1: 61.5, c1: '#ffd030', c2: '#3a6ab0' } },
+    { id: 'schoolrd', gap: 'street', x0: 62, x1: 66, D: 4, H: 74, seed: 81 },
+    { id: 'post', x0: 66, x1: 73, D: 4, H: 78, wall: 'brick', color: '#8a5444', trim: '#e8dcc0', roof: '#4a4650', seed: 91, flag: 72.4,
+      sign: { text: 'POST OFFICE', fg: '#1a2a4a', bg: '#e8dcc0' }, door: 69, shop: 'post', doorColor: '#1a2a4a' },
+    { id: 'plaza', gap: 'plaza', x0: 73, x1: 80, D: 4, H: 150, seed: 99 },
   ],
   props: streetProps,
-  bounds: { x0: 1, y0: 4, x1: 39, y1: 17 },
+  bounds: { x0: 1, y0: 4, x1: 79, y1: 17 },
   doors: [
     { id: 'videoDoor', x: 14.5, y: 4.3, r: 0.6, to: 'video', tx: 6.5, ty: 8.9, dir: 'N', label: 'Entrar en Rewind Video' },
   ],
   points: {
     videoDoor: [14.5, 4.35], hwDoor: [5.5, 4.35], dinerDoor: [23.5, 4.35], arcadeDoor: [32.5, 4.35],
-    edgeL1: [1.4, 5.3], edgeR1: [38.6, 5.3], edgeL2: [1.4, 12.7], edgeR2: [38.6, 12.7],
+    edgeL1: [1.4, 5.3], edgeR1: [78.6, 5.3], edgeL2: [1.4, 12.7], edgeR2: [78.6, 12.7], cinemaDoor: [49.5, 4.35], comicsDoor: [58.5, 4.35], postDoor: [69.5, 4.35],
     benchP1: [10.5, 14.66], benchP2: [16.5, 14.66], benchP3: [26.5, 14.66], benchS: [17.5, 6.66],
     tableA: [21.15, 5.62], tableB: [25.85, 5.62],
     gusSpot: [5.4, 4.9], dot1: [22.2, 4.6], dot2: [24.4, 4.6], dot3: [23.5, 6.3], dot4: [20.2, 6.2],
     arcade1: [31.3, 5.4], arcade2: [33.6, 5.1], arcade3: [30.4, 6.4], whit: [15.45, 12.55],
     start: [3.5, 5.4],
   },
-  patrol: [[3, 5.5], [12, 5.7], [20, 6.4], [28, 5.6], [37, 5.5], [37.5, 12.6], [28, 12.7], [20, 13.4], [12, 12.8], [3, 12.6]],
+  patrol: [[3, 5.5], [12, 5.7], [20, 6.4], [28, 5.6], [37, 5.5], [48, 5.6], [58, 5.5], [70, 5.6], [77, 5.5], [77, 12.6], [66, 12.8], [55, 13.2], [44, 12.7], [37.5, 12.6], [28, 12.7], [20, 13.4], [12, 12.8], [3, 12.6]],
   shelter: [[12, 4.4], [13, 4.4], [16.6, 4.4], [17.6, 4.4], [20.4, 4.4], [22.2, 4.4], [25, 4.4], [26.6, 4.4], [2.6, 4.4], [3.6, 4.4], [7.6, 4.4]],
-  wander: [[6, 5.5], [10, 5.8], [18.6, 5.4], [26.5, 5.9], [30, 5.6], [12, 12.6], [22, 12.8], [30, 12.5], [18, 13.4], [24, 13.2]],
+  wander: [[46, 5.6], [53, 5.4], [60, 5.8], [67, 5.5], [74, 5.6], [48, 12.7], [57, 13.1], [68, 12.6], [6, 5.5], [10, 5.8], [18.6, 5.4], [26.5, 5.9], [30, 5.6], [12, 12.6], [22, 12.8], [30, 12.5], [18, 13.4], [24, 13.2]],
   edges: ['edgeL1', 'edgeR1', 'edgeL2', 'edgeR2'],
-  traffic: { lanes: [{ y: 8.45, dir: 1 }, { y: 10.55, dir: -1 }], x0: -9, x1: 48 },
+  traffic: { lanes: [{ y: 8.45, dir: 1 }, { y: 10.55, dir: -1 }], x0: -9, x1: 88 },
   // Luces: kind decide cuándo se encienden (ver World.updateLights)
   lights: [
-    ...[3, 11, 19, 27, 35].map(x => ({ kind: 'lamp', x: x + 0.5, y: 7.0, z: 58, color: 0xffd394, r: 120, glow: 1, refl: 1, flicker: x === 27 ? 0.25 : 0, id: 'lamp' + x })),
-    ...[7, 23, 31].map(x => ({ kind: 'lamp', x: x + 0.5, y: 13.0, z: 58, color: 0xffd394, r: 110, glow: 1, refl: 1, id: 'lampF' + x })),
+    ...BACK_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 7.0, z: 58, color: 0xffd394, r: 120, glow: 1, refl: 1, flicker: x === 27 ? 0.25 : 0, id: 'lamp' + x })),
+    ...FRONT_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 13.0, z: 58, color: 0xffd394, r: 110, glow: 1, refl: 1, id: 'lampF' + x })),
     { kind: 'shop', b: 'video', x: 12.2, y: 4.7, color: 0xff9ad8, r: 70 }, { kind: 'shop', b: 'video', x: 16.8, y: 4.7, color: 0xffc0e0, r: 70 },
     { kind: 'shop', b: 'diner', x: 21, y: 4.7, color: 0xffe0a0, r: 75 }, { kind: 'shop', b: 'diner', x: 26, y: 4.7, color: 0xffe0a0, r: 75 },
     { kind: 'shop', b: 'arcade', x: 30, y: 4.7, color: 0xd060ff, r: 75 }, { kind: 'shop', b: 'arcade', x: 36, y: 4.7, color: 0x40e0ff, r: 75 },
@@ -84,8 +100,13 @@ export const STREET = {
     { kind: 'neon', b: 'arcade', x: 34, y: 4.4, z: 42, color: 0x28e0ff, r: 70, glow: 0.8, refl: 1 },
     { kind: 'neon', b: 'diner', x: 23.5, y: 4.4, z: 36, color: 0xff6060, r: 56, glow: 0.7, refl: 1 },
     { kind: 'night', x: 14.5, y: 12.5, z: 46, color: 0xfff0c0, r: 44, glow: 0.5, id: 'phone' },
+    { kind: 'shop', b: 'cinema', x: 46, y: 4.7, color: 0xffd0a0, r: 80 }, { kind: 'shop', b: 'cinema', x: 52, y: 4.7, color: 0xffd0a0, r: 80 },
+    { kind: 'neon', b: 'cinema', x: 49, y: 4.9, z: 52, color: 0xffc060, r: 90, glow: 1, refl: 1 },
+    { kind: 'shop', b: 'comics', x: 57, y: 4.7, color: 0xa0c0ff, r: 60 }, { kind: 'shop', b: 'post', x: 68, y: 4.7, color: 0xfff0c0, r: 55 },
+    { kind: 'always', x: 41.5, y: 3.6, z: 50, color: 0xffd890, r: 34, glow: 0.4 },
+    { kind: 'lamp', x: 73.6, y: 4.6, z: 56, color: 0xffe0a0, r: 50, glow: 0.8 }, { kind: 'lamp', x: 79.4, y: 4.6, z: 56, color: 0xffe0a0, r: 50, glow: 0.8 },
     ...[7, 9, 11].map(y => ({ kind: 'blink', x: 0.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
-    ...[8, 10].map(y => ({ kind: 'blink', x: 39.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
+    ...[8, 10].map(y => ({ kind: 'blink', x: 79.5, y: y + 0.6, z: 20, color: 0xff9020, r: 26, glow: 0.6 })),
   ],
   interact: [
     { id: 'poster', x: 11.5, y: 6.5, r: 1.0, label: 'Examinar cartel' },
@@ -101,7 +122,15 @@ export const STREET = {
     { id: 'dinerDoor', x: 23.5, y: 4.3, r: 0.6, label: "Dot's Diner" },
     { id: 'arcadeDoor', x: 32.5, y: 4.3, r: 0.6, label: 'Galaxy Arcade' },
     { id: 'barrierL', x: 1.2, y: 9.5, r: 1.2, label: 'Calle cortada' },
-    { id: 'barrierR', x: 38.8, y: 9.5, r: 1.2, label: 'Calle cortada' },
+    { id: 'barrierR', x: 78.8, y: 9.5, r: 1.2, label: 'Calle cortada' },
+    { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, label: 'Cine Rialto' },
+    { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, label: 'Kapow Comics' },
+    { id: 'postDoor', x: 69.5, y: 4.3, r: 0.6, label: 'Correos' },
+    { id: 'alley', x: 41.5, y: 4.3, r: 0.9, label: 'Callejón' },
+    { id: 'schoolRd', x: 64, y: 4.3, r: 1.2, label: 'School Road' },
+    { id: 'plazaGate', x: 76.5, y: 4.3, r: 1.6, label: 'Plaza del Condado' },
+    { id: 'copCar', x: 46.5, y: 7.5, r: 1.1, label: 'Coche patrulla' },
+    { id: 'phone2', x: 50.5, y: 12.6, r: 1.0, label: 'Teléfono público' },
     { id: 'hydrant', x: 27.5, y: 12.5, r: 0.8, label: 'Boca de incendios' },
   ],
   music: { day: 'streetDay', night: 'streetNight' },

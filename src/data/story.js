@@ -212,6 +212,14 @@ export const INTERACT = {
   async barrierL(g) { await g.say('jason', 'Calle cortada por obras. "DESVÍO POR ELM STREET". Hoy no hay escapatoria del turno.'); },
   async barrierR(g) { return INTERACT.barrierL(g); },
   async hydrant(g) { await g.say('jason', 'Una boca de incendios. Algún perro ya la ha bautizado.'); },
+  async cinemaDoor(g) { await g.say('jason', g.clock.hourAbs > 11 ? 'El Rialto. Huele a palomitas rancias y a moqueta. "NOCHE ROJA" es para mayores de 13… técnicamente.' : 'Cerrado hasta la sesión de tarde.'); },
+  async comicsDoor(g) { await g.say('jason', g.clock.hourAbs < 20 ? 'Kapow Comics. Hay un número 1 de "Cosmic Cop" en el escaparate. Cuesta más que mi bici.' : 'Cerrado. En el cristal pone: "NO, NO TENEMOS EL NÚMERO 13".'); },
+  async postDoor(g) { await g.say('jason', g.clock.hourAbs < 17 ? 'La oficina de correos. Cola de tres abuelas y un señor con una caja que hace tic-tac.' : 'Cerrado. Abren a las 9.'); },
+  async alley(g) { await g.say('jason', 'El callejón detrás del cine. Alguien ha pintado "MK" en la pared. No pienso entrar de noche.'); },
+  async schoolRd(g) { await g.say('jason', 'School Road. Al fondo se ve el instituto. Por hoy, ya he tenido bastante instituto.'); },
+  async plazaGate(g) { await g.say('jason', 'La Plaza del Condado. El reloj del ayuntamiento siempre va tres minutos tarde.'); },
+  async copCar(g) { await g.say('jason', 'El coche patrulla de Mercer. Hay un donut a medio comer en el salpicadero.'); },
+  async phone2(g) { await g.say('jason', 'Otra cabina. Alguien ha escrito un número en la pared: 555-0333. Mejor no.'); },
   // ---- videoclub ----
   async returnbox(g) {
     if (g.q.active('cintas') && !g.st.flags.tapesTaken) {

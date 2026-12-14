@@ -65,8 +65,8 @@ export class Game {
   // ------------------------------------------------------------ escenas
   loadScene(id, x, y, dir) {
     this.scene = SCENES[id];
-    this.world.load(this.scene);
     for (const c of this.cars) c.destroy(); this.cars = [];
+    this.world.load(this.scene);
     if (!this.player.view.parent) this.R.worldObj.addChild(this.player.view);
     this.player.x = x; this.player.y = y; this.player.dir = dir || 'S'; this.player.setPose('idle');
     for (const n of this.npcs) { if (n.scene === id) n.snap(); else this.detachNPC(n); }
@@ -375,7 +375,7 @@ export class Game {
     const h = this.clock.hour, ha = this.clock.hourAbs;
     const env = this.env = environment(this.clock, this.weather, this.scene, this.st);
     env.power = this.st.power; env.lightsOn = this.st.lightsOn; env.tvOn = this.st.tvOn; env.time = this.R.time;
-    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22 };
+    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, alley: true, plaza: true };
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
     env.lightOverride = this.st.lightOverride;
     this.world.updateLights(env, dt);
@@ -395,7 +395,7 @@ export class Game {
       this.audio.setSong(song);
       this.audio.setTension(clamp(this.st.terror * 1.2, 0, 1));
       this.audio.setMuffle(this.scene.outdoor ? this.weather.rain * 0.35 : 0.15);
-      const carD = this.cars.reduce((m, cc) => Math.min(m, dist(cc.x + 1, cc.y, p.x, p.y)), 99);
+      const carD = this.cars.reduce((m, cc) => Math.min(m, dist(cc.x + 1.5, cc.y, p.x, p.y)), 99);
       this.audio.ambience({ outdoor: this.scene.outdoor, rain: this.weather.rain, storm: this.weather.storm, fog: this.weather.fog, day: env.dayF, lightsOn: this.st.lightsOn && this.st.power, static: this.st.tvOn ? 0.25 : 0, engine: carD < 10 ? (1 - carD / 10) * 0.12 : 0 }, dt);
       if (this.st.phoneRinging) { this.ringT -= dt; if (this.ringT <= 0) { this.ringT = 3; if (this.sceneId === 'street' || Math.random() < 0.5) this.audio.play('ring'); } }
     }
@@ -495,9 +495,9 @@ export class Game {
     this.carT -= dt;
     const hh = this.clock.hour;
     if (this.carT <= 0 && !this.st.blackout && this.cars.length < 2 && (hh > 6 || hh < 1)) {
-      this.carT = 10 + Math.random() * 18 + (hh > 21 || hh < 6 ? 20 : 0);
+      this.carT = 6 + Math.random() * 12 + (hh > 21 || hh < 6 ? 20 : 0);
       const lane = pick(SCENES.street.traffic.lanes);
-      if (!this.cars.some(c => c.dir === lane.dir)) this.cars.push(new Car(this, lane, pick(['#3a6ab0', '#b83a3a', '#e8e0c8', '#2f8a6a', '#6a3a8a', '#d8a020'])));
+      if (!this.cars.some(c => c.dir === lane.dir)) this.cars.push(new Car(this, lane, pick(['#3a6ab0', '#b83a3a', '#e8e0c8', '#2f8a6a', '#6a3a8a', '#d8a020', '#5a3a2a', '#9aa0a8']), pick(['sedan', 'sedan', 'wagon', 'pickup', 'van', 'hatch', 'muscle', 'taxi', 'police'])));
     }
     for (const c of this.cars) c.update(dt);
     this.cars = this.cars.filter(c => { if (c.dead) { c.destroy(); return false; } return true; });

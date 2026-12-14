@@ -63,7 +63,7 @@ export class World {
     const R = this.R, a = propArt(p);
     const [sx, sy] = toN(p.x, p.y);
     const isCar = p.kind === 'car';
-    const fw = isCar ? 2 : 1;
+    const fw = isCar ? 3 : 1;
     // orden de dibujo: el borde delantero de la huella (en vista lateral solo cuenta la profundidad)
     const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: LIGHT_RULE[p.kind] || null, alpha: 1 };
     const mkView = (tex, etex, key, crop) => {
@@ -136,7 +136,8 @@ export class World {
   updateFades(px, py) {
     for (const pr of this.props) {
       if (!pr.p.fade) continue;
-      const behind = py < pr.key && pr.key - py < 5 && Math.abs(px - pr.p.x - 0.5) < 1.4;
+      const reach = pr.p.kind === 'tree' ? 2.2 : 1.4;
+      const behind = py < pr.key && pr.key - py < (pr.p.kind === 'tree' ? 6 : 5) && Math.abs(px - pr.p.x - 0.5) < reach;
       pr.alpha = lerp(pr.alpha, behind ? 0.3 : 1, 0.2);
       for (const v of pr.views) v.alpha = pr.alpha;
     }
