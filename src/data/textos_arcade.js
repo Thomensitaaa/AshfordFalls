@@ -97,7 +97,8 @@ export const INTERACT_ARCADE_SOTANO = {
       await J(g, 'Una tapa de registro de hierro, en mitad del suelo. Abajo se oye agua. Correr agua. En plena sequía.');
       await J(g, 'Por el borde sale un aire húmedo que huele a lago. Como el sótano de casa. Exactamente igual.');
     }
-    await J(g, 'Intento levantarla con los dedos. Pesa una barbaridad y está trabada de óxido. Necesitaría una palanca. O alguien que sepa de estas cosas.');
+    await J(g, 'Intento levantarla con los dedos. Pesa una barbaridad y está trabada de óxido. Desde aquí arriba no hay manera.');
+    await J(g, 'Si este agujero da a la alcantarilla de la calle… el socavón de las obras también. Está justo ahí delante, en la calzada.');
   },
 };
 const pickT = a => a[Math.floor(Math.random() * a.length)];

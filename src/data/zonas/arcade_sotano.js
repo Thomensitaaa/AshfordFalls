@@ -29,7 +29,8 @@ export const ARCADE_SOTANO = {
   ambiente: { escaparate: false }, // bajo tierra: no entra luz de la calle por delante
   props: op,
   bounds: { x0: 0, y0: 0, x1: 14, y1: 8 },
-  doors: [{ id: 'arcSotSubir', x: 3.4, y: 0.6, r: 0.7, to: 'arcade', tx: 14.4, ty: 1.5, dir: 'S', label: 'Subir al arcade' }],
+  doors: [{ id: 'asRegistro', x: 8.5, y: 5.5, r: 0.8, to: 'colector', tx: 8.5, ty: 1.4, dir: 'S', manual: true, needFlag: 'registroAbierto', label: 'Tapa de registro', labelOpen: 'Bajar al colector' },
+    { id: 'arcSotSubir', x: 3.4, y: 0.6, r: 0.7, to: 'arcade', tx: 14.4, ty: 1.5, dir: 'S', label: 'Subir al arcade' }],
   edges: [],
   points: { entry: [3.4, 1.3] },
   // la bombilla está fundida: casi negro (solo la pantalla de la máquina vieja, la rejilla y la luz de arriba)
@@ -57,7 +58,6 @@ export const ARCADE_SOTANO = {
     { id: 'asPremios', x: 12.9, y: 2.9, r: 0.9, label: 'Cajas de premios' },
     { id: 'asBombilla', x: 6.5, y: 3.5, r: 0.8, label: 'Bombilla' },
     { id: 'asPinball', x: 1.0, y: 5.9, r: 1.1, label: 'Pinball viejo' },
-    { id: 'asRegistro', x: 8.5, y: 5.5, r: 0.9, label: 'Tapa de registro' },
   ],
   music: { day: 'casaNoche', night: 'casaNoche' },
 };

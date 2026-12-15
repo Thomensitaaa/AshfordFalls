@@ -22,6 +22,8 @@ add('mailbox', 70, 6); add('newsbox', 47, 6); add('bench', 55, 6); add('trash', 
 add('phone', 50, 12, { id: 'phone2' }); add('hydrant', 61, 12); add('trash', 46, 12); [43, 59, 70].forEach(x => add('bench', x, 14)); add('planter', 66, 15);
 add('planter', 18, 15);
 for (let x = 0; x < 80; x++) add('hedge', x, 17);
+// socavón de las obras en la calzada, frente al arcade: tablones y vallas (baja al colector)
+add('socavon', 37, 9, { fw: 2 }); add('barrier', 36, 8); add('barrier', 39, 8); add('barrier', 36, 10, { block: false }); add('barrier', 39, 10, { block: false });
 for (let y = 7; y <= 11; y++) add('barrier', 79, y);   // el lado oeste enlaza con la Calle Mayor oeste
 [12, 13, 14, 15, 16].forEach(y => add('hedge', 79, y));   // la acera norte (y 4–6) sigue hacia la Calle Mayor este (el Arco)
 add('car', 3, 7, { color: '#3a6ab0', model: 'sedan' }); add('car', 16, 7, { color: '#e2d6b8', model: 'wagon', id: 'raycar' });
@@ -72,6 +74,7 @@ export const STREET = {
   props: streetProps,
   bounds: { x0: 1, y0: 4, x1: 79, y1: 17 },
   doors: [
+    { id: 'socavon', x: 38.0, y: 9.6, r: 1.0, to: 'colector', tx: 27.1, ty: 1.5, dir: 'S', manual: true, label: 'Bajar por el socavón' },
     { id: 'videoDoor', x: 14.5, y: 4.3, r: 0.6, to: 'video', tx: 6.5, ty: 8.9, dir: 'N', label: 'Entrar en Rewind Video' },
     // interiores de cine, cómics y correos: shop = horario (env.open); si está cerrado, INTERACT[id] dice la frase
     { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, to: 'cinema', tx: 5.5, ty: 8.9, dir: 'N', label: 'Entrar en el Cine Rialto', shop: 'cinema' },

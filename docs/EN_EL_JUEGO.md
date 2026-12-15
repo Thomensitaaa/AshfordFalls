@@ -126,7 +126,21 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - **Qué hay**: recreativas muertas, una COMET RUN viejísima **desenchufada y encendida** con «RV.» en pantalla (sube el miedo; flag `cometRunSotano`), cajas de fichas, la caja precintada «LOU — NO!», premios viejos, un pinball «OLD» y una rejilla a la acera.
   - **Calendario de 1979** parado en agosto, con el **martes 14** en rojo (El Túnel de Fairhaven; flag `calendario1979`).
   - **Cuadro eléctrico** con la nota de Lou: «NO TOCAR EL 7». El fusible 7 alimenta algo que se mete en la pared hacia la calle (flag `fusible7`; para la mecánica de electricidad).
-  - **Tapa de registro** hacia el colector de la Calle Mayor: trabada de óxido, hace falta una palanca o alguien que sepa (flag `registroArcade`). El colector todavía no está.
+  - **Tapa de registro** hacia el colector de la Calle Mayor: trabada de óxido, desde arriba no se mueve (flag `registroArcade`). Desde el colector se abre empujando (flag `registroAbierto`), y después se puede bajar y subir por ella.
+
+### Socavón de las obras y colector de la Calle Mayor
+- **Socavón**: en la calzada de la Calle Mayor centro, frente al arcade (x 37–38). Agujero tapado a medias con tablones, la escalera de los obreros asomando y cuatro vallas. Se baja con E (no se cae uno al pasar).
+- **Colector** (escena `colector`, 30 × 5): alcantarilla pluvial de ladrillo. A oscuras: solo entra luz por el socavón (de día y con las farolas). Música propia (`colector`). Sin criaturas por ahora.
+- **De oeste a este**:
+  - **Rejilla con candado** nuevo del condado: corta el paso hacia la Plaza. Ahí iría el garaje de la comisaría (MAPA).
+  - **Tubo de desagüe** por el que solo cabe Kevin (flag `tuboKevin`).
+  - **Pates de hierro** a la tapa del sótano del arcade, y a su lado los mismos **palotes de tiza** que en el sótano (flag `palotesColector`).
+  - **Placa «STORM 1954»**.
+  - **La grieta**: detrás del ladrillo se ve la piedra del **Conducto Bajo de 1934**, con un **círculo cruzado por tres rayas** tallado, frío y mojado, y aire que huele a lago (sube el miedo; flag `grieta1934`). *(Símbolo provisional.)*
+  - **La reguera**: un hilo de agua en plena sequía.
+  - **«Escuchar»**: a lo lejos suena una musiquita de programa infantil que se corta de golpe (sube el miedo; flag `ecoColector`).
+  - **Escombros** del socavón y la escalera de los obreros, que sube a la calle.
+- **Pendiente**: los Rezagados del subsuelo (MAPA: «todo depende de la linterna»), el resto de la red (Colector de Elm, Cámara de las válvulas…) y lo que hay detrás de la rejilla.
 
 ### Dot's Diner (interior)
 - Se entra por la puerta del diner (abierto hasta las 23 h). **Dot atiende detrás de la barra**; con ella están **Earl** (cocinero, en la plancha) y **Vern** (camionero de paso, en la barra hasta las 21 h).

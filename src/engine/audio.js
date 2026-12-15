@@ -19,6 +19,7 @@ const SONGS = {
   casaNoche: { bpm: 60, chords: [[45, 'min7'], [41, 'maj7'], [48, 'maj7'], [44, 'dim']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.9, arpVol: 0.18 },
   arcadeIn: { bpm: 132, chords: [[45, 'min'], [53, 'maj'], [48, 'maj'], [55, 'maj']], drums: 'synthwave', arp: 'up', bass: 'eighths', pad: 0.4, arpVol: 0.5 },
   ferreteria: { bpm: 88, chords: [[43, 'maj'], [48, 'maj'], [50, 'maj'], [43, 'maj']], drums: 'lofi', arp: 'sparse', bass: 'groove', pad: 0.6, arpVol: 0.3 },
+  colector: { bpm: 52, chords: [[38, 'min'], [37, 'dim'], [38, 'min'], [41, 'sus']], drums: 'none', arp: 'none', bass: 'drone', pad: 0.7, arpVol: 0 },
   diner: { bpm: 96, chords: [[48, 'maj'], [57, 'min'], [53, 'maj'], [55, 'maj']], drums: 'light', arp: 'updown', bass: 'groove', pad: 0.5, arpVol: 0.3 },
   silence: null,
 };

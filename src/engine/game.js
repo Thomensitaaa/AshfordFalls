@@ -452,7 +452,7 @@ export class Game {
     } else if (p.pose !== 'sit') p.setPose('idle');
     // puertas y salida automáticas
     const sc = this.scene;
-    if (sc.doors) for (const d of sc.doors) if (dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) {
+    if (sc.doors) for (const d of sc.doors) if (!d.manual && dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { // d.manual: solo con E (tapas en el suelo)
       if (!this.doorOpen(d)) { if (!(this.R.time < this._doorNag)) { this._doorNag = this.R.time + 6; this.doInteract({ it: d }); } continue; }
       this.goScene(d.to, d.tx, d.ty, d.dir); return;
     }
@@ -470,7 +470,7 @@ export class Game {
     if (T && this.actCD <= 0 && I.consume('act')) this.doInteract(T);
   }
   // Puertas con horario (d.shop) o con llave (d.need): si no se puede entrar, se lanza INTERACT[d.id]
-  doorOpen(d) { return (!d.need || this.has(d.need)) && (!d.shop || !!(this.env.open && this.env.open[d.shop])); } // d.need: hace falta una llave
+  doorOpen(d) { return (!d.need || this.has(d.need)) && (!d.needFlag || !!this.st.flags[d.needFlag]) && (!d.shop || !!(this.env.open && this.env.open[d.shop])); } // d.need: hace falta una llave
   findTarget() {
     const p = this.player, f = DIR_VEC[p.dir], sc = this.scene;
     let best = null, bs = 1e9;
@@ -484,7 +484,7 @@ export class Game {
     };
     for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, n.def.talkR || 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
     for (const it of sc.interact) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it });
-    if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.label, door: d, pri: -0.2 });
+    if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.labelOpen && this.doorOpen(d) ? d.labelOpen : d.label, door: d, pri: -0.2 });
     for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y - 0.5 && p.x > X.x0 && p.x < X.x1) best = { label: X.label, exit: X };
     return best;
   }
