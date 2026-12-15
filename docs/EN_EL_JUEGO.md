@@ -158,6 +158,21 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - Si compras la linterna, Gus pregunta para qué quiere un crío una linterna (flag `gusLinterna`): «lo que compras puede darles información» (JUGABLES).
 - **Falta**: usar los objetos (linterna con pilas, comida que baja el miedo). No hay todavía sistema de miedo ni de linterna.
 
+## 2c. Linterna y miedo
+
+- **Linterna**: tecla **F** (también **L**, o el gatillo izquierdo del mando) la enciende y apaga. Sirve la «Linterna roja» de Gus ($3,50) o la del sótano de casa.
+  - Cono de luz de unas 7 casillas hacia donde mira Jason, con un halo pequeño alrededor.
+  - Las pilas duran unos 5 minutos de juego real encendida. Por debajo del 15 % parpadea; al 0 % se apaga sola.
+  - Las **pilas** (Gus, $0,75 el paquete) se usan desde el inventario y la dejan al 100 %.
+  - En el HUD, bajo la hora: «MIEDO [barra] 🔦 NN%».
+- **Miedo** (0–100 %), según REGLAS «Medidor de miedo»:
+  - Sube a oscuras (mucho más despacio con la linterna encendida) y con el terror de las escenas.
+  - Baja con luz, y deprisa en las salas seguras con luz: videoclub, Dot's Diner y la casa de Jason.
+  - Comer lo baja: café −25 %, tarta −40 %, batido −40 %, palomitas −30 %.
+  - Con miedo alto: más grano y viñeta, música más tensa, Jason corre más despacio, y por encima del 85 % se le puede caer (apagar) la linterna.
+- **Inventario**: los objetos se pueden usar (W/S para elegir, E o clic para usar): linternas, pilas, comida, velas y cinta.
+- **Falta de REGLAS**: alucinaciones y controles torpes con miedo alto; que los aliados y la música bajen el miedo.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

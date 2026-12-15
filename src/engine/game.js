@@ -1,6 +1,7 @@
 // ===== Juego: bucle principal, estado, interacción, historia y guardado =====
 import { Renderer } from './render.js';
 import { MONEY_START, fmt } from '../data/tiendas.js';
+import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './linterna.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -117,6 +118,11 @@ export class Game {
   has(id) { return this.inv.items.includes(id); }
   give(id, silent) { if (!this.has(id)) this.inv.items.push(id); if (!silent) { this.audio.play('pickup'); this.ui.toast('Objeto: ' + STORY.ITEMS[id].name); } }
   take(id) { this.inv.items = this.inv.items.filter(i => i !== id); if (this.inv.qty) delete this.inv.qty[id]; }
+  // usar un objeto desde el inventario (data: engine/linterna.js)
+  async useItem(id) {
+    const t = usarObjeto(this, id); this.ui.toggleInv(false);
+    if (t && this.mode === 'play') { this.locked = true; await this.say('jason', t); this.locked = false; }
+  }
   // dinero (céntimos, en st para que se guarde) y objetos acumulables (data/tiendas.js)
   get money() { return this.st.money ?? MONEY_START; }
   addMoney(c, why) { this.st.money = this.money + c; this.audio.play('coin'); this.ui.toast(`+${fmt(c)}${why ? ' · ' + why : ''}`); }
@@ -376,6 +382,7 @@ export class Game {
       else if (I.consume('inv')) { this.ui.toggleInv(true); this.audio.play('select'); }
       if (I.consume('zoomIn')) { this.userZoom = Math.min(6, (this.userZoom || this.zoomDefault()) + 1); }
       if (I.consume('zoomOut')) { this.userZoom = Math.max(1, (this.userZoom || this.zoomDefault()) - 1); }
+      if (I.consume('light') && !this.locked) toggleLinterna(this);
       if (!this.locked) this.controlPlayer(dt);
     }
     if (this.mode === 'title' && this.ui.menuOpen) this.audio.ready && this.audio.setSong('title');
@@ -403,7 +410,8 @@ export class Game {
     this.world.updateLights(env, dt);
     this.world.updateFades(p.x, p.y);
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
-    env.terror = this.st.terror;
+    updateLinterna(this, dt);
+    env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta
     p.visible = this.mode !== 'title'; p.animate(dt); p.refresh();
     // cámara
     const c = this.R.cam; c.z = this.userZoom || this.zoomDefault();
@@ -415,14 +423,14 @@ export class Game {
       let song = this.mode === 'title' ? 'title' : this.st.terrorMusic ? 'terror' : this.sceneId === 'video' ? (this.st.rayGone ? 'streetNight' : 'video') : !this.scene.outdoor && this.scene.music ? this.scene.music[env.night > 0.55 ? 'night' : 'day'] : env.night > 0.55 ? 'streetNight' : 'streetDay';
       if (this.st.flags.dayOver && this.mode === 'play' && !this.st.free) song = 'silence';
       this.audio.setSong(song);
-      this.audio.setTension(clamp(this.st.terror * 1.2, 0, 1));
+      this.audio.setTension(clamp(Math.max(this.st.terror, (this.st.miedo || 0) * 0.7) * 1.2, 0, 1));
       this.audio.setMuffle(this.scene.outdoor ? this.weather.rain * 0.35 : 0.15);
       const carD = this.cars.reduce((m, cc) => Math.min(m, dist(cc.x + 1.5, cc.y, p.x, p.y)), 99);
       this.audio.ambience({ outdoor: this.scene.outdoor, rain: this.weather.rain, storm: this.weather.storm, fog: this.weather.fog, day: env.dayF, lightsOn: this.st.lightsOn && this.st.power, static: this.st.tvOn ? 0.25 : 0, engine: carD < 10 ? (1 - carD / 10) * 0.12 : 0 }, dt);
       if (this.st.phoneRinging) { this.ringT -= dt; if (this.ringT <= 0) { this.ringT = 3; if (this.sceneId === 'street' || Math.random() < 0.5) this.audio.play('ring'); } }
     }
     // HUD
-    this.ui.setClock(this.clock.dateLabel, this.clock.label, this.scene.outdoor ? this.weather.label : 'Interior · ' + this.scene.name, fmt(this.money));
+    this.ui.setClock(this.clock.dateLabel, this.clock.label, this.scene.outdoor ? this.weather.label : 'Interior · ' + this.scene.name, fmt(this.money), this.st.miedo || 0, this.st.flashOn ? this.st.bat ?? 0.6 : null);
     this.updateQuestHud();
     this.ui.updateBubbles(dt);
     if (!this.ui.dlgOpen) I.endFrame();
@@ -434,7 +442,7 @@ export class Game {
       p.sitting = false;
       const [dx, dy] = tileDirFromInput(ix, iy), mag = Math.min(1, Math.hypot(ix, iy));
       const run = I.down('run');
-      const sp = (run ? 4.3 : 2.5) * mag;
+      const sp = (run ? velCorrer(this) : 2.5) * mag; // con miedo alto corre peor
       const ox = p.x, oy = p.y;
       W.move(p, dx * sp * dt, dy * sp * dt);
       // empuje suave con NPC
