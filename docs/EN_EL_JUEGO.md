@@ -131,6 +131,15 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - En el perchero, un **chubasquero amarillo de niña, empapado**, aunque no ha llovido.
 - La «sala segura» del diner (baúl, REGLAS) todavía no está programada.
 
+### Ferretería de Gus (interior)
+- Se entra por la puerta de la ferretería (abierto hasta las 19 h). **Gus sigue en la acera**, ahora a la izquierda de la puerta para no taparla; dentro hay un **timbre** y, si lo tocas, Gus contesta desde fuera.
+- Rótulo «GUS HARDWARE — SINCE 1958», estanterías (pilas, velas, linternas, pintura, tornillos, cuerda), góndolas, mostrador con caja, timbre, **máquina de copiar llaves** y radio, barriles de clavos, cortacésped y botas de agua.
+- **Linternas «SOLD OUT»**, «pedir 60 más antes del sábado» (flag `linternasGus`); 200 velas; «REFUERCE SU PUERTA»; las **dos últimas botas de agua**, con el embalse seco. Gus vende lo que hará falta (BIBLIA).
+- **Libro de pedidos**: «cadena de 10 m y candado de seguridad, pagado en efectivo, sin nombre», recogido el martes (flag `pedidoCadena`). ¿La cadena de la emisora o la de Fairhaven? *(por definir)*
+- **Tablero de llaves** con un **gancho vacío «C9»** con el 9 rojo del Canal 9, y la máquina de copiar todavía caliente (flag `ganchoC9`). Apunta a la llave del Canal 9 (MAPA) *(por definir)*.
+- **Calendario**: el sábado 5 rodeado y un **cometa** dibujado como el broche de la foto del diner.
+- Falta el sistema de compra (dinero y tienda, JUGABLES).
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
@@ -203,6 +212,9 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Foto de 1962 con el **broche del cometa** | Dot's Diner | Quién es Vigilante (Dot, Gus…) |
 | Reservado «RSV» con siete tazas | Dot's Diner | Los Vigilantes *(por definir)* |
 | Chubasquero amarillo empapado | Dot's Diner | *(por definir)* |
+| Linternas agotadas, 200 velas, últimas botas de agua | Ferretería | Gus sabe lo que viene |
+| Cadena y candado pagados «sin nombre» | Ferretería | Los Vigilantes *(por definir)* |
+| Gancho vacío «C9» y copia de llave reciente | Ferretería | La llave del Canal 9 |
 
 ## 5. Horarios
 
@@ -213,7 +225,7 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Oficina del Sheriff | siempre |
 | Escuela (edificio) / gimnasio | 7-17 h / 7-21 h |
 | Museo | 10-18 h |
-| Galaxy Arcade / Dot's Diner | hasta las 22 h / hasta las 23 h |
+| Galaxy Arcade / Dot's Diner / Ferretería | hasta las 22 h / hasta las 23 h / hasta las 19 h |
 | ACE TV & Radio / Pawn & Loan / The Spillway | 9-18 h / 10-19 h / 16-24 h |
 
 ## 6. Diferencias con MAPA que hay que decidir

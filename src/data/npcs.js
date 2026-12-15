@@ -32,7 +32,7 @@ export const NPCS = [
     schedule: [{ from: 16, to: 18.6, act: 'sit', at: 'benchP2', dir: 'S' }, { from: 18.6, to: 19.2, act: 'leave', edge: 'edgeL2' }, { from: 19.2, to: 99, act: 'absent' }] },
   { id: 'gus', sheet: 'gus', name: 'Gus', home: 'hwDoor', rain: 'shelter', speed: 1.1,
     spec: { skin: '#c88a60', hair: '#8a8a8a', hairStyle: 'bald', top: '#a83a2a', outer: 'apron', bottom: '#4a4a3a', shoes: '#3a2a1a', acc: ['beard'], beard: '#9a9a9a', portraitBg: '#2f2a1a' },
-    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusSpot', dir: 'SW', wanderR: 1.4 }, { from: 19, to: 19.4, act: 'inside', door: 'hwDoor' }, { from: 19.4, to: 19.8, act: 'leave', edge: 'edgeL1' }, { from: 19.8, to: 99, act: 'absent' }] },
+    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusSpot', dir: 'SE', wanderR: 0.5 }, { from: 19, to: 19.4, act: 'inside', door: 'hwDoor' }, { from: 19.4, to: 19.8, act: 'leave', edge: 'edgeL1' }, { from: 19.8, to: 99, act: 'absent' }] },
   { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },

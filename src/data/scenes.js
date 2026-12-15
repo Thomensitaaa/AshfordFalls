@@ -76,6 +76,7 @@ export const STREET = {
     // interiores de cine, cómics y correos: shop = horario (env.open); si está cerrado, INTERACT[id] dice la frase
     { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, to: 'cinema', tx: 5.5, ty: 8.9, dir: 'N', label: 'Entrar en el Cine Rialto', shop: 'cinema' },
     { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, to: 'comics', tx: 7.0, ty: 7.9, dir: 'N', label: 'Entrar en Kapow Comics', shop: 'comics' },
+    { id: 'hwDoor', x: 5.5, y: 4.3, r: 0.6, to: 'ferreteria', tx: 7.0, ty: 6.9, dir: 'N', label: 'Entrar en la ferretería', shop: 'hardware' },
     { id: 'dinerDoor', x: 23.5, y: 4.3, r: 0.6, to: 'diner', tx: 7.0, ty: 6.9, dir: 'N', label: "Entrar en Dot's Diner", shop: 'diner' },
     { id: 'arcadeDoor', x: 32.5, y: 4.3, r: 0.6, to: 'arcade', tx: 8.0, ty: 7.9, dir: 'N', label: 'Entrar en el Galaxy Arcade', shop: 'arcade' },
     { id: 'postDoor', x: 69.5, y: 4.3, r: 0.6, to: 'post', tx: 7.5, ty: 7.9, dir: 'N', label: 'Entrar en Correos', shop: 'post' },
@@ -87,7 +88,7 @@ export const STREET = {
     sweep1: [44.5, 12.7], sweep2: [52.5, 13.2], sweep3: [60.5, 12.8], sweep4: [47.5, 5.7], kids1: [62.6, 5.5], kids2: [65.4, 5.3], kids3: [64, 6.3],
     benchP1: [10.5, 14.66], benchP2: [16.5, 14.66], benchP3: [26.5, 14.66], benchS: [17.5, 6.66],
     tableA: [21.15, 5.62], tableB: [25.85, 5.62],
-    gusSpot: [5.4, 4.9], dot1: [22.2, 4.6], dot2: [24.4, 4.6], dot3: [23.5, 6.3], dot4: [20.2, 6.2],
+    gusSpot: [4.1, 4.85], dot1: [22.2, 4.6], dot2: [24.4, 4.6], dot3: [23.5, 6.3], dot4: [20.2, 6.2],
     arcade1: [31.3, 5.4], arcade2: [33.6, 5.1], arcade3: [30.4, 6.4], whit: [15.45, 12.55],
     start: [3.5, 5.4],
   },
