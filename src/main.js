@@ -16,7 +16,7 @@ import { NPC_SHEETS } from './data/npcs.js';
 export const SHEETS = {};
 const loadImg = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error('No se ha podido cargar ' + src)); i.src = src; });
 async function loadSheets() {
-  await Promise.all(['jason', 'kevin', 'carla'].map(async n => { SHEETS[n] = { img: await loadImg(SHEET_URL(n)), portrait: await loadImg(PORTRAIT_URL(n)).catch(() => null) }; }));
+  await Promise.all(['jason', 'kevin', 'carla', 'danny'].map(async n => { SHEETS[n] = { img: await loadImg(SHEET_URL(n)), portrait: await loadImg(PORTRAIT_URL(n)).catch(() => null) }; }));
   // NPC del modelo 2 (generados desde la base de Jason): sin retrato dibujado, se recorta la cabeza
   await Promise.all(NPC_SHEETS.map(async n => { if (!SHEETS[n]) SHEETS[n] = { img: await loadImg(NPC_SHEET_URL(n)), portrait: null }; }));
 }

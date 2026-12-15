@@ -32,7 +32,7 @@
 | Personaje | Edad | Papel | Lo que aporta |
 |---|---|---|---|
 | **Kevin** | 13 | Chaval del arcade, obsesionado con R.V. Su hermano pequeño es el próximo nombrado | Escalar y colarse por ventanas y conductos |
-| **Danny** | 13 | Su mejor amigo, gafas, miedoso. Su abuelo trabajó en la presa de 1934 | Inventor: combina y repara objetos |
+| **Danny** | 13 | Su mejor amigo, rubio con corte tazón y ojos verdes, miedoso. Su abuelo trabajó en la presa de 1934 | Inventor: combina y repara objetos |
 | **Carla** | 16 | Chica del walkman. Su tía es Lisa Marsh, una de las niñas de Fairhaven | Enciclopedia: lee documentos y descifra pistas |
 | **Sr. Whitaker** | ~60 | Ex técnico del Canal 9 | Mentor; sabe cómo funciona la señal y la antena |
 | **Agente Hank Mercer** | ~40 | Policía escéptico. **Muere al final del Cap. 2** a manos de un Rezagado | Al principio estorba; luego aporta acceso, coche y autoridad |
