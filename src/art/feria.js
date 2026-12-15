@@ -110,7 +110,11 @@ export const FERIA_GAPS = {
   feriaBosque(B, W, H, x, ex) {
     const r = rng(B.seed || 7), hz = H - 6;
     // bosque lejano: relleno oscuro que enlaza con el fondo del motor (los pinos de delante lo recortan)
-    rect(x, 0, 0, W, hz - 28, '#172628');
+    rect(x, 0, hz - 70, W, 42, '#172628');
+    for (let i = -8; i < W + 8; i += 3 + Math.floor(r() * 3)) {
+      const h = 50 + r() * 60;
+      for (let j = 0; j < h; j++) { const hw = Math.round((j / h) * 9) + 1; rect(x, i - hw, hz - 28 - h + j, hw * 2, 1, j % 7 ? '#172628' : '#132022'); }
+    }
     if (B.noria) {
       // noria de Fairhaven, parada, recortada contra el cielo
       const cx = Math.round(W * 0.6), cy = hz - 74, R = 30;

@@ -173,8 +173,8 @@ export class World {
   updateFades(px, py) {
     for (const pr of this.props) {
       if (!pr.p.fade) continue;
-      const reach = pr.p.kind === 'tree' ? 2.2 : 1.4;
-      const behind = py < pr.key && pr.key - py < (pr.p.kind === 'tree' ? 6 : 5) && Math.abs(px - pr.p.x - 0.5) < reach;
+      const reach = pr.p.fadeReach ?? (pr.p.kind === 'tree' ? 2.2 : 1.4), cx = pr.p.x + (pr.p.fadeCx ?? 0.5);   // fadeReach/fadeCx/fadeDepth: props anchos (el Arco)
+      const behind = py < pr.key && pr.key - py < (pr.p.fadeDepth ?? (pr.p.kind === 'tree' ? 6 : 5)) && Math.abs(px - cx) < reach;
       pr.alpha = lerp(pr.alpha, behind ? (pr.p.fadeTo ?? 0.3) : 1, 0.2); // fadeTo: cuánto se transparenta (las paredes de casa de muñecas, casi del todo)
       for (const v of pr.views) v.alpha = pr.alpha;
     }

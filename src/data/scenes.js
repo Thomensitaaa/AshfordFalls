@@ -23,7 +23,7 @@ add('phone', 50, 12, { id: 'phone2' }); add('hydrant', 61, 12); add('trash', 46,
 add('planter', 18, 15);
 for (let x = 0; x < 80; x++) add('hedge', x, 17);
 for (let y = 7; y <= 11; y++) add('barrier', 79, y);   // el lado oeste enlaza con la Calle Mayor oeste
-[12, 13, 14, 15, 16].forEach(y => add('hedge', 79, y));   // la acera norte (y 4–6) sigue hacia el museo y la explanada
+[12, 13, 14, 15, 16].forEach(y => add('hedge', 79, y));   // la acera norte (y 4–6) sigue hacia la Calle Mayor este (el Arco)
 add('car', 3, 7, { color: '#3a6ab0', model: 'sedan' }); add('car', 16, 7, { color: '#e2d6b8', model: 'wagon', id: 'raycar' });
 add('car', 29, 7, { color: '#b83a3a', model: 'hatch' }); add('car', 8, 11, { color: '#2f8a6a', model: 'pickup' }); add('car', 33, 11, { color: '#d8d0c0', model: 'sedan' });
 add('car', 45, 7, { color: '#1c1f2a', model: 'police', id: 'copcar' }); add('car', 53, 7, { color: '#7a3a2a', model: 'muscle' }); add('car', 69, 7, { color: '#e8e0c8', model: 'van' });
@@ -139,7 +139,7 @@ export const STREET = {
   ],
   music: { day: 'streetDay', night: 'streetNight' },
 };
-STREET.sideExits = { left: { to: 'mayorOeste', tx: 78.4, ty: 5.6, dir: 'W' }, right: { to: 'feria', tx: 1.6, ty: 5.4, dir: 'E' } };
+STREET.sideExits = { left: { to: 'mayorOeste', tx: 78.4, ty: 5.6, dir: 'W' }, right: { to: 'mayorEste', tx: 1.6, ty: 5.4, dir: 'E' } };
 
 // ------------------------------------------------------------------ VIDEOCLUB "REWIND VIDEO"
 const vp = [];

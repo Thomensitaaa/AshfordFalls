@@ -11,12 +11,13 @@ import { PLAZA_INT_PAINTERS, sueloPlazaInt } from './plaza_int.js';
 import { JUZGADO_PAINTERS, sueloJuzgado } from './juzgado.js';
 import { ESCUELA_INT_PAINTERS, sueloEscInt } from './escuela_int.js';
 import { MUSEO_PAINTERS, sueloMuseo } from './museo.js';
+import { ARCO_GAPS, ARCO_PAINTERS } from './arco.js';
 import { FERIA_FACADES, FERIA_ROOF, FERIA_GAPS, FERIA_PAINTERS, sueloFeria } from './feria.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
 import { ESCUELA_PAINTERS, ESCUELA_FACADES, ESCUELA_ROOF, ESCUELA_GAPS, sueloEscuela } from './escuela.js';
 import { TRASERAS_PAINTERS, TRASERAS_FACADES, TRASERAS_GAPS, sueloTraseras } from './traseras.js';
-const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES, ...TRASERAS_FACADES, ...FERIA_FACADES }, GAPS = { ...ESCUELA_GAPS, ...TRASERAS_GAPS, ...FERIA_GAPS }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF, ...FERIA_ROOF }; // fachadas y tejados a medida
+const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES, ...TRASERAS_FACADES, ...FERIA_FACADES }, GAPS = { ...ESCUELA_GAPS, ...TRASERAS_GAPS, ...FERIA_GAPS, ...ARCO_GAPS }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF, ...FERIA_ROOF }; // fachadas y tejados a medida
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -528,8 +529,8 @@ Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.
 Object.assign(PAINTERS, PLAZA_INT_PAINTERS); // biblioteca y comisaría (art/plaza_int.js)
 Object.assign(PAINTERS, JUZGADO_PAINTERS); // juzgado (art/juzgado.js)
 Object.assign(PAINTERS, ESCUELA_INT_PAINTERS); // pasillo, aula 4 y gimnasio (art/escuela_int.js)
-Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS); // explanada de la Feria (art/feria.js)
-const SIZES = { fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78] };
+Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS, ARCO_PAINTERS); // explanada de la Feria (art/feria.js)
+const SIZES = { fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78], arcoFrente: [224, 200, 16, 186] };
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);

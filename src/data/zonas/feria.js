@@ -1,5 +1,5 @@
 // ===== Museo de Ashford Falls y explanada de la Feria del Cometa =====
-// Al este de la Calle Mayor (se llega andando por la acera norte, pasado el arco de la plaza).
+// Al final de la Calle Mayor este, pasado el Arco (se llega andando por la acera norte).
 // Al fondo, el museo (1910) con pórtico de columnas y la cúpula del observatorio; a los lados, pinos y,
 // a lo lejos por el este, la noria parada del parque Fairhaven. En la explanada se monta la Feria del Cometa
 // (sábado 5 de abril): el jueves está a medio montar, con casetas sin terminar, el escenario y los telescopios.
@@ -69,7 +69,7 @@ export const FERIA = {
   ],
   props,
   bounds: { x0: 1, y0: 4, x1: 59, y1: 17 },
-  sideExits: { left: { to: 'street', tx: 78.2, ty: 5.2, dir: 'W' } },
+  sideExits: { left: { to: 'mayorEste', tx: 48.4, ty: 5.2, dir: 'W' } },
   points: {
     museoDoor: [29.5, 4.35], fromStreet: [1.6, 5.4], start: [1.6, 5.4],
     edgeL1: [1.2, 5.4],
