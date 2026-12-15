@@ -68,7 +68,7 @@ export const INTERACT_OESTE = {
   async thriftDoor(g) { await g.say('jason', open(g, 18) ? 'Twice Nice, ropa de segunda mano. Huele a abuela y a naftalina. Hay una chaqueta de cuero que juraría que es de mi profesor de gimnasia.' : 'Cerrado. Un maniquí sin cabeza me vigila desde el escaparate.'); },
   async laundryDoor(g) { await g.say('jason', open(g, 21) ? 'La lavandería. Hace un calor de sauna y suena como una nave espacial a punto de despegar.' : 'Cerrado. Pero la lavadora tres sigue girando. Sola. Claro.'); },
   async laundryWin(g) { await g.say('jason', 'Las lavadoras giran como ojos hipnóticos. Un calcetín rojo da vueltas solo en la número tres. Parece que me saluda.'); },
-  async alleyOeste(g) { await g.say('jason', 'Un callejón entre la lavandería y el súper. Sale vapor de una rejilla y huele a suavizante. El callejón más limpio del pueblo.'); },
+  async alleyOeste(g) { await g.goScene('callejon', 8, 9.8, 'N'); }, // callejón entre la lavandería y el súper
   async carts(g) { await g.say('jason', 'Carritos encajados como un tren. Uno tiene la rueda que hace "clac-clac-clac". Es el que siempre me toca.'); },
   async marketDoor(g) { await g.say('jason', open(g, 22) ? 'Pioneer Foods. Hilo musical, luces que zumban y una pirámide de latas de sopa que nadie se atreve a tocar.' : 'Cerrado. Dentro, una pirámide de latas en la penumbra. Da más miedo que de día.'); },
   async marketWin(g) { await g.say('jason', 'Ofertas: "2X1 EN SOPA", "HUEVOS 89C", "CARNE MISTERIOSA". Bueno, la última pone "MEAT", pero yo sé leer entre líneas.'); },

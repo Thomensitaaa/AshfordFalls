@@ -4,6 +4,7 @@ import { rng, pick } from '../util.js';
 import { NPCS_OESTE } from './npcs_oeste.js';
 import { NPCS_PLAZA } from './npcs_plaza.js';
 import { NPCS_ESCUELA } from './npcs_escuela.js';
+import { NPCS_TRASERAS } from './npcs_traseras.js';
 import { NPCS_ELM } from './npcs_elm.js';
 import { NPCS_INTERIORES } from './npcs_interiores.js';
 
@@ -76,6 +77,7 @@ export const PEDS = [
 NPCS.push(...NPCS_OESTE);
 NPCS.push(...NPCS_PLAZA); // Plaza del Condado
 NPCS.push(...NPCS_ESCUELA); // Escuela
+NPCS.push(...NPCS_TRASERAS); // callejón
 NPCS.push(...NPCS_ELM);
 export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 

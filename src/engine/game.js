@@ -437,7 +437,7 @@ export class Game {
       if (!this.doorOpen(d)) { if (!(this.R.time < this._doorNag)) { this._doorNag = this.R.time + 6; this.doInteract({ it: d }); } continue; }
       this.goScene(d.to, d.tx, d.ty, d.dir); return;
     }
-    if (sc.exit && p.y > sc.exit.y && p.x > sc.exit.x0 && p.x < sc.exit.x1 && iy > 0.4) { this.goScene(sc.exit.to, sc.exit.tx, sc.exit.ty, sc.exit.dir); return; }
+    for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y && p.x > X.x0 && p.x < X.x1 && iy > 0.4) { this.goScene(X.to, X.tx, X.ty, X.dir); return; } // salidas por abajo (sc.exits: varias)
     // salir andando por un lateral hacia la calle de al lado
     if (sc.sideExits) {
       const L = sc.sideExits.left, Rr = sc.sideExits.right;
@@ -465,7 +465,7 @@ export class Game {
     for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
     for (const it of sc.interact) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it });
     if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.label, door: d, pri: -0.2 });
-    if (sc.exit && p.y > sc.exit.y - 0.5 && p.x > sc.exit.x0 && p.x < sc.exit.x1) best = { label: sc.exit.label, exit: sc.exit };
+    for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y - 0.5 && p.x > X.x0 && p.x < X.x1) best = { label: X.label, exit: X };
     return best;
   }
   async doInteract(T) {

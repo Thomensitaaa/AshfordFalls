@@ -44,7 +44,8 @@ const GAPS = [
 // ---------------------------------------------------------------- jardines: vallas, caminos y entradas
 const GATES = { 6: 1, 15: 1, 26: 1, 39: 1, 49: 1, 57: 1 };          // huecos de la valla ante cada puerta
 const DRIVE = x => x >= 34 && x <= 36;                              // entrada de coches de los Abernathy
-const PATH = x => GATES[x] === 1;
+const PASILLOS = [12, 22, 33, 45, 54];                            // pasillos entre casas hacia los patios (sin valla ni matas)
+const PATH = x => GATES[x] === 1 || PASILLOS.includes(x);
 const MAILS = { 7: { color: '#3a5a3a', num: '27' }, 16: { color: '#7a2a2a', num: '29' }, 25: { color: '#2a3a6a', num: '33', flag: true, id: 'jasonMail' },
   37: { color: '#5a4030', num: '35' }, 50: { color: '#2a2a2e', num: '37' }, 58: { color: '#6a6a6e', num: '39', flag: false } };
 const FENCE = x => x < 12 ? { k: 'picket', color: '#f2eee2' } : x < 21 ? { k: 'hedge' } : x < 33 ? { k: 'picket', color: '#f6f2e8' }
@@ -57,8 +58,9 @@ for (let x = 4; x < 60; x++) {
   else add('picket', x, 6, { color: F.color, end: PATH(x + 1) || DRIVE(x + 1) });
 }
 // separaciones entre parcelas (filas 4-5)
-[[12, 4], [13, 5], [22, 4], [22, 5], [33, 4], [45, 4], [45, 5], [54, 4]].forEach(([x, y], i) => add('shrub', x, y, { w: 8 + (i % 3), h: 8 + (i % 2) * 3, flower: i % 2 ? '#e8609a' : i % 3 ? '#f4f0f0' : null }));
-[[13, 4], [33, 5], [54, 5]].forEach(([x, y], i) => add('tree', x, y, { seed: 70 + i, blossom: i !== 1 }));
+// (la fila 4 de cada pasillo entre casas queda libre: por ahí se pasa a los patios de atrás)
+[[13, 5], [21, 5], [46, 5]].forEach(([x, y], i) => add('shrub', x, y, { w: 8 + (i % 3), h: 8 + (i % 2) * 3, flower: i % 2 ? '#e8609a' : i % 3 ? '#f4f0f0' : null }));
+[[13, 4], [32, 5], [55, 5]].forEach(([x, y], i) => add('tree', x, y, { seed: 70 + i, blossom: i !== 1 }));
 add('tree', 21, 4, { seed: 75, blossom: false });
 // el bosque cierra la calle por el oeste
 for (let y = 4; y <= 6; y++) add('fir', y === 5 ? 2 : 1, y, { h: 90 + y * 6, seed: 300 + y, dark: y !== 5 });
@@ -152,7 +154,8 @@ export const ELM = {
   // poco tráfico y coches despacio (calle residencial)
   traffic: { lanes: [{ y: 10.45, dir: 1 }, { y: 12.55, dir: -1 }], x0: -9, x1: 68, speed: 0.55, every: 2.2 },
   // la puerta de casa de Jason (nº 33) siempre está abierta: lleva al salón (data/zonas/casa_salon.js)
-  doors: [{ id: 'jasonDoor', x: 26, y: 4.3, r: 0.7, to: 'casaSalon', tx: 3.4, ty: 8.0, dir: 'N', label: 'Entrar en casa' }],
+  doors: [{ id: 'jasonDoor', x: 26, y: 4.3, r: 0.7, to: 'casaSalon', tx: 3.4, ty: 8.0, dir: 'N', label: 'Entrar en casa' },
+    ...[[12.5, 12.5], [22.5, 21.5], [33.5, 32.5], [45.5, 44.5], [54.5, 53.5]].map(([x, tx]) => ({ id: 'patio' + Math.floor(x), x, y: 4.3, r: 0.8, to: 'patios', tx, ty: 15.6, dir: 'N', label: 'Pasar a los patios' }))], // pasillos entre casas → patios traseros
   sideExits: { right: { to: 'mayorOeste', tx: 72, ty: 5.4, dir: 'S' } },
   // qué casas tienen la luz encendida (lienzo emisivo de las fachadas)
   openAt: ha => ({ casaMiller: ha < 23, casaDempsey: ha < 22.5, casaJason: true, casaAbernathy: ha < 24.5, casaBecker: ha < 22, casaVacia: true }),

@@ -10,7 +10,8 @@ import { INTERIOR_PAINTERS, sueloInterior } from './interiores.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
 import { ESCUELA_PAINTERS, ESCUELA_FACADES, ESCUELA_ROOF, ESCUELA_GAPS, sueloEscuela } from './escuela.js';
-const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF }; // fachadas y tejados a medida
+import { TRASERAS_PAINTERS, TRASERAS_FACADES, TRASERAS_GAPS, sueloTraseras } from './traseras.js';
+const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES, ...TRASERAS_FACADES }, GAPS = { ...ESCUELA_GAPS, ...TRASERAS_GAPS }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF }; // fachadas y tejados a medida
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -82,7 +83,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -111,7 +112,7 @@ export function paintGround(sc) {
     const k = (py * W + px) * 4;
     a[k] = col[0]; a[k + 1] = col[1]; a[k + 2] = col[2]; a[k + 3] = 255;
     // versión mojada: más oscura, azulada, con charcos que reflejan
-    if (t === 'road' || t === 'sidewalk' || t === 'concrete' || t === 'grass' || t === 'dirt') {
+    if (t === 'road' || t === 'sidewalk' || t === 'concrete' || t === 'grass' || t === 'dirt' || t === 'alley' || t === 'plaza' || t === 'asphalt') {
       const pud = fbm(fx * 0.55, fy * 0.9, 31), n = hash2(px, py, 7) - 0.5;
       const grass = t === 'grass';
       let wc = col.map((v, i) => v * (grass ? 0.8 : 0.6) + [0, 4, 18][i]);
@@ -228,7 +229,7 @@ export function paintBuilding(B) {
   const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
   if (B.gap) {
     const W = 16 * (x1 - x0), [g, gx] = mkCanvas(W, H), [ge, gex] = mkCanvas(W, H);
-    (ESCUELA_GAPS[B.gap] || paintGap)(B, W, H, gx, gex);
+    (GAPS[B.gap] || paintGap)(B, W, H, gx, gex);
     onPlaneY(x, g, ...P(x0, D, H)); onPlaneY(ex, ge, ...P(x0, D, H));
     crisp(c); crisp(e);
     return { canvas: c, emissive: e, x: minX, y: minY };
@@ -518,6 +519,7 @@ Object.assign(PAINTERS, CASAS_PAINTERS);
 Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
 Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
 Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
+Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.js)
 const SIZES = { fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78] };
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
