@@ -201,7 +201,16 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - Comer lo baja: café −25 %, tarta −40 %, batido −40 %, palomitas −30 %.
   - Con miedo alto: más grano y viñeta, música más tensa, Jason corre más despacio, y por encima del 85 % se le puede caer (apagar) la linterna.
 - **Inventario**: los objetos se pueden usar (W/S para elegir, E o clic para usar): linternas, pilas, comida, velas y cinta.
-- **Falta de REGLAS**: alucinaciones y controles torpes con miedo alto; que los aliados y la música bajen el miedo.
+- **Alucinaciones** (`engine/alucinaciones.js`), con el miedo a partir del 55 %:
+  - Cada 40-52 s con el miedo justo, y cada 12-24 s con el miedo al máximo, pasa una de estas cosas.
+  - **Silueta**: una figura como la del Rezagado, a 5-8 casillas, a la espalda o a un lado, con los ojos brillando. Si la miras, se deshace con un chasquido de estática; si no, se va sola en unos segundos.
+  - **Voz**: un susurro con subtítulo temblón («…Jason…», «…tres, tres, tres…», «…no le quites los ojos de encima…»).
+  - **Pasos** detrás de Jason que no son de nadie.
+  - **Objeto que cambia de sitio**: un objeto cercano aparece corrido una casilla y vuelve con un parpadeo de la imagen. La primera vez sale el aviso «¿Eso estaba ahí antes?».
+  - No hacen daño y no pasan en las salas seguras con luz.
+  - Contador: flag `alucinaciones`.
+- **Los PNJ lo notan**: con el miedo a partir del 60 %, al hablarles, la mitad de las veces sueltan un globo («¿Estás bien, chico? Estás blanco como la pared.»).
+- **Falta de REGLAS**: controles torpes más allá de correr peor; que los aliados y la música bajen el miedo; que Jason responda nervioso en los diálogos.
 
 ## 3. Personajes secundarios inventados
 

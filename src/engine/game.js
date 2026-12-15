@@ -3,6 +3,7 @@ import { Renderer } from './render.js';
 import { MONEY_START, fmt } from '../data/tiendas.js';
 import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './linterna.js';
 import { entrarEscenaRez, updateRezSub } from './rezagados.js';
+import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -78,6 +79,7 @@ export class Game {
     this.npcs = this.npcs.filter(n => !n.def.ped);
     if (this.rez) this.rez.view.visible = id === 'street';
     entrarEscenaRez(this); // Rezagados del subsuelo (colector)
+    limpiarAluc(this);
     this.ui.clearBubbles();
     this.snapCamera();
   }
@@ -414,6 +416,7 @@ export class Game {
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
     updateLinterna(this, dt);
     updateRezSub(this, dt);
+    updateAluc(this, dt);
     env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta
     p.visible = this.mode !== 'title'; p.animate(dt); p.refresh();
     // cámara
@@ -500,6 +503,7 @@ export class Game {
     try {
       if (T.npc) {
         const n = T.npc; n.talking = true; n.face(this.player.x, this.player.y); this.player.face(n.x, n.y);
+        reaccionPNJ(this, n); // con miedo alto, el PNJ lo nota
         const fn = STORY.TALK[n.def.ped ? 'ped' : n.id];
         if (fn) await fn(this, n);
         this.mem(n.id).talks++; n.talking = false; n.greetAt = performance.now() + 60000;
