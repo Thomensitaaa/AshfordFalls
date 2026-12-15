@@ -150,10 +150,10 @@ v('shelf', 4, 3, { seed: 11, label: 'TERROR', labelBg: '#c8283c', genre: 'terror
 v('shelf', 6, 3, { seed: 13, label: 'COMEDIA', labelBg: '#d89a10', genre: 'comedia' }); v('shelf', 7, 3, { seed: 14, genre: 'comedia' });
 v('shelf', 5, 6, { seed: 15, label: 'ACCION', labelBg: '#2a6ab0', genre: 'accion' }); v('shelf', 6, 6, { seed: 16, genre: 'accion' });
 v('shelf', 7, 6, { seed: 17, label: 'CI-FI', labelBg: '#20a080', genre: 'cifi' }); v('shelf', 8, 6, { seed: 18, genre: 'cifi' });
-v('arcade', 9, 0); v('returnbox', 8, 8); v('popcorn', 12, 6); v('standee', 11, 8, { block: false }); v('plant', 13, 9);
+v('arcade', 9, 0); v('returnbox', 8, 8); v('popcorn', 12, 6, { fade: true, fadeTo: 0.2 }); v('standee', 11, 8, { block: false, fade: true, fadeTo: 0.2 }); // se transparentan si Jason queda detrás (trastienda) v('plant', 13, 9);
 [0, 1, 3, 4].forEach(y => v('wally', 10, y, { color: '#6a4a3a' }));
 v('curtain', 10, 2, { block: false, fade: true });
-[10, 11, 12, 13].forEach(x => v('wallx', x, 5, { color: '#6a4a3a', fade: true }));
+[10, 11, 12, 13].forEach(x => v('wallx', x, 5, { color: '#6a4a3a', fade: true, fadeTo: 0.06 })); // pared delantera de la trastienda: casi invisible con Jason dentro
 v('boxes', 11, 0); v('tvstand', 12, 0, { id: 'tvstand' }); v('boxes', 13, 0); v('boxes', 13, 1);
 v('sofa', 11, 3, { end: 'L' }); v('sofa', 12, 3); v('sofa', 13, 3, { end: 'R' });
 
@@ -214,7 +214,7 @@ export const VIDEO = {
   bounds: { x0: 0, y0: 0, x1: 14, y1: 10 },
   exit: { x0: 5.7, x1: 7.3, y: 9.62, to: 'street', tx: 14.5, ty: 4.75, dir: 'S', label: 'Salir a la calle' },
   edges: ['rayDoor'],
-  points: { rayCounter: [1.15, 6.4], rayShelf1: [3.2, 4.4], rayShelf2: [6.5, 4.6], rayDoor: [6.5, 9.4], sofa: [12.5, 3.62], vcr: [12.5, 1.3], entry: [6.5, 8.9] },
+  points: { rayCounter: [1.15, 6.4], rayShelf1: [3.2, 4.4], rayShelf2: [6.5, 4.6], rayDoor: [6.5, 9.4], sofa: [12.5, 3.95], vcr: [12.5, 1.3], entry: [6.5, 8.9] },
   lights: [
     { kind: 'ceiling', x: 3.5, y: 3.5, z: 68, color: 0xfff1dc, r: 150, k: 0.4 }, { kind: 'ceiling', x: 7.5, y: 3.0, z: 68, color: 0xfff1dc, r: 150, k: 0.4 },
     { kind: 'ceiling', x: 4.5, y: 7.5, z: 68, color: 0xfff1dc, r: 150, k: 0.4 }, { kind: 'ceiling', x: 9.5, y: 7.8, z: 68, color: 0xfff1dc, r: 140, k: 0.4 },
@@ -239,7 +239,7 @@ export const VIDEO = {
     { id: 'standee', x: 11.5, y: 8.5, r: 0.9, label: 'Figura de cartón' },
     { id: 'popcorn', x: 12.5, y: 6.5, r: 0.95, label: 'Máquina de palomitas' },
     { id: 'vcr', x: 12.5, y: 0.6, r: 1.0, label: 'Vídeo de la trastienda' },
-    { id: 'sofa', x: 12.5, y: 3.5, r: 1.0, label: 'Sofá' },
+    { id: 'sofa', x: 12.5, y: 3.9, r: 1.0, label: 'Sofá' },
     { id: 'boxSticker', x: 13.5, y: 1.5, r: 0.9, label: 'Cajas de cintas' },
   ],
   music: { day: 'video', night: 'video' },

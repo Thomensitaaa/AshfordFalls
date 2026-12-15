@@ -175,7 +175,7 @@ export class World {
       if (!pr.p.fade) continue;
       const reach = pr.p.kind === 'tree' ? 2.2 : 1.4;
       const behind = py < pr.key && pr.key - py < (pr.p.kind === 'tree' ? 6 : 5) && Math.abs(px - pr.p.x - 0.5) < reach;
-      pr.alpha = lerp(pr.alpha, behind ? 0.3 : 1, 0.2);
+      pr.alpha = lerp(pr.alpha, behind ? (pr.p.fadeTo ?? 0.3) : 1, 0.2); // fadeTo: cuánto se transparenta (las paredes de casa de muñecas, casi del todo)
       for (const v of pr.views) v.alpha = pr.alpha;
     }
   }
