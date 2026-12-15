@@ -239,7 +239,7 @@ export const VIDEO = {
     { id: 'standee', x: 11.5, y: 8.5, r: 0.9, label: 'Figura de cartón' },
     { id: 'popcorn', x: 12.5, y: 6.5, r: 0.95, label: 'Máquina de palomitas' },
     { id: 'vcr', x: 12.5, y: 0.6, r: 1.0, label: 'Vídeo de la trastienda' },
-    { id: 'sofa', x: 12.5, y: 3.9, r: 1.0, label: 'Sofá' },
+    { id: 'sofa', x: 12.5, y: 3.2, r: 1.35, label: 'Sofá' },
     { id: 'boxSticker', x: 13.5, y: 1.5, r: 0.9, label: 'Cajas de cintas' },
   ],
   music: { day: 'video', night: 'video' },

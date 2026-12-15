@@ -325,6 +325,7 @@ export const INTERACT = {
   },
   async sofa(g) {
     if (g.q.active('volver')) return g.endDay();
+    if (g.q.active('que')) return g.say('jason', 'Ni de broma me duermo ahora. Ese teléfono no para de sonar ahí fuera. Primero, a la calle.');
     await g.say('jason', 'Un sofá con más muelles que relleno. Perfecto para una siesta… cuando termine.');
   },
   async vcr(g) {

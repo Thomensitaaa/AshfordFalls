@@ -255,7 +255,7 @@ export class Game {
     await this.ui.fade(0, 1500); this.ui.hud(true);
     await wait(1800);
     this.st.tvOn = true; this.audio.play('static', { dur: 1.5, vol: 0.45 }); this.weather.flash = 0.6; this.st.terrorTarget = 0.25; this.st.terrorMusic = true;
-    p.sitting = false; p.setPose('idle'); p.y = 4.7; p.dir = 'N'; // se levanta y queda delante del sofá, libre para moverse
+    p.sitting = false; p.setPose('idle'); p.y = 2.5; p.dir = 'N'; // se levanta hacia la tele: la fila 2 comunica con la cortina (la 4 queda encerrada entre sofá y pared)
     await wait(700);
     await this.say('jason', '¿Qué…? La tele estaba apagada. Y el vídeo… está grabando.');
     await this.broadcast();
