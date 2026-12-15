@@ -2,6 +2,7 @@
 import { Renderer } from './render.js';
 import { MONEY_START, fmt } from '../data/tiendas.js';
 import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './linterna.js';
+import { entrarEscenaRez, updateRezSub } from './rezagados.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -76,6 +77,7 @@ export class Game {
     for (const n of this.npcs) { if (n.scene === id) n.snap(); else this.detachNPC(n); }
     this.npcs = this.npcs.filter(n => !n.def.ped);
     if (this.rez) this.rez.view.visible = id === 'street';
+    entrarEscenaRez(this); // Rezagados del subsuelo (colector)
     this.ui.clearBubbles();
     this.snapCamera();
   }
@@ -411,6 +413,7 @@ export class Game {
     this.world.updateFades(p.x, p.y);
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
     updateLinterna(this, dt);
+    updateRezSub(this, dt);
     env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta
     p.visible = this.mode !== 'title'; p.animate(dt); p.refresh();
     // cámara

@@ -140,7 +140,17 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - **La reguera**: un hilo de agua en plena sequía.
   - **«Escuchar»**: a lo lejos suena una musiquita de programa infantil que se corta de golpe (sube el miedo; flag `ecoColector`).
   - **Escombros** del socavón y la escalera de los obreros, que sube a la calle.
-- **Pendiente**: los Rezagados del subsuelo (MAPA: «todo depende de la linterna»), el resto de la red (Colector de Elm, Cámara de las válvulas…) y lo que hay detrás de la rejilla.
+- **Un Rezagado vive en el colector** (`engine/rezagados.js`), a cualquier hora: bajo tierra siempre es de noche.
+  - Aparece en el nido más lejano a la entrada: junto a la rejilla (x 2,6) o pasada la grieta (x 19,8).
+  - La primera vez que le ves los ojos, Jason lo comenta y se añade la entrada del Cuaderno (flag `rezSubVisto`).
+  - **Regla (REGLAS, Ronda 26)**: solo avanza a oscuras y cuando no lo miras. Bajo tierra **mirarlo es iluminarlo**.
+    - Se congela si el haz de la linterna lo toca (el haz llega a 7 casillas).
+    - También se congela bajo la luz del socavón, aunque no lo mires.
+    - Y si lo tienes de frente a 2,5 casillas o menos.
+    - En cualquier otro caso avanza a saltos (~0,9 casillas), con un chasquido de estática: linterna apagada, apuntando a otro lado, fuera de alcance o parpadeando sin pilas.
+  - A oscuras solo se le ven **los ojos y los dientes**, que brillan y parpadean.
+  - **Si te alcanza**: susto y fundido. Jason despierta en la acera junto al socavón, 45 minutos después, con el miedo al 75 %, la linterna apagada y sin recordar nada (contador `rezSubAtrapa`). No acaba el día.
+- **Pendiente**: el resto de la red (Colector de Elm, Cámara de las válvulas…) y lo que hay detrás de la rejilla.
 
 ### Dot's Diner (interior)
 - Se entra por la puerta del diner (abierto hasta las 23 h). **Dot atiende detrás de la barra**; con ella están **Earl** (cocinero, en la plancha) y **Vern** (camionero de paso, en la barra hasta las 21 h).

@@ -60,17 +60,26 @@ export function usarObjeto(g, id) {
 }
 function gastar(g, id) { const n = g.qty(id); if (n > 1) g.inv.qty[id] = n - 1; else g.take(id); }
 
-// ¿Cuánta luz hay donde está Jason? (ambiente + luces encendidas cercanas), 0..1+
-function luzEn(g) {
+// ¿Cuánta luz hay en un punto? (ambiente + luces encendidas cercanas), 0..1+. Sin la linterna.
+export function luzEnPunto(g, x, y, conAmbiente = true) {
   const a = g.env.ambient, lum = (((a >> 16) & 255) + ((a >> 8) & 255) + (a & 255)) / 765;
-  let l = lum;
+  let l = conAmbiente ? lum : 0;
   for (const o of g.world.lights || []) {
     if (o.v < 0.2) continue;
     // la mancha de luz mide r/32 casillas a lo ancho y r/24 a lo hondo (textura de 128 px, escala r/64, y a la mitad)
-    const r = o.L.r || 60, ex = (o.L.x - g.player.x) / (r / 32), ey = (o.L.y - g.player.y) / (r / 24), d = Math.hypot(ex, ey);
+    const r = o.L.r || 60, ex = (o.L.x - x) / (r / 32), ey = (o.L.y - y) / (r / 24), d = Math.hypot(ex, ey);
     if (d < 1) l += o.v * Math.min(1, o.L.k || 1) * (1 - d) * 0.8;
   }
   return l;
+}
+const luzEn = g => luzEnPunto(g, g.player.x, g.player.y);
+// Fuerza del haz en este fotograma (0 apagada, 0.15 en un parpadeo, 1 encendida) y si un punto cae dentro del cono
+export let flashK = 0;
+export function enCono(g, x, y) {
+  if (flashK < 0.5) return false;
+  const p = g.player, f = DIR_VEC[p.dir] || [0, 1], dx = x - p.x, dy = y - p.y, d = Math.hypot(dx, dy);
+  if (d > LARGO) return false; if (d < 0.6) return true;
+  return Math.acos(clamp((f[0] * dx + f[1] * dy) / (d * Math.hypot(f[0], f[1])), -1, 1)) < 0.5;
 }
 
 // Cada fotograma: batería, cono de luz y miedo
@@ -96,7 +105,7 @@ export function updateLinterna(g, dt) {
   const c = g.flashC, on = st.flashOn && p.visible;
   let k = on ? 1 : 0;
   if (on && st.bat < 0.15 && Math.sin(R.time * 17) + Math.sin(R.time * 5.3) > 1.2) k = 0.15; // pocas pilas: parpadea
-  c.visible = k > 0;
+  c.visible = k > 0; flashK = k;
   if (c.visible) {
     const [sx, sy] = toS(p.x, p.y); c.position.set(sx, sy - 6 * WS);
     const f = DIR_VEC[p.dir] || [0, 1];
