@@ -55,10 +55,8 @@ export const TALK_ESCUELA = {
 };
 
 export const INTERACT_ESCUELA = {
-  async gymDoor(g) {
-    await g.say('jason', abierto(g, 7, 21)
-      ? 'El gimnasio. Huele a goma, a sudor y a cera. Dentro alguien bota un balón… y para. Bota… y para.'
-      : 'Cerrado. Por las ventanas de arriba se ve un foco encendido que parpadea. Solo uno.');
+  async gymDoor(g) { // solo se oye cerrado: abierto, la puerta lleva dentro
+    await g.say('jason', 'Cerrado. Por las ventanas de arriba se ve un foco encendido que parpadea. Solo uno.');
   },
   async classWin(g) {
     await g.say('jason', pick([
@@ -73,10 +71,8 @@ export const INTERACT_ESCUELA = {
       '"RECORDATORIO: PROHIBIDO SUBIR A LOS ARCOS. — EL DIRECTOR". Hay alguien que ha subrayado "prohibido" tantas veces que parece un consejo.',
     ]));
   },
-  async schoolDoor(g) {
-    await g.say('jason', abierto(g, 7, 17)
-      ? 'La escuela del condado. Pasillos de linóleo, taquillas verdes y olor a sacapuntas. Se oye a alguien castigado copiando frases.'
-      : 'Cerrada. Por el ojo de buey de la puerta se ve el pasillo, a oscuras. Al fondo, una fuente de agua gotea. Gota. Gota. Gota.');
+  async schoolDoor(g) { // solo se oye cerrada
+    await g.say('jason', 'Cerrada. Por el ojo de buey de la puerta se ve el pasillo, a oscuras. Al fondo, una fuente de agua gotea. Gota. Gota. Gota.');
   },
   async bikes(g) { await g.say('jason', 'Una bici azul atada al aparcabicis. Tiene el sillín lleno de polvo y telarañas en los radios. Alguien la dejó aquí hace semanas y no ha vuelto a por ella.'); },
   async cafeDoor(g) { await g.say('jason', abierto(g, 7, 15) ? 'La cafetería. Hoy tocaba pastel de carne. Lo sé porque lo huelo desde aquí. Y desde mi casa.' : 'Cerrado. En la puerta: "EL VIERNES, PESCADO". Debajo, alguien ha escrito "EL PESCADO NOS MIRA".'); },

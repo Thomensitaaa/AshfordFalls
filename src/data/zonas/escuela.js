@@ -84,11 +84,14 @@ export const ESCUELA = {
     { kind: 'night', x: 58.5, y: 6.6, z: 100, color: 0xf0f4ff, r: 150, glow: 0.8, id: 'flood2' },
     { kind: 'night', x: 31.5, y: 12.6, z: 22, color: 0xfffbe8, r: 30, glow: 0.4 },
   ],
+  // escuela (7-17 h) y gimnasio (7-21 h); si está cerrado, INTERACT[id] dice la frase
+  doors: [
+    { id: 'gymDoor', x: 7.5, y: 4.3, r: 0.7, to: 'gimnasio', tx: 7.5, ty: 8.9, dir: 'N', label: 'Entrar en el gimnasio', shop: 'gym' },
+    { id: 'schoolDoor', x: 26.5, y: 4.3, r: 0.7, to: 'escuelaPasillo', tx: 8.5, ty: 7.9, dir: 'N', label: 'Entrar en la escuela', shop: 'school' },
+  ],
   interact: [
-    { id: 'gymDoor', x: 7.5, y: 4.3, r: 0.9, label: 'Gimnasio' },
     { id: 'classWin', x: 17.5, y: 4.3, r: 1.2, label: 'Ventanas del aula' },
     { id: 'schoolBoard', x: 19.5, y: 5.6, r: 1.0, label: 'Tablón del colegio' },
-    { id: 'schoolDoor', x: 26.5, y: 4.3, r: 0.9, label: 'Entrada de la escuela' },
     { id: 'bikes', x: 33.5, y: 5.6, r: 1.0, label: 'Aparcabicis' },
     { id: 'cafeDoor', x: 43.5, y: 4.3, r: 0.8, label: 'Cafetería' },
     { id: 'bus', x: 8, y: 9.6, r: 1.6, label: 'Autobús escolar' },

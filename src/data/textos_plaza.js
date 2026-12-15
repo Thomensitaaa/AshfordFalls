@@ -67,10 +67,8 @@ export const INTERACT_PLAZA = {
       'Me parezco a él, dicen. Por suerte no se le ve la cara. Por suerte, ¿no?',
     ]));
   },
-  async courtDoor(g) {
-    await g.say('jason', abierto(g, 9, 17)
-      ? 'El juzgado del condado. Escaleras de mármol, eco y un guardia que me mira como si ya me hubiera juzgado. Mejor no.'
-      : 'Cerrado. Las puertas de bronce tienen dos aldabas con forma de pez. No me había fijado nunca.');
+  async courtDoor(g) { // solo se oye cerrado
+    await g.say('jason', 'Cerrado. Abren de nueve a cinco. Las puertas de bronce tienen dos aldabas con forma de pez. No me había fijado nunca.');
   },
   async courtClock(g) {
     const real = g.clock.t, marca = real - 3;

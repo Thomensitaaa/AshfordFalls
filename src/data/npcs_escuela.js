@@ -10,4 +10,7 @@ export const NPCS_ESCUELA = [
     schedule: [{ from: 15, to: 18.5, act: 'stand', at: 'batter', dir: 'N', wanderR: 0.4 }, { from: 18.5, to: 19, act: 'leave', edge: 'edgeS', run: true }, { from: 19, to: 99, act: 'absent' }] },
   { id: 'ruthie', sheet: 'nina1', name: 'Ruthie', scene: 'escuela', rain: 'leave', speed: 1.6, spec: { kid: true, portraitBg: '#2a1020' },
     schedule: [{ from: 15, to: 18.5, act: 'wander', pts: ['fielder', 'fielder2'], key: 'ruthiePlay' }, { from: 18.5, to: 19, act: 'leave', edge: 'edgeS', run: true }, { from: 19, to: 99, act: 'absent' }] },
+  // castigado en el aula 4 hasta las cinco, copiando frases (data/zonas/escuela_int.js)
+  { id: 'castigado', sheet: 'nino2', name: 'Chico castigado', scene: 'escuelaPasillo', speed: 1.2, spec: { kid: true, portraitBg: '#1a2a3a' },
+    schedule: [{ from: 7, to: 17, act: 'sit', at: 'castigado', dir: 'N' }, { from: 17, to: 99, act: 'absent' }] },
 ];

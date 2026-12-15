@@ -4,6 +4,7 @@ import { wait, pick } from '../util.js';
 import { GREET_OESTE, TALK_OESTE, INTERACT_OESTE } from './textos_oeste.js';
 import { GREET_PLAZA, TALK_PLAZA, INTERACT_PLAZA } from './textos_plaza.js';
 import { INTERACT_PLAZA_INT } from './textos_plaza_int.js';
+import { GREET_INT2, TALK_INT2, INTERACT_INT2 } from './textos_int2.js';
 import { GREET_ESCUELA, TALK_ESCUELA, INTERACT_ESCUELA } from './textos_escuela.js';
 import { GREET_TRASERAS, TALK_TRASERAS, INTERACT_TRASERAS } from './textos_traseras.js';
 import { GREET_ELM, TALK_ELM, INTERACT_ELM } from './textos_elm.js';
@@ -358,6 +359,7 @@ Object.assign(TALK, TALK_OESTE);
 Object.assign(INTERACT, INTERACT_OESTE);
 Object.assign(GREET, GREET_PLAZA); Object.assign(TALK, TALK_PLAZA); Object.assign(INTERACT, INTERACT_PLAZA); // Plaza del Condado
 Object.assign(INTERACT, INTERACT_PLAZA_INT); // biblioteca y comisaría
+Object.assign(GREET, GREET_INT2); Object.assign(TALK, TALK_INT2); Object.assign(INTERACT, INTERACT_INT2); // juzgado y escuela por dentro
 Object.assign(GREET, GREET_ESCUELA); Object.assign(TALK, TALK_ESCUELA); Object.assign(INTERACT, INTERACT_ESCUELA); // Escuela
 Object.assign(GREET, GREET_TRASERAS); Object.assign(TALK, TALK_TRASERAS); Object.assign(INTERACT, INTERACT_TRASERAS); // callejón y patios
 // Elm Street
