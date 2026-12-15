@@ -36,5 +36,5 @@ export const INTERACT_FAIRHAVEN = {
     await J(g, 'Son siete. Siempre siete. Pero en uno de los carteles viejos, en la esquina, alguien ha escrito a lápiz: "¿Y EL OCTAVO?".');
     g.st.flags.octavoNino = true;
   },
-  async vallaTrasera(g) { await J(g, 'La valla trasera del parque. Al otro lado, bosque y la carretera que sube a la colina del Canal 9. La antena se ve entre los pinos, con su luz roja. La valla aguanta. Por ahora.'); },
+  async vallaTrasera(g) { await J(g, 'La valla trasera del parque. Al otro lado, bosque y la carretera que sube a la colina del Canal 9. La antena se ve entre los pinos, con su luz roja. Alguien ha cortado la alambrada: hay un hueco justo para pasar. Por ahí se sale a la carretera.'); },
 };

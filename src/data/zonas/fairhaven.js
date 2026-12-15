@@ -22,7 +22,7 @@ const POSTERS = { 5: 0, 12: 1, 19: 2, 27: 3, 33: 4, 42: 5, 54: 6 };
 for (let x = 0; x < 70; x++) add('vallaCarteles', x, 17, x in POSTERS ? { poster: POSTERS[x], flores: x === 12 || x === 33 || x === 54 } : {});
 // bordes: maleza a la izquierda (salvo el hueco de la valla, y 9–11) y la valla trasera a la derecha
 [4, 5, 6, 7, 8, 12, 13, 14, 15, 16].forEach(y => add('hedge', 0, y));
-for (let y = 4; y <= 16; y++) add('hedge', 69, y);
+for (let y = 4; y <= 16; y++) if (y < 9 || y > 11) add('hedge', 69, y);   // hueco de la valla trasera (y 9–11) → colina
 [[3, 13, 801], [30, 16, 802], [64, 15, 803], [66, 9, 804]].forEach(([x, y, seed]) => add('tree', x, y, { seed, fade: true }));
 const rr = rng(83);
 for (let x = -8; x < 78; x += 2 + Math.floor(rr() * 3)) for (const y of [23, 26]) if (rr() > 0.4) add('tree', x + Math.floor(rr() * 2), y + Math.floor(rr() * 2), { seed: x * 3 + y, deco: true });
@@ -52,7 +52,7 @@ export const FAIRHAVEN = {
   ],
   props,
   bounds: { x0: 1, y0: 4, x1: 69, y1: 17 },
-  sideExits: { left: { to: 'feria', tx: 58.2, ty: 10.3, dir: 'W' } },
+  sideExits: { left: { to: 'feria', tx: 58.2, ty: 10.3, dir: 'W' }, right: { to: 'colina', tx: 1.6, ty: 10, dir: 'E' } },
   points: { fromFeria: [1.6, 10.3], start: [1.6, 10.3] },
   patrol: [[3, 10.3], [12, 7], [22, 13.5], [30, 9.6], [40, 7], [50, 13.5], [60, 8], [64, 13], [40, 15], [20, 15.5], [3, 10.3]],
   lights: [],

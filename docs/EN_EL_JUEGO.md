@@ -10,7 +10,7 @@ Las zonas están abiertas desde el Día 1 (decisión de desarrollo: «abiertas s
 
 ```
 Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Explanada de la Feria ↑ Museo
-        ↓ Elm Street              ↑ Plaza del Condado (biblioteca, juzgado, comisaría)      → (Fairhaven, cerrado)
+        ↓ Elm Street              ↑ Plaza del Condado (biblioteca, juzgado, comisaría)      → Parque Fairhaven → Colina del Canal 9 (falda ⇄ emisora)
         ↑ patios traseros         ↑ callejón · ↑ School Road → Escuela (pasillo, aula 4, gimnasio)
 ```
 
@@ -85,6 +85,30 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - **Despacho del Dr. Ashby** (cerrado): se oye **tic, tic, metal contra piedra** (el cincel de los sigilos).
   - El telescopio de la cúpula es de 1910; lo trajo **un astrónomo de Boston** que se quedó en el pueblo y está enterrado en el cementerio *(provisional)*.
 
+### Parque Fairhaven
+- Se entra desde la explanada por un **hueco de la valla** (la entrada principal está encadenada, con el cartel «CLOSED»). Se sale a la colina por **otro hueco cortado en la valla trasera**.
+- Al fondo: el arco de letras **FAIRHAVEN** con bombillas fundidas, la **noria «SKY WHEEL»** parada (16 góndolas, **una sola bombilla encendida**; en una góndola parece haber alguien sentado), la fachada de **El Túnel** («A BOAT RIDE TO DREAMLAND», boca tapiada con «KEEP OUT») con el **cauce seco** y dos barcas-cisne (una lleva un **7**), y la **casa del generador** («DANGER», «STAFF ONLY»).
+- En la avenida: la **taquilla vieja** (seca y con enchufe: la futura sala segura), coches de choque, el carrusel, puestos de aros («RINGS», con **siete aros apilados con cuidado**) y de dardos, y carteles caídos («FUN!», «EXIT»).
+- Abajo, la **valla de los carteles de DESAPARECIDO** de los 7, con flores en algunos.
+- Pista: «**¿Y EL OCTAVO?**» (flag `octavoNino`).
+- Aún sin interiores: El Túnel, el generador y la taquilla quedan para el Cap. 2.
+
+### Colina del Canal 9 · la falda
+- Carretera que sube desde la valla trasera de Fairhaven, con quitamiedos del lado de la ladera.
+- **Casa del Sr. Whitaker** (nº **1**): madera gris, porche, antena en el tejado. Su **camioneta verde** con cable coaxial, una escalera y una caja de herramientas con su nombre; pegatina del logo del Canal 9 (*un 9 dentro de una antena con rayos*). Por la ventana: radios, un osciloscopio y una tele sin carcasa; de noche la tele da **nieve** y él la mira «como un programa».
+- Comportamiento: de 20 a 23 h no está (está en la Calle Mayor); de día abre la cortina y dice «No compro nada. Y no firmo nada.»; de madrugada se oye una radio con ruido.
+- Buzón con un sobre de **«KCN9 — Dpto. de Personal»**, matasellos de 1962 *(provisional: KCN9 como indicativo de la emisora)*.
+- Al fondo, la colina con la carretera en curvas, el tendido eléctrico, **la emisora** y **la antena con su luz roja**. Cartel verde «**CHANNEL 9 — 2 MI**» con perdigones. Los **cables del poste parecen nuevos**.
+
+### Colina del Canal 9 · explanada de la emisora
+- Edificio de hormigón con letras de chapa «**CHANN_L 9**»: **la E está en el suelo, desenroscada** (alguien la quitó).
+- **Puerta del estudio** con cadena y un **candado con el logo del Canal 9** (flag `candadoCanal9`; la llave es la de MAPA). Por el cristal: moqueta naranja y una puerta «ON AIR».
+- **Caseta del transmisor**: **zumba**, algo está encendido.
+- **Base de la antena**: valla con alambre de espino, «DANGER — HIGH VOLTAGE», escalerilla con jaula cerrada; en la caja de conexiones, un **piloto verde que parpadea a la vez que la luz roja** de arriba.
+- **Furgoneta «9 NEWS»** con una caja de cintas: «**ABRIL 62 — NO EMITIR**». Una **parabólica que apunta al pueblo**, no al cielo.
+- **Huellas de botas recientes** de varias personas, entre la carretera y el transmisor (flag `huellasEmisora`).
+- El interior y la subida a la antena quedan para el Cap. 4, como en MAPA.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
@@ -142,6 +166,12 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Cajita de música de 1962** | Pawn & Loan | ¿Ruth Ann? *(por definir)* |
 | Teles con nieve que forman una cara | ACE TV | La señal de Pip |
 | Bombilla roja de la noria | Explanada | Fairhaven sigue «encendido» |
+| Siete aros apilados; barca con un 7 | Fairhaven | Los 7 |
+| «¿Y el octavo?» | Fairhaven | Jorge Thomen |
+| Cables nuevos, transmisor que zumba, huellas recientes | Colina / emisora | Alguien usa la emisora (los Vigilantes) |
+| Piloto verde al ritmo de la luz roja | Emisora | La antena emite de verdad |
+| Cintas «ABRIL 62 — NO EMITIR» | Furgoneta | La emisión de 1962 |
+| Parabólica apuntando al pueblo | Emisora | La señal «escucha» las casas |
 
 ## 5. Horarios
 
@@ -157,4 +187,5 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 ## 6. Diferencias con MAPA que hay que decidir
 - **Galaxy Arcade**: MAPA lo pone en la Calle Mayor este, junto al Arco; en el juego está en el centro. Propuesta: dejarlo en el centro y que su neón se vea desde el Arco.
 - **Calle Mayor este**: MAPA solo cita el arcade y el Arco; en el juego tiene además ACE TV, Pawn & Loan y The Spillway.
+- **Entrada a Fairhaven**: MAPA pone la *Entrada y taquilla* conectada con el museo; en el juego se entra por un hueco de la valla y la entrada principal está encadenada.
 - **Interiores de la escuela**: MAPA habla de aulas y despacho del director; de momento solo hay un pasillo con el aula 4 y el gimnasio.
