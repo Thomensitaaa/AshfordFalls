@@ -31,6 +31,7 @@ html,body{margin:0;height:100%;background:#06050b;color:var(--ink);overflow:hidd
 #clk-day{font-size:17px;opacity:.75}
 #clk-time{font:20px 'Press Start 2P',monospace;color:var(--gold);margin:6px 0 4px;text-shadow:2px 2px 0 #3a1a00}
 #clk-w{font-size:18px;color:var(--cyan)}
+#clk-money{position:absolute;right:12px;top:36px;font-size:18px;color:#7aff8a}
 #quest{position:absolute;right:12px;top:12px;max-width:min(380px,46vw);padding:8px 14px 10px}
 #qtitle{font:11px 'Press Start 2P',monospace;color:var(--pink);margin-bottom:6px;letter-spacing:.5px}
 #qlist{margin:0;padding:0;list-style:none}
@@ -52,7 +53,7 @@ html,body{margin:0;height:100%;background:#06050b;color:var(--ink);overflow:hidd
 @media (max-width:640px){#quest{top:auto;bottom:80px;right:8px;max-width:60vw}#clock{min-width:0}#clk-day{display:none}}
 </style>
 <div id="hud" style="display:none">
-  <div id="clock" class="panel-ui"><div id="clk-day"></div><div id="clk-time">16:00</div><div id="clk-w"></div></div>
+  <div id="clock" class="panel-ui"><div id="clk-day"></div><div id="clk-time">16:00</div><div id="clk-w"></div><div id="clk-money"></div></div>
   <div id="quest" class="panel-ui"><div id="qtitle">Primer turno</div><ul id="qlist"></ul></div>
   <div id="toasts"></div>
   <div id="prompt" class="panel-ui"></div>

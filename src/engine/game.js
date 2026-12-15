@@ -1,5 +1,6 @@
 // ===== Juego: bucle principal, estado, interacción, historia y guardado =====
 import { Renderer } from './render.js';
+import { MONEY_START, fmt } from '../data/tiendas.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -115,7 +116,17 @@ export class Game {
   rel(id, d) { this.st.rel[id] = (this.st.rel[id] || 0) + d; }
   has(id) { return this.inv.items.includes(id); }
   give(id, silent) { if (!this.has(id)) this.inv.items.push(id); if (!silent) { this.audio.play('pickup'); this.ui.toast('Objeto: ' + STORY.ITEMS[id].name); } }
-  take(id) { this.inv.items = this.inv.items.filter(i => i !== id); }
+  take(id) { this.inv.items = this.inv.items.filter(i => i !== id); if (this.inv.qty) delete this.inv.qty[id]; }
+  // dinero (céntimos, en st para que se guarde) y objetos acumulables (data/tiendas.js)
+  get money() { return this.st.money ?? MONEY_START; }
+  addMoney(c, why) { this.st.money = this.money + c; this.audio.play('coin'); this.ui.toast(`+${fmt(c)}${why ? ' · ' + why : ''}`); }
+  spend(c) { this.st.money = Math.max(0, this.money - c); this.audio.play('coin'); }
+  qty(id) { return this.has(id) ? (this.inv.qty && this.inv.qty[id]) || 1 : 0; }
+  addItem(id, n = 1) {
+    const it = STORY.ITEMS[id];
+    if (it && it.stack && this.has(id)) { this.inv.qty = this.inv.qty || {}; this.inv.qty[id] = this.qty(id) + n; this.audio.play('pickup'); this.ui.toast(`Objeto: ${it.name} (×${this.inv.qty[id]})`); }
+    else this.give(id);
+  }
   addDoc(id) { if (this.inv.docs.includes(id)) return; this.inv.docs.push(id); this.audio.play('pickup'); this.ui.toast('Nuevo documento: ' + STORY.DOCS[id].title + ' (I para leer)', 'doc'); }
   addSticker(id) { if (this.inv.col.includes(id)) return; this.inv.col.push(id); this.audio.play('pickup'); this.ui.toast(`Pegatina del cometa (${this.inv.col.length}/${STORY.STICKERS.length})`, 'col'); }
   addNote(id) { if (this.inv.notes.includes(id)) return; this.inv.notes.push(id); this.audio.play('sting'); this.ui.toast('Nueva entrada en el Cuaderno de criaturas', 'note'); }
@@ -411,7 +422,7 @@ export class Game {
       if (this.st.phoneRinging) { this.ringT -= dt; if (this.ringT <= 0) { this.ringT = 3; if (this.sceneId === 'street' || Math.random() < 0.5) this.audio.play('ring'); } }
     }
     // HUD
-    this.ui.setClock(this.clock.dateLabel, this.clock.label, this.scene.outdoor ? this.weather.label : 'Interior · ' + this.scene.name);
+    this.ui.setClock(this.clock.dateLabel, this.clock.label, this.scene.outdoor ? this.weather.label : 'Interior · ' + this.scene.name, fmt(this.money));
     this.updateQuestHud();
     this.ui.updateBubbles(dt);
     if (!this.ui.dlgOpen) I.endFrame();

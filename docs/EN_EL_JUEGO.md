@@ -142,6 +142,22 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Calendario**: el sábado 5 rodeado y un **cometa** dibujado como el broche de la foto del diner.
 - Falta el sistema de compra (dinero y tienda, JUGABLES).
 
+## 2b. Dinero y tiendas (versión sencilla)
+- **Dinero** en el reloj del HUD y en la pestaña Objetos. Jason empieza con **0,85 $**.
+- **Sueldo** (3 $/hora, JUGABLES): Ray da un **adelanto de 3 $** al llevarle la cena y **el resto (15 $) al cerrar** el turno.
+- Al hablar con un vendedor: «Quiero comprar algo» / «Solo quería hablar». Lo comprado va al inventario; los consumibles se acumulan (×2, ×3…).
+
+| Vendedor | Vende |
+|---|---|
+| **Gus** | Pilas 0,75 · **Linterna roja 3,50 (la última)** · Velas 0,50 · Cinta americana 1,25 |
+| **Dot** | Café 0,40 · Tarta de manzana 0,95 · Batido 1,00 |
+| **Lou** | Moneda de 25 centavos 0,25 (para COMET RUN; cuenta para la secundaria del récord) |
+| **Spike** | Cosmic Cop nº 12 0,75 · Sobre de cromos del cometa 0,25 |
+| **Marge** | Palomitas 0,75 |
+
+- Si compras la linterna, Gus pregunta para qué quiere un crío una linterna (flag `gusLinterna`): «lo que compras puede darles información» (JUGABLES).
+- **Falta**: usar los objetos (linterna con pilas, comida que baja el miedo). No hay todavía sistema de miedo ni de linterna.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

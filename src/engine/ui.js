@@ -1,16 +1,17 @@
 // ===== Interfaz (DOM): HUD, diálogos, bocadillos, inventario, menús, fundidos =====
 import { toS } from '../iso.js';
+import { fmt } from '../data/tiendas.js';
 import { wait } from '../util.js';
 
 const $ = id => document.getElementById(id);
 export class UI {
   constructor(g) {
     this.g = g; this.bubbles = []; this.dlgOpen = false; this.invOpen = false; this.menuOpen = false;
-    this.el = { clockDay: $('clk-day'), clockTime: $('clk-time'), clockW: $('clk-w'), quest: $('quest'), qlist: $('qlist'), qtitle: $('qtitle'), prompt: $('prompt'), toasts: $('toasts'), bubbles: $('bubbles'), dlg: $('dlg'), face: $('dlg-face'), name: $('dlg-name'), text: $('dlg-text'), choices: $('dlg-choices'), next: $('dlg-next'), inv: $('inv'), menu: $('menu'), fade: $('fade'), card: $('card'), tv: $('tv'), hud: $('hud') };
+    this.el = { clockDay: $('clk-day'), clockTime: $('clk-time'), clockW: $('clk-w'), clockM: $('clk-money'), quest: $('quest'), qlist: $('qlist'), qtitle: $('qtitle'), prompt: $('prompt'), toasts: $('toasts'), bubbles: $('bubbles'), dlg: $('dlg'), face: $('dlg-face'), name: $('dlg-name'), text: $('dlg-text'), choices: $('dlg-choices'), next: $('dlg-next'), inv: $('inv'), menu: $('menu'), fade: $('fade'), card: $('card'), tv: $('tv'), hud: $('hud') };
     this.el.dlg.addEventListener('click', () => { this.clicked = true; });
   }
   hud(show) { this.el.hud.style.display = show ? '' : 'none'; }
-  setClock(day, time, w) { if (this.el.clockTime.textContent !== time) this.el.clockTime.textContent = time; if (this.el.clockDay.textContent !== day) this.el.clockDay.textContent = day; if (this.el.clockW.textContent !== w) this.el.clockW.textContent = w; }
+  setClock(day, time, w, m) { if (m && this.el.clockM && this.el.clockM.textContent !== m) this.el.clockM.textContent = m; if (this.el.clockTime.textContent !== time) this.el.clockTime.textContent = time; if (this.el.clockDay.textContent !== day) this.el.clockDay.textContent = day; if (this.el.clockW.textContent !== w) this.el.clockW.textContent = w; }
   setQuest(title, items) {
     const html = items.map(i => `<li class="${i.done ? 'done' : ''}">${esc(i.text)}</li>`).join('');
     if (html !== this._q) { this._q = html; this.el.qlist.innerHTML = html; this.el.qtitle.textContent = title; this.el.quest.classList.remove('pulse'); void this.el.quest.offsetWidth; this.el.quest.classList.add('pulse'); }
@@ -93,7 +94,7 @@ export class UI {
     const g = this.g, inv = g.inv, tab = this.invTab;
     const tabs = [['items', 'Objetos'], ['docs', 'Documentos'], ['col', 'Coleccionables'], ['notes', 'Cuaderno']];
     let body = '';
-    if (tab === 'items') body = inv.items.length ? inv.items.map(id => { const it = g.data.ITEMS[id]; return `<div class="card"><b>${esc(it.name)}</b><span>${esc(it.desc)}</span></div>`; }).join('') : '<p class="empty">Bolsillos vacíos. Solo pelusa y un chicle.</p>';
+    if (tab === 'items') body = `<p class="sub">Dinero: ${esc(fmt(g.money))}</p>` + (inv.items.length ? inv.items.map(id => { const it = g.data.ITEMS[id], n = g.qty(id); return `<div class="card"><b>${esc(it.name)}${n > 1 ? ' ×' + n : ''}</b><span>${esc(it.desc)}</span></div>`; }).join('') : '<p class="empty">Bolsillos vacíos. Solo pelusa y un chicle.</p>');
     if (tab === 'docs') body = inv.docs.length ? inv.docs.map(id => { const d = g.data.DOCS[id]; return `<details class="card doc"><summary><b>${esc(d.title)}</b></summary><pre>${esc(d.text)}</pre></details>`; }).join('') : '<p class="empty">Aún no has encontrado documentos. Examina carteles, periódicos y papeles.</p>';
     if (tab === 'col') { const all = g.data.STICKERS; body = `<p class="sub">Pegatinas del cometa Halley: ${inv.col.length} / ${all.length}</p><div class="stickers">${all.map(s => `<div class="st ${inv.col.includes(s.id) ? 'got' : ''}"><i></i><span>${inv.col.includes(s.id) ? esc(s.name) : '???'}</span></div>`).join('')}</div>`; }
     if (tab === 'notes') body = inv.notes.length ? inv.notes.map(id => { const n = g.data.NOTES[id]; return `<div class="card note"><b>${esc(n.title)}</b><span>${esc(n.text)}</span><em>${esc(n.status)}</em></div>`; }).join('') : '<p class="empty">Cuaderno de criaturas. Las páginas están en blanco… por ahora.</p>';

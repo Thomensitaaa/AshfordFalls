@@ -36,7 +36,7 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Medidor de miedo visible en el HUD + efectos (viñeta VHS, alucinaciones, controles, diálogos)
 - [ ] Completar el soporte de mando (ya hay soporte básico en `src/engine/input.js`)
 - [ ] **Cambio de personaje**: rueda + cámara aérea, rutinas de los 4 jugables (ver `JUGABLES.md`)
-- [ ] **Inventario nuevo**: mochila en cuadrícula por personaje, expediente compartido, 2 ranuras rápidas, combinar objetos, dinero y tienda (ampliar `ui.renderInv` y `g.inv`)
+- [ ] **Inventario nuevo**: mochila en cuadrícula por personaje, expediente compartido, 2 ranuras rápidas, combinar objetos (ampliar `ui.renderInv` y `g.inv`). *Dinero y tienda: versión sencilla hecha (data/tiendas.js); falta usar los objetos.*
 - [ ] Nuevas zonas: garaje de Danny, biblioteca municipal
 - [ ] Salas seguras con baúl, recursos escasos, puzles y llaves, defensa de emergencia
 - [ ] Redibujar el Rezagado con el nuevo aspecto (24×48)

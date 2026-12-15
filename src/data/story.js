@@ -15,16 +15,18 @@ import { INTERACT_COLINA, INTERACT_EMISORA } from './textos_colina.js';
 import { GREET_ARCADE, INTERACT_ARCADE } from './textos_arcade.js';
 import { GREET_DINER, INTERACT_DINER, TALK_DINER } from './textos_diner.js';
 import { INTERACT_FERRETERIA } from './textos_ferreteria.js';
+import { ITEMS_TIENDA, comprarOHablar } from './tiendas.js';
 
 export const ITEMS = {
   tape_terror: { name: 'Cinta: La Noche del Espantapájaros', desc: 'Devuelta sin rebobinar. Sección: TERROR.', genre: 'terror' },
   tape_comedia: { name: 'Cinta: Mi Abuela es Agente Secreto', desc: 'Huele a palomitas. Sección: COMEDIA.', genre: 'comedia' },
   tape_cifi: { name: 'Cinta: Galaxia Perdida', desc: 'La carátula tiene una nave pintada a mano. Sección: CI-FI.', genre: 'cifi' },
   cena: { name: "Bolsa de Dot's Diner", desc: 'Hamburguesa doble sin pepinillos para el tío Ray. Todavía caliente.' },
-  moneda: { name: 'Moneda de 25 centavos', desc: 'Encontrada en una papelera. Suficiente para una partida.' },
+  moneda: { name: 'Moneda de 25 centavos', desc: 'Suficiente para una partida de COMET RUN… o para una llamada.' },
   llaves: { name: 'Llaves de Rewind Video', desc: 'Un llavero con un casete de plástico. El tío Ray confía en ti.' },
   cinta333: { name: 'Cinta grabada: "CANAL 9 — 3:33"', desc: 'La grabó el vídeo de la trastienda. Tú no la metiste ahí.' },
 };
+Object.assign(ITEMS, ITEMS_TIENDA); // objetos de las tiendas
 export const DOCS = {
   fairhaven: { title: 'Cartel: ¿HAS VISTO A ESTOS NIÑOS?', text: 'DESAPARECIDOS el 14 de agosto de 1979\nen el Parque de Atracciones Fairhaven.\n\nDaniel Okoro (9) · Lisa Marsh (11)\nPeter Haines (10) · Amy Lund (8)\nRobert Fitch (12) · Susan Kerr (10)\nMichael Dunn (9)\n\nCualquier información: Oficina del Sheriff de Ashford Falls.\n\nAl dorso, a rotulador y con letra temblorosa:\n"EL CANAL 9 LO SABÍA"' },
   courier: { title: 'The Ashford Falls Courier — 3 de abril de 1986', text: 'EL EMBALSE, EN MÍNIMOS HISTÓRICOS\nLa sequía deja al descubierto restos del antiguo pueblo, inundado en 1934. Las autoridades piden no acercarse a la orilla.\n\nEL HALLEY, VISIBLE ESTA SEMANA\nEl Museo de Ashford Falls organiza la Feria del Cometa el sábado 5 de abril.\n\nBREVES\nAprobada la demolición del Parque Fairhaven, cerrado desde 1979.\nSe busca a "Max", labrador, desaparecido el lunes.' },
@@ -123,6 +125,7 @@ export const TALK = {
       const c = await g.ask('jason', '…', ['Sin pepinillos.', 'Puede que me haya comido un par de patatas por el camino.']);
       if (c === 1) await R('Un peaje razonable. Te lo descuento del sueldo. Es broma. Más o menos.');
       else await R('Eres un buen chico, Jason. No se lo digas a nadie, que tengo una reputación.');
+      if (!g.st.flags.adelanto) { g.st.flags.adelanto = true; await R('Toma, un adelanto del sueldo. Tres pavos. Para que veas que aquí se paga.'); g.addMoney(300, 'Adelanto de Ray'); }
       q.done('entregar'); g.checkCierre();
       return;
     }
@@ -131,6 +134,7 @@ export const TALK = {
       if (c === 1) { await R('Pues date una vuelta. Conoce el barrio. Y no te acerques a Fairhaven.'); return; }
       if (c === 2) { await R('¿El Canal 9? Eso cerró antes de que yo tuviera tu edad. Tu madre lo veía de pequeña, creo.'); await R('…Mira, hay cosas de este pueblo que es mejor dejar donde están. Venga, a trabajar.'); g.st.flags.askedRay9 = true; return; }
       if (g.clock.hourAbs < 21.8) await R('¿Ya? Bueno, a estas horas no viene ni el Tato. Vamos allá.');
+      if (!g.st.flags.paga1) { g.st.flags.paga1 = true; await R('Y toma: el resto del sueldo. Seis horas a tres pavos, menos el adelanto. No te lo gastes todo en Dot\'s.'); g.addMoney(g.st.flags.adelanto ? 1500 : 1800, 'Sueldo de Rewind Video'); }
       await g.closingScene();
       return;
     }
@@ -150,6 +154,7 @@ export const TALK = {
       g.give('cena'); q.done('cena'); q.activate('entregar');
       return;
     }
+    if (await comprarOHablar(g, 'dot')) return;
     if (g.weather.raining) return D('Menuda nochecita. Hacía años que no llovía así en abril. Con el embalse seco, se agradece… pero da mal rollo.');
     if (g.clock.hourAbs > 20) return D('Si ves a alguien raro por la calle esta noche, entras aquí, ¿me oyes? Dot siempre tiene café y una sartén a mano.');
     await D(pick(['¿Qué te pongo, cariño? Ah, que estás trabajando. Ray, explotador.', 'Las tortitas de los jueves son las mejores del condado. No lo digo yo, lo dice todo el mundo. Bueno, lo digo yo.', 'Tu tío era un trasto a tu edad. Siempre metido en Fairhaven con su pandilla.']));
@@ -186,6 +191,7 @@ export const TALK = {
   async gus(g, n) {
     const G = t => g.say('gus', t);
     if (!g.mem('gus').talks) return G('¿Tú eres el sobrino de Ray? Bienvenido. Si necesitas clavos, pintura o linternas, aquí estoy hasta las siete. Las linternas vuelan esta semana, no sé qué le pasa a la gente.');
+    if (await comprarOHablar(g, 'gus')) return;
     await G(pick(['Mi abuelo decía que cuando pasa el cometa los animales se ponen nerviosos. Mi perra lleva tres días aullando a la colina.', 'Pilas, velas, linternas. Hoy he vendido más que en todo marzo. Ni que fuera a acabarse el mundo.', '¿Ves esa antena en la colina? De pequeño veía el Canal 9 todas las tardes. Luego, un día, nada.']));
   },
   async kevin(g, n) {
@@ -220,10 +226,10 @@ export const TALK = {
     } else await W('Bien. El miedo es útil. Chico… esta noche no dejes ninguna tele encendida.');
   },
   async ped(g, n) { const k = pedKind(g, n); await g.say(n.id, pickFresh('pedtalk_' + k, CHARLAS[k])); },
-  async marge(g, n) { await g.say('marge', pickFresh('talk_marge', TRABAJO.marge.charla)); },
-  async spike(g, n) { await g.say('spike', pickFresh('talk_spike', TRABAJO.spike.charla)); },
+  async marge(g, n) { if (await comprarOHablar(g, 'marge')) return; await g.say('marge', pickFresh('talk_marge', TRABAJO.marge.charla)); },
+  async spike(g, n) { if (await comprarOHablar(g, 'spike')) return; await g.say('spike', pickFresh('talk_spike', TRABAJO.spike.charla)); },
   async pratt(g, n) { await g.say('pratt', pickFresh('talk_pratt', TRABAJO.pratt.charla)); },
-  async lou(g, n) { await g.say('lou', pickFresh('talk_lou', TRABAJO.lou.charla)); },
+  async lou(g, n) { if (await comprarOHablar(g, 'lou')) return; await g.say('lou', pickFresh('talk_lou', TRABAJO.lou.charla)); },
   async bud(g, n) { await g.say('bud', pickFresh('talk_bud', TRABAJO.bud.charla)); },
   async kowalski(g, n) { await g.say('kowalski', pickFresh('talk_kowalski', TRABAJO.kowalski.charla)); },
   async lucy(g, n) { await g.say('lucy', pickFresh('talk_lucy', TRABAJO.lucy.charla)); },
