@@ -7,6 +7,7 @@ import { paintCar, paintGap, shopInteriorExtra, paintMarquee } from './mayor.js'
 import { OESTE_PAINTERS } from './oeste.js';
 import { paintHouse, CASAS_PAINTERS } from './casas.js';
 import { INTERIOR_PAINTERS, sueloInterior } from './interiores.js';
+import { PLAZA_INT_PAINTERS, sueloPlazaInt } from './plaza_int.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
 import { ESCUELA_PAINTERS, ESCUELA_FACADES, ESCUELA_ROOF, ESCUELA_GAPS, sueloEscuela } from './escuela.js';
@@ -83,7 +84,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloPlazaInt(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -520,6 +521,7 @@ Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/cas
 Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
 Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
 Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.js)
+Object.assign(PAINTERS, PLAZA_INT_PAINTERS); // biblioteca y comisaría (art/plaza_int.js)
 const SIZES = { fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78] };
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];

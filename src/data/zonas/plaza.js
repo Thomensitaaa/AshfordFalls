@@ -86,8 +86,12 @@ export const PLAZA = {
     { kind: 'night', x: 25.5, y: 16.2, z: 40, color: 0xffe6a0, r: 40, glow: 0.6 }, { kind: 'night', x: 34.5, y: 16.2, z: 40, color: 0xffe6a0, r: 40, glow: 0.6 },
     { kind: 'night', x: 49.5, y: 7.5, z: 46, color: 0xfff0c0, r: 40, glow: 0.5 },
   ],
+  // biblioteca (9-20 h) y comisaría (siempre abierta); si está cerrada, INTERACT.libraryDoor dice la frase
+  doors: [
+    { id: 'libraryDoor', x: 11.5, y: 4.3, r: 0.7, to: 'biblioteca', tx: 10.5, ty: 8.9, dir: 'N', label: 'Entrar en la biblioteca', shop: 'library' },
+    { id: 'sheriffDoor', x: 45.5, y: 4.3, r: 0.7, to: 'comisaria', tx: 9.0, ty: 8.9, dir: 'N', label: 'Entrar en la Oficina del Sheriff' },
+  ],
   interact: [
-    { id: 'libraryDoor', x: 11.5, y: 4.3, r: 0.8, label: 'Biblioteca' },
     { id: 'notices', x: 7.5, y: 6.6, r: 1.0, label: 'Tablón de anuncios' },
     { id: 'statue', x: 13.5, y: 10.9, r: 1.2, label: 'Estatua de Elias Dalton' },
     { id: 'courtDoor', x: 29.5, y: 4.3, r: 0.9, label: 'Juzgado' },
@@ -95,7 +99,6 @@ export const PLAZA = {
     { id: 'fountain', x: 29.5, y: 12.9, r: 1.4, label: 'Fuente seca' },
     { id: 'fountainBack', x: 29.5, y: 9.2, r: 1.3, label: 'Fuente seca' },
     { id: 'flag', x: 40.5, y: 6.6, r: 0.9, label: 'Bandera' },
-    { id: 'sheriffDoor', x: 45.5, y: 4.3, r: 0.8, label: 'Oficina del Sheriff' },
     { id: 'garage', x: 52, y: 4.3, r: 1.2, label: 'Garaje' },
     { id: 'sheriffCar', x: 55.5, y: 6.2, r: 1.2, label: 'Coche del sheriff' },
     { id: 'pPhone', x: 49.5, y: 7.6, r: 1.0, label: 'Teléfono público' },

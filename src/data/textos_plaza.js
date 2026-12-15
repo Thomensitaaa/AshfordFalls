@@ -49,10 +49,8 @@ export const TALK_PLAZA = {
 };
 
 export const INTERACT_PLAZA = {
-  async libraryDoor(g) {
-    await g.say('jason', abierto(g, 9, 20)
-      ? 'La biblioteca municipal. Huele a papel viejo y a calefacción. Dentro alguien estornuda y veinte personas hacen "shhh". Hoy no vengo a leer.'
-      : 'Cerrada. Por la cristalera se ve la lámpara verde de recepción, encendida. Siempre se la dejan encendida.');
+  async libraryDoor(g) { // solo se oye cuando está cerrada: si está abierta, la puerta lleva dentro
+    await g.say('jason', 'Cerrada. Abren de nueve a ocho. Por la cristalera se ve la lámpara verde de recepción, encendida. Siempre se la dejan encendida.');
   },
   async notices(g) {
     await g.say('jason', pick([
