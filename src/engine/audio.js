@@ -17,6 +17,8 @@ const SONGS = {
   post: { bpm: 84, chords: [[53, 'maj7'], [50, 'min7'], [55, 'sus'], [48, 'maj7']], drums: 'lofi', arp: 'sparse', bass: 'whole', pad: 0.7, arpVol: 0.25 },
   casa: { bpm: 66, chords: [[48, 'maj7'], [45, 'min7'], [53, 'maj7'], [43, 'sus']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.8, arpVol: 0.22 },
   casaNoche: { bpm: 60, chords: [[45, 'min7'], [41, 'maj7'], [48, 'maj7'], [44, 'dim']], drums: 'none', arp: 'sparse', bass: 'whole', pad: 0.9, arpVol: 0.18 },
+  arcadeIn: { bpm: 132, chords: [[45, 'min'], [53, 'maj'], [48, 'maj'], [55, 'maj']], drums: 'synthwave', arp: 'up', bass: 'eighths', pad: 0.4, arpVol: 0.5 },
+  diner: { bpm: 96, chords: [[48, 'maj'], [57, 'min'], [53, 'maj'], [55, 'maj']], drums: 'light', arp: 'updown', bass: 'groove', pad: 0.5, arpVol: 0.3 },
   silence: null,
 };
 

@@ -8,6 +8,8 @@ import { NPCS_TRASERAS } from './npcs_traseras.js';
 import { NPCS_ELM } from './npcs_elm.js';
 import { NPCS_INTERIORES } from './npcs_interiores.js';
 import { NPCS_FERIA } from './npcs_feria.js';
+import { NPCS_ARCADE } from './npcs_arcade.js';
+import { NPCS_DINER } from './npcs_diner.js';
 
 export const JASON = {
   id: 'jason', name: 'Jason',
@@ -81,6 +83,8 @@ NPCS.push(...NPCS_ESCUELA); // Escuela
 NPCS.push(...NPCS_TRASERAS); // callejón
 NPCS.push(...NPCS_ELM);
 NPCS.push(...NPCS_FERIA); // museo y explanada de la Feria
+NPCS.push(...NPCS_ARCADE); // Kevin y Danny dentro del Galaxy Arcade
+NPCS.push(...NPCS_DINER); // Earl y Vern dentro de Dot's Diner
 export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 
 // Generador de peatones con ropa de la época

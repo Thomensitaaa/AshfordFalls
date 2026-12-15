@@ -12,6 +12,8 @@ import { GREET_FERIA, TALK_FERIA, INTERACT_FERIA } from './textos_feria.js';
 import { INTERACT_ESTE } from './textos_este.js';
 import { INTERACT_FAIRHAVEN } from './textos_fairhaven.js';
 import { INTERACT_COLINA, INTERACT_EMISORA } from './textos_colina.js';
+import { GREET_ARCADE, INTERACT_ARCADE } from './textos_arcade.js';
+import { GREET_DINER, INTERACT_DINER, TALK_DINER } from './textos_diner.js';
 
 export const ITEMS = {
   tape_terror: { name: 'Cinta: La Noche del Espantapájaros', desc: 'Devuelta sin rebobinar. Sección: TERROR.', genre: 'terror' },
@@ -372,6 +374,8 @@ Object.assign(GREET, GREET_FERIA); Object.assign(TALK, TALK_FERIA); Object.assig
 Object.assign(INTERACT, INTERACT_ESTE); // Calle Mayor este (el Arco)
 Object.assign(INTERACT, INTERACT_FAIRHAVEN); // Parque Fairhaven
 Object.assign(INTERACT, INTERACT_COLINA, INTERACT_EMISORA); // Colina del Canal 9 (falda y emisora)
+Object.assign(GREET, GREET_ARCADE); Object.assign(INTERACT, INTERACT_ARCADE); TALK.kevinArc = TALK.kevin; TALK.dannyArc = TALK.kevin; // Galaxy Arcade
+Object.assign(GREET, GREET_DINER); Object.assign(INTERACT, INTERACT_DINER); Object.assign(TALK, TALK_DINER); // Dot's Diner
 // Interiores de la Calle Mayor centro (cine, cómics, correos)
 import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';
 Object.assign(DOCS, DOCS_INT); Object.assign(GREET, GREET_INT); Object.assign(TALK, TALK_INT); Object.assign(INTERACT, INTERACT_INT);

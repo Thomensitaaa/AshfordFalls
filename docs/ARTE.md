@@ -11,7 +11,7 @@ Objetivo: que **todo** el pixel art de Ashford Falls (mapa, edificios, props, pe
 | **Personaje (frame)** | **34 × 52 px** (modelo 2, figura ≈ 24 × 46) a escala ×1; hojas en `assets/sprites/` |
 | Fachadas | Planas, de frente; la altura de un piso ≈ 38 px nativos (76 px en pantalla de mundo) |
 
-> ⚠️ **Provisional**: los NPC que aún no tienen hoja del modelo 2 (Ray, Dot, Mercer, Holloway, Gus, Whitaker, peatones y Danny) usan el generador antiguo de 20 × 32 px a escala ×2 (Danny ×1,5). Hay que dibujarles hojas con vistas de frente, espalda y perfil.
+> ⚠️ **Provisional**: los NPC que aún no tienen hoja del modelo 2 (Ray, Dot, Mercer, Holloway, Gus, Whitaker y peatones) usan el generador antiguo de 20 × 32 px a escala ×2. Hay que dibujarles hojas con vistas de frente, espalda y perfil.
 
 ## Estilo de detalle (inspirado en *FNAF: Into the Pit*)
 

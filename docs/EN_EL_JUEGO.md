@@ -109,6 +109,28 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Huellas de botas recientes** de varias personas, entre la carretera y el transmisor (flag `huellasEmisora`).
 - El interior y la subida a la antena quedan para el Cap. 4, como en MAPA.
 
+### Galaxy Arcade (interior)
+- Se entra por la puerta del arcade en la Calle Mayor centro (abierto hasta las 22 h).
+- Pared del fondo: neón **GALAXY ARCADE** con un planeta de anillos, la **tabla de récords de COMET RUN** y el póster del juego.
+- Ocho recreativas (la de **COMET RUN** en el centro; una «OUT OF ORDER» que solo da nieve), la máquina de cambio, dos pinballs (**STAR** y **SURF**), la mesa de air hockey y el mostrador de premios.
+- **Kevin y Danny** juegan dentro de 16 a 19.30 h.
+- Récords: 1. **RV.** 98.650 (Ray), 2. KEV, 3. ACE, 4. DAN… y 5. **PIP 00333**, una puntuación imposible (en COMET RUN todo da múltiplos de 50; flag `pipRecord`).
+- En la nieve de la máquina estropeada se forma un segundo «**SLEEP TIGHT**».
+- En el borde del air hockey, rayado: «**L.M. + D.O. 1979**» (Lisa Marsh y Daniel Okoro, dos de los 7).
+- Entre los premios, una **muñeca de los años 60** que nadie ha ganado.
+- El **sótano** del arcade (MAPA) aún no está.
+
+### Dot's Diner (interior)
+- Se entra por la puerta del diner (abierto hasta las 23 h). **Dot sigue atendiendo la terraza**; dentro están **Earl** (cocinero) y **Vern** (camionero de paso, hasta las 21 h).
+- Barra roja con tapa de formica menta y taburetes cromados, la cocina detrás (plancha, nevera, ventanilla), neón **DOT'S**, pizarra del menú, reservados de vinilo rojo y una gramola.
+- Si la misión de la cena está activa, Earl te manda a la terraza: la cena te la da Dot.
+- **Tablón de corcho**: «**COMET WATCH** — observación del cometa, jueves a las 21:00, aquí». El Día 1 es jueves. Su chincheta es la única roja (flag `cometWatchDiner`). Apunta a la reunión de los Vigilantes en el diner (BIBLIA).
+- **Foto de 1962**: vecinos delante del diner en la Feria del Cometa (Dot joven y pelirroja, Gus con pelo), **todos con el mismo broche de cometa** (flag `fotoDiner1962`).
+- **Reservado «RSV»**: «Jueves noche — no sentar a nadie»; **siete tazas** boca abajo.
+- Propina con una **moneda de 1962**; gramola sin nada posterior a 1965 y la **tecla B-7 tapada con cinta**.
+- En el perchero, un **chubasquero amarillo de niña, empapado**, aunque no ha llovido.
+- La «sala segura» del diner (baúl, REGLAS) todavía no está programada.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
@@ -128,6 +150,8 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Señora Pratt** | Correos (calle) | Vecina de la cola de correos. |
 | **Señora Delgado** | Correos | 32 años en correos; «cartas que llegan antes de escribirse». |
 | **Lou** | Galaxy Arcade | Encargado del arcade. |
+| **Earl** | Dot's Diner | Cocinero; «veinte años en esta plancha». |
+| **Vern** | Dot's Diner | Camionero de la madera (Medford–Portland). Vio la luz roja de la antena. |
 | **Bud** | Calle Mayor centro | Vecino. |
 | **Señora Kowalski y Lucy** | Calle Mayor centro | Vecina y niña de la calle. |
 | **Tommy** | Calle Mayor centro | Es **Tommy Briggs**, el nombrado del Día 1 (personaje principal). |
@@ -172,6 +196,13 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Piloto verde al ritmo de la luz roja | Emisora | La antena emite de verdad |
 | Cintas «ABRIL 62 — NO EMITIR» | Furgoneta | La emisión de 1962 |
 | Parabólica apuntando al pueblo | Emisora | La señal «escucha» las casas |
+| Récord «**PIP 00333**» (imposible) | Galaxy Arcade | Pip |
+| «SLEEP TIGHT» en la nieve | Galaxy Arcade | La señal de Pip |
+| «**L.M. + D.O. 1979**» en el air hockey | Galaxy Arcade | Lisa Marsh y Daniel Okoro (los 7) |
+| Cartel «**COMET WATCH**», jueves 21:00 | Dot's Diner | La reunión de los Vigilantes |
+| Foto de 1962 con el **broche del cometa** | Dot's Diner | Quién es Vigilante (Dot, Gus…) |
+| Reservado «RSV» con siete tazas | Dot's Diner | Los Vigilantes *(por definir)* |
+| Chubasquero amarillo empapado | Dot's Diner | *(por definir)* |
 
 ## 5. Horarios
 
@@ -182,6 +213,7 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Oficina del Sheriff | siempre |
 | Escuela (edificio) / gimnasio | 7-17 h / 7-21 h |
 | Museo | 10-18 h |
+| Galaxy Arcade / Dot's Diner | hasta las 22 h / hasta las 23 h |
 | ACE TV & Radio / Pawn & Loan / The Spillway | 9-18 h / 10-19 h / 16-24 h |
 
 ## 6. Diferencias con MAPA que hay que decidir

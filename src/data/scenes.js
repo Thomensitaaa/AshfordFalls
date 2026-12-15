@@ -76,6 +76,8 @@ export const STREET = {
     // interiores de cine, cómics y correos: shop = horario (env.open); si está cerrado, INTERACT[id] dice la frase
     { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, to: 'cinema', tx: 5.5, ty: 8.9, dir: 'N', label: 'Entrar en el Cine Rialto', shop: 'cinema' },
     { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, to: 'comics', tx: 7.0, ty: 7.9, dir: 'N', label: 'Entrar en Kapow Comics', shop: 'comics' },
+    { id: 'dinerDoor', x: 23.5, y: 4.3, r: 0.6, to: 'diner', tx: 7.0, ty: 6.9, dir: 'N', label: "Entrar en Dot's Diner", shop: 'diner' },
+    { id: 'arcadeDoor', x: 32.5, y: 4.3, r: 0.6, to: 'arcade', tx: 8.0, ty: 7.9, dir: 'N', label: 'Entrar en el Galaxy Arcade', shop: 'arcade' },
     { id: 'postDoor', x: 69.5, y: 4.3, r: 0.6, to: 'post', tx: 7.5, ty: 7.9, dir: 'N', label: 'Entrar en Correos', shop: 'post' },
   ],
   points: {
