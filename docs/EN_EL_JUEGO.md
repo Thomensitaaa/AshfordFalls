@@ -128,6 +128,16 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - **Cuadro eléctrico** con la nota de Lou: «NO TOCAR EL 7». El fusible 7 alimenta algo que se mete en la pared hacia la calle (flag `fusible7`; para la mecánica de electricidad).
   - **Tapa de registro** hacia el colector de la Calle Mayor: trabada de óxido, desde arriba no se mueve (flag `registroArcade`). Desde el colector se abre empujando (flag `registroAbierto`), y después se puede bajar y subir por ella.
 
+### Cuadro eléctrico de la Calle Mayor
+- Armario gris del ayuntamiento («PELIGRO — ALTA TENSIÓN»), con la cerradura forzada hace tiempo. Está en la acera, junto a la pared del arcade, en la boca del callejón hacia el cine (`data/cuadro.js`).
+- **Tres palancas**, una por tramo de farolas: **videoclub y diner**, **arcade**, **cine y cómics**. Apagar un tramo deja esas farolas apagadas por la noche (de día no se nota). Sube el miedo y da sitio a los Rezagados.
+- **Interruptor «7»** (sin etiqueta, con un 7 a rotulador): no enciende ninguna farola, pero da luz a **tres bombillas de obra en el colector**.
+  - Bajo esas bombillas el Rezagado se queda quieto.
+  - Al subirlo se oye un zumbido bajo el asfalto y sale luz amarilla por el socavón (flags `cuadro7`, `cuadro7Visto`).
+  - Enlaza con la nota de Lou en el sótano del arcade, «NO TOCAR EL 7».
+- Si no hay corriente (apagones del guion), el cuadro no hace nada, y los apagones del guion mandan sobre el cuadro.
+- Estado guardado en `st.farolas` y `st.flags.cuadro7`.
+
 ### Socavón de las obras y colector de la Calle Mayor
 - **Socavón**: en la calzada de la Calle Mayor centro, frente al arcade (x 37–38). Agujero tapado a medias con tablones, la escalera de los obreros asomando y cuatro vallas. Se baja con E (no se cae uno al pasar).
 - **Colector** (escena `colector`, 30 × 5): alcantarilla pluvial de ladrillo. A oscuras: solo entra luz por el socavón (de día y con las farolas). Música propia (`colector`). Sin criaturas por ahora.

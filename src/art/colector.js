@@ -3,8 +3,9 @@
 // cabría Kevin, los pates que suben al registro del sótano del arcade, la placa de 1954, la grieta que deja ver la
 // piedra del Conducto Bajo de 1934 y, al este, el techo hundido del socavón de las obras con la escalera de los obreros.
 // Suelos: 'colector' (ladrillo) y 'reguera' (el canalillo central, con un hilo de agua en plena sequía).
-// Objetos: escombros y, en la calle, el socavón tapado con tablones.
-import { rect, shade, hash2, rng, pixelText, pixelTextW } from '../util.js';
+// Objetos: escombros y, en la calle, el socavón tapado con tablones y el cuadro eléctrico (data/cuadro.js).
+import { rect, shade, hash2, rng, pixelText, pixelTextW, mkCanvas } from '../util.js';
+import { box } from './props.js';
 
 const line = (x, ax, ay, bx, by, c, t = 1) => { const n = Math.max(1, Math.round(Math.max(Math.abs(bx - ax), Math.abs(by - ay)))); for (let k = 0; k <= n; k++) rect(x, ax + (bx - ax) * k / n, ay + (by - ay) * k / n, t, t, c); };
 
@@ -101,7 +102,30 @@ export function sueloColector(t, fx, fy, px, py, n) {
 }
 
 // ---------------------------------------------------------------- objetos
+function face(o, a0, a1, b, z0, z1, draw) {
+  const w = Math.round((a1 - a0) * 16), h = Math.round(z1 - z0);
+  const [f, fx] = mkCanvas(w, h), [fe, fex] = mkCanvas(w, h);
+  draw(fx, fex, w, h);
+  const [X, Y] = o.P(a0, b, z1);
+  o.x.drawImage(f, Math.round(X), Math.round(Y)); o.ex.drawImage(fe, Math.round(X), Math.round(Y));
+}
 export const COLECTOR_PAINTERS = {
+  // Cuadro eléctrico de la calle: armario gris del ayuntamiento, puerta forzada entreabierta, cartel de peligro
+  cuadroCalle(o) {
+    const { x, P } = o, c = '#7a8088';
+    box(x, P, 0.15, 0.3, 0.85, 0.75, 0, 34, shade(c, 0.12), c, shade(c, -0.35));
+    face(o, 0.15, 0.85, 0.75, 0, 34, (f, fe, w, h) => {
+      rect(f, 0, 0, w, h, shade(c, -0.05)); rect(f, 0, 0, w, 1, shade(c, 0.25)); rect(f, (w >> 1), 2, 1, h - 4, shade(c, -0.3));
+      rect(f, 2, 4, w - 4, 6, '#e8c020'); for (let i = 2; i < w - 2; i += 3) rect(f, i, 9, 2, 1, '#1a1a1a');
+      pixelText(f, '!', (w >> 1) - 1, 4, '#1a1a1a');
+      rect(f, (w >> 1) + 2, 16, 2, 3, '#4a4a50'); rect(f, (w >> 1) + 2, 17, 1, 1, '#c8c8d0');                 // cerradura forzada
+      rect(f, 3, 22, 4, 1, '#5a6068'); rect(f, 3, 24, 4, 1, '#5a6068');                                        // rejilla
+      rect(f, 0, h - 2, w, 2, '#3a3e44');
+    });
+    // la puerta, entreabierta, con las palancas dentro
+    const [dx, dy] = P(0.85, 0.75, 32); rect(x, dx, dy, 3, 30, '#5a6068'); rect(x, dx + 1, dy + 8, 1, 2, '#c8283c');
+    const [sx, sy] = P(0.6, 0.3, 36); rect(x, sx, sy - 2, 6, 2, '#5a6068'); rect(x, sx + 1, sy - 3, 4, 1, '#8a9098');
+  },
   // Escombros del socavón: tierra seca, cascotes de asfalto, ladrillos y un tablón
   escombros(o, p) {
     const { x, P } = o, r = rng(p.seed || 5);

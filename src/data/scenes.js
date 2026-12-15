@@ -22,6 +22,8 @@ add('mailbox', 70, 6); add('newsbox', 47, 6); add('bench', 55, 6); add('trash', 
 add('phone', 50, 12, { id: 'phone2' }); add('hydrant', 61, 12); add('trash', 46, 12); [43, 59, 70].forEach(x => add('bench', x, 14)); add('planter', 66, 15);
 add('planter', 18, 15);
 for (let x = 0; x < 80; x++) add('hedge', x, 17);
+// cuadro eléctrico de la calle, en la boca del callejón entre el arcade y el cine (data/cuadro.js)
+add('cuadroCalle', 40, 4);
 // socavón de las obras en la calzada, frente al arcade: tablones y vallas (baja al colector)
 add('socavon', 37, 9, { fw: 2 }); add('barrier', 36, 8); add('barrier', 39, 8); add('barrier', 36, 10, { block: false }); add('barrier', 39, 10, { block: false });
 for (let y = 7; y <= 11; y++) add('barrier', 79, y);   // el lado oeste enlaza con la Calle Mayor oeste
@@ -132,6 +134,7 @@ export const STREET = {
     { id: 'hwDoor', x: 5.5, y: 4.3, r: 0.6, label: 'Ferretería' },
     { id: 'dinerDoor', x: 23.5, y: 4.3, r: 0.6, label: "Dot's Diner" },
     { id: 'arcadeDoor', x: 32.5, y: 4.3, r: 0.6, label: 'Galaxy Arcade' },
+    { id: 'cuadroCalle', x: 40.5, y: 4.8, r: 1.0, label: 'Cuadro eléctrico' },
     { id: 'barrierR', x: 78.8, y: 9.5, r: 1.2, label: 'Calle cortada' },
     { id: 'cinemaDoor', x: 49.5, y: 4.3, r: 0.7, label: 'Cine Rialto' },
     { id: 'comicsDoor', x: 58.5, y: 4.3, r: 0.6, label: 'Kapow Comics' },

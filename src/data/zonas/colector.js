@@ -6,6 +6,8 @@ import { paintColectorBack, COL } from '../../art/colector.js';
 
 const op = [];
 const s = (kind, x, y, o = {}) => op.push({ kind, x, y, ...o });
+// bombillas de obra colgadas (solo con el interruptor «7» del cuadro de la calle: data/cuadro.js)
+[5, 13, 20].forEach((x, i) => s('cjBombilla', x, 1, { light: 'never', id: 'colObra' + (i + 1), block: false }));
 s('escombros', 23, 0, { seed: 3 }); s('escombros', 28, 1, { seed: 7 }); s('escombros', 27, 3, { seed: 11, block: false });
 const tx = px => px / 16; // de px de la pared a casillas
 
@@ -31,6 +33,7 @@ export const COLECTOR = {
     if (g._colT <= 0) { g._colT = 1.8 + Math.random() * 2.5; if (g.audio && g.audio.ready) g.audio.play('gota', { vol: 0.03 + Math.random() * 0.03 }); }
   },
   lights: [
+    ...[5, 13, 20].map((x, i) => ({ kind: 'never', x: x + 0.5, y: 1.5, z: 50, color: 0xffd080, r: 110, glow: 0.8, k: 0.75, flicker: 0.08, id: 'colObra' + (i + 1) })),
     { kind: 'day', x: tx(COL.socavon) + 1.6, y: 0.8, z: 50, color: 0xfff0d0, r: 90, k: 0.55, glow: 0.4 },
     { kind: 'lamp', x: tx(COL.socavon) + 1.6, y: 0.8, z: 50, color: 0xffb860, r: 70, k: 0.35, glow: 0.3 },
   ],

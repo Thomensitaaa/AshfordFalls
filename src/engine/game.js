@@ -4,6 +4,7 @@ import { MONEY_START, fmt } from '../data/tiendas.js';
 import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './linterna.js';
 import { entrarEscenaRez, updateRezSub } from './rezagados.js';
 import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
+import { farolasOverride } from '../data/cuadro.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -410,7 +411,7 @@ export class Game {
     for (const b of this.scene.buildings || []) if (!(b.id in env.open)) env.open[b.id] = b.gap ? true : b.openUntil ? h >= (b.openFrom ?? 7) && h < b.openUntil : true; // horario de tiendas de otras zonas
     if (this.scene.openAt) Object.assign(env.open, this.scene.openAt(ha));
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
-    env.lightOverride = this.st.lightOverride;
+    const fo = farolasOverride(this); env.lightOverride = Object.keys(fo).length ? { ...fo, ...this.st.lightOverride } : this.st.lightOverride; // cuadro eléctrico de la calle (data/cuadro.js)
     this.world.updateLights(env, dt);
     this.world.updateFades(p.x, p.y);
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
