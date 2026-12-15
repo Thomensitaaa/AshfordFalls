@@ -8,6 +8,7 @@ import { GREET_INT2, TALK_INT2, INTERACT_INT2 } from './textos_int2.js';
 import { GREET_ESCUELA, TALK_ESCUELA, INTERACT_ESCUELA } from './textos_escuela.js';
 import { GREET_TRASERAS, TALK_TRASERAS, INTERACT_TRASERAS } from './textos_traseras.js';
 import { GREET_ELM, TALK_ELM, INTERACT_ELM } from './textos_elm.js';
+import { GREET_FERIA, TALK_FERIA, INTERACT_FERIA } from './textos_feria.js';
 
 export const ITEMS = {
   tape_terror: { name: 'Cinta: La Noche del Espantapájaros', desc: 'Devuelta sin rebobinar. Sección: TERROR.', genre: 'terror' },
@@ -364,6 +365,7 @@ Object.assign(GREET, GREET_ESCUELA); Object.assign(TALK, TALK_ESCUELA); Object.a
 Object.assign(GREET, GREET_TRASERAS); Object.assign(TALK, TALK_TRASERAS); Object.assign(INTERACT, INTERACT_TRASERAS); // callejón y patios
 // Elm Street
 Object.assign(GREET, GREET_ELM); Object.assign(TALK, TALK_ELM); Object.assign(INTERACT, INTERACT_ELM);
+Object.assign(GREET, GREET_FERIA); Object.assign(TALK, TALK_FERIA); Object.assign(INTERACT, INTERACT_FERIA); // museo y explanada de la Feria
 // Interiores de la Calle Mayor centro (cine, cómics, correos)
 import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';
 Object.assign(DOCS, DOCS_INT); Object.assign(GREET, GREET_INT); Object.assign(TALK, TALK_INT); Object.assign(INTERACT, INTERACT_INT);
