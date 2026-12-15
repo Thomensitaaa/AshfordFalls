@@ -23,6 +23,7 @@ export const ARCADE = {
   props: ap,
   bounds: { x0: 0, y0: 0, x1: 16, y1: 9 },
   exit: { x0: 7.2, x1: 8.8, y: 8.62, to: 'street', tx: 32.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
+  doors: [{ id: 'arcSotano', x: 14.4, y: 0.6, r: 0.7, to: 'arcadeSotano', tx: 3.4, ty: 1.3, dir: 'S', need: 'llaveSotano', label: 'Puerta del sótano' }],
   edges: ['door'],
   points: { door: [8.0, 8.4], entry: [8.0, 7.9], louIn: [13.8, 6.4], kevArc: [8.5, 1.45], danArc: [9.4, 1.75], danArc2: [7.6, 1.9], danArc3: [10.5, 3.4] },
   lights: [
@@ -41,7 +42,7 @@ export const ARCADE = {
     { id: 'arcBoxeo', x: 7.5, y: 0.9, r: 0.8, label: 'Recreativa' },
     { id: 'arcRota', x: 10.5, y: 0.9, r: 0.8, label: 'Recreativa estropeada' },
     { id: 'arcCambio', x: 12.5, y: 0.9, r: 0.8, label: 'Máquina de cambio' },
-    { id: 'arcPoster', x: 14.0, y: 0.5, r: 1.2, label: 'Póster de COMET RUN' },
+    { id: 'arcPoster', x: 13.3, y: 0.5, r: 1.0, label: 'Póster de COMET RUN' },
     { id: 'arcNeon', x: 8.0, y: 0.3, r: 1.5, label: 'Neón', pri: 0.3 },
     { id: 'arcPinball', x: 1.0, y: 3.9, r: 1.2, label: 'Pinball' },
     { id: 'arcPinball2', x: 1.0, y: 7.9, r: 1.2, label: 'Pinball' },

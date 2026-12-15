@@ -469,8 +469,8 @@ export class Game {
     this.actCD = (this.actCD || 0) - dt;
     if (T && this.actCD <= 0 && I.consume('act')) this.doInteract(T);
   }
-  // Puertas con horario (d.shop): solo se entra si la tienda está abierta
-  doorOpen(d) { return !d.shop || !!(this.env.open && this.env.open[d.shop]); }
+  // Puertas con horario (d.shop) o con llave (d.need): si no se puede entrar, se lanza INTERACT[d.id]
+  doorOpen(d) { return (!d.need || this.has(d.need)) && (!d.shop || !!(this.env.open && this.env.open[d.shop])); } // d.need: hace falta una llave
   findTarget() {
     const p = this.player, f = DIR_VEC[p.dir], sc = this.scene;
     let best = null, bs = 1e9;

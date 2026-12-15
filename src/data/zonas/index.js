@@ -11,7 +11,7 @@ import { PLAZA } from './plaza.js';
 import { BIBLIOTECA } from './biblioteca.js'; import { COMISARIA } from './comisaria.js'; import { JUZGADO } from './juzgado.js';
 import { ESCUELA_PASILLO, GIMNASIO } from './escuela_int.js';
 import { ESCUELA } from './escuela.js';
-import { MAYOR_ESTE } from './mayor_este.js'; import { FAIRHAVEN } from './fairhaven.js'; import { COLINA } from './colina.js'; import { ARCADE } from './arcade.js'; import { DINER } from './diner.js'; import { FERRETERIA } from './ferreteria.js'; import { EMISORA } from './emisora.js'; import { FERIA } from './feria.js'; import { MUSEO } from './museo.js';
+import { MAYOR_ESTE } from './mayor_este.js'; import { FAIRHAVEN } from './fairhaven.js'; import { COLINA } from './colina.js'; import { ARCADE } from './arcade.js'; import { ARCADE_SOTANO } from './arcade_sotano.js'; import { DINER } from './diner.js'; import { FERRETERIA } from './ferreteria.js'; import { EMISORA } from './emisora.js'; import { FERIA } from './feria.js'; import { MUSEO } from './museo.js';
 import { CALLEJON } from './callejon.js'; import { PATIOS } from './patios.js';
 import { CASA_SALON } from './casa_salon.js'; import { CASA_PASILLO } from './casa_pasillo.js'; import { CASA_JASON } from './casa_jason.js'; import { CASA_MAMA } from './casa_mama.js'; import { CASA_SOTANO } from './casa_sotano.js';
 export const ZONAS = {
@@ -23,7 +23,7 @@ export const ZONAS = {
   escuelaPasillo: ESCUELA_PASILLO, gimnasio: GIMNASIO, // interiores de la escuela
   mayorEste: MAYOR_ESTE, // Calle Mayor este: el Arco
   fairhaven: FAIRHAVEN, // Parque Fairhaven (cerrado desde 1979)
-  arcade: ARCADE, // Galaxy Arcade por dentro
+  arcade: ARCADE, arcadeSotano: ARCADE_SOTANO, // Galaxy Arcade por dentro y su sótano
   diner: DINER, // Dot's Diner por dentro
   ferreteria: FERRETERIA, // Ferretería de Gus por dentro
   colina: COLINA, emisora: EMISORA, // Colina del Canal 9: la falda (casa de Whitaker) y la explanada de la emisora

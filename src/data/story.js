@@ -12,7 +12,7 @@ import { GREET_FERIA, TALK_FERIA, INTERACT_FERIA } from './textos_feria.js';
 import { INTERACT_ESTE } from './textos_este.js';
 import { INTERACT_FAIRHAVEN } from './textos_fairhaven.js';
 import { INTERACT_COLINA, INTERACT_EMISORA } from './textos_colina.js';
-import { GREET_ARCADE, INTERACT_ARCADE } from './textos_arcade.js';
+import { GREET_ARCADE, INTERACT_ARCADE, ITEMS_ARCADE, INTERACT_ARCADE_SOTANO, kevinLlave } from './textos_arcade.js';
 import { GREET_DINER, INTERACT_DINER, TALK_DINER } from './textos_diner.js';
 import { INTERACT_FERRETERIA } from './textos_ferreteria.js';
 import { ITEMS_TIENDA, comprarOHablar } from './tiendas.js';
@@ -196,6 +196,7 @@ export const TALK = {
   },
   async kevin(g, n) {
     const K = t => g.say('kevin', t);
+    if (await kevinLlave(g, n)) return; // dentro del arcade: la llave del sótano
     await K('¿Juegas a COMET RUN? Alguien con las iniciales R.V. tiene el récord en TODAS las máquinas del pueblo. Hasta en la del videoclub.');
     await g.say('danny', 'Dicen que es una chica. Dicen que juega sin mirar la pantalla.');
     if (!g.sideStep('sq_record')) g.side('sq_record', g.has('moneda') ? 'play' : 'coin');
@@ -381,7 +382,7 @@ Object.assign(GREET, GREET_FERIA); Object.assign(TALK, TALK_FERIA); Object.assig
 Object.assign(INTERACT, INTERACT_ESTE); // Calle Mayor este (el Arco)
 Object.assign(INTERACT, INTERACT_FAIRHAVEN); // Parque Fairhaven
 Object.assign(INTERACT, INTERACT_COLINA, INTERACT_EMISORA); // Colina del Canal 9 (falda y emisora)
-Object.assign(GREET, GREET_ARCADE); Object.assign(INTERACT, INTERACT_ARCADE); TALK.kevinArc = TALK.kevin; TALK.dannyArc = TALK.kevin; // Galaxy Arcade
+Object.assign(GREET, GREET_ARCADE); Object.assign(INTERACT, INTERACT_ARCADE, INTERACT_ARCADE_SOTANO); Object.assign(ITEMS, ITEMS_ARCADE); TALK.kevinArc = TALK.kevin; TALK.dannyArc = TALK.kevin; // Galaxy Arcade
 Object.assign(GREET, GREET_DINER); Object.assign(INTERACT, INTERACT_DINER); Object.assign(TALK, TALK_DINER); // Dot's Diner
 Object.assign(INTERACT, INTERACT_FERRETERIA); // Ferretería de Gus
 // Interiores de la Calle Mayor centro (cine, cómics, correos)

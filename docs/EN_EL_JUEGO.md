@@ -120,7 +120,13 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - En la nieve de la máquina estropeada se forma un segundo «**SLEEP TIGHT**».
 - En el borde del air hockey, rayado: «**L.M. + D.O. 1979**» (Lisa Marsh y Daniel Okoro, dos de los 7).
 - Entre los premios, una **muñeca de los años 60** que nadie ha ganado.
-- El **sótano** del arcade (MAPA) aún no está.
+- **Sótano del arcade** (escena `arcadeSotano`): puerta «STAFF ONLY» al fondo, a la derecha, bajo el póster.
+  - **La llave**: Kevin la tiene, porque se la cogió a Lou del bote de premios. A partir de la segunda charla con él en el arcade cuenta que bajó con Danny y vio una COMET RUN encendida sin enchufar. Solo te da la llave si llevas linterna. Si Lou está, no te deja tocar la puerta.
+  - **Dentro está a oscuras**: la bombilla está fundida y solo hay luz de la pantalla verde, la escalera y la rejilla. Sin linterna el miedo sube.
+  - **Qué hay**: recreativas muertas, una COMET RUN viejísima **desenchufada y encendida** con «RV.» en pantalla (sube el miedo; flag `cometRunSotano`), cajas de fichas, la caja precintada «LOU — NO!», premios viejos, un pinball «OLD» y una rejilla a la acera.
+  - **Calendario de 1979** parado en agosto, con el **martes 14** en rojo (El Túnel de Fairhaven; flag `calendario1979`).
+  - **Cuadro eléctrico** con la nota de Lou: «NO TOCAR EL 7». El fusible 7 alimenta algo que se mete en la pared hacia la calle (flag `fusible7`; para la mecánica de electricidad).
+  - **Tapa de registro** hacia el colector de la Calle Mayor: trabada de óxido, hace falta una palanca o alguien que sepa (flag `registroArcade`). El colector todavía no está.
 
 ### Dot's Diner (interior)
 - Se entra por la puerta del diner (abierto hasta las 23 h). **Dot atiende detrás de la barra**; con ella están **Earl** (cocinero, en la plancha) y **Vern** (camionero de paso, en la barra hasta las 21 h).

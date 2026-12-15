@@ -49,6 +49,40 @@ export function paintArcadeBack(x, ex, W, H) {
   const kx = W - 8, ky = 9;
   for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j <= 16) rect(x, kx + i, ky + j, 1, 1, i * i + j * j > 11 ? '#c8c0d8' : '#f4efe0');
   rect(x, kx, ky - 3, 1, 3, '#1a1a24'); rect(x, kx, ky, 2, 1, '#1a1a24');
+  // puerta del sótano (esquina derecha, bajo el póster): metal pintado, cartel STAFF ONLY y candado
+  const dx = W - 36, dw = 26, dy = H - 37;
+  rect(x, dx - 2, dy - 2, dw + 4, H - 3 - dy + 2, '#0a0614'); rect(x, dx, dy, dw, H - 3 - dy, '#3a3450');
+  rect(x, dx, dy, dw, 1, '#5a5478'); rect(x, dx, dy, 1, H - 3 - dy, '#4a4468'); rect(x, dx + dw - 1, dy, 1, H - 3 - dy, '#24203a');
+  rect(x, dx + 2, dy + 4, dw - 4, 13, '#f4efe0'); ctext(x, 'STAFF', dx + 2, dw - 4, dy + 5, '#c8283c'); ctext(x, 'ONLY', dx + 2, dw - 4, dy + 11, '#c8283c');
+  rect(x, dx + dw - 5, dy + 20, 3, 2, '#c8c0a8'); rect(x, dx + dw - 5, dy + 23, 3, 4, '#d8b048'); rect(x, dx + dw - 4, dy + 24, 1, 1, '#3a2a10');
+  for (let j = dy + 20; j < H - 4; j += 6) rect(x, dx + 2, j, dw - 4, 1, '#34304a');
+}
+
+// ---------------------------------------------------------------- sótano del arcade (pared del fondo)
+// Bloques de hormigón sudados, tuberías, el cuadro eléctrico de Lou, una rejilla de ventilación a la calle
+// y un calendario parado en agosto de 1979 (el 14 marcado: El Túnel de Fairhaven).
+export function paintArcadeSotanoBack(x, ex, W, H) {
+  for (let j = 0; j < H; j += 8) for (let i = ((j / 8) & 1) * 10 - 10; i < W; i += 20) {
+    const c = shade('#5a5862', (hash2(i, j, 43) - 0.5) * 0.16);
+    rect(x, Math.max(0, i), j, 19, 7, c); rect(x, Math.max(0, i), j + 7, 20, 1, '#34323a'); rect(x, i + 19, j, 1, 8, '#34323a');
+  }
+  // humedad y salitre desde el suelo
+  for (let i = 0; i < W; i++) { const hh = 8 + Math.round(5 * Math.sin(i / 9) + 4 * hash2(i, 0, 11)); for (let j = H - hh; j < H; j++) if (hash2(i, j, 13) > 0.35) rect(x, i, j, 1, 1, hash2(i, j, 3) > 0.8 ? '#8a8a80' : '#3e4440'); }
+  // tuberías bajo el techo y bajante
+  rect(x, 0, 5, W, 4, '#6a6058'); rect(x, 0, 5, W, 1, '#8a8078'); for (let i = 30; i < W; i += 46) rect(x, i, 4, 3, 6, '#3a342e');
+  rect(x, 50, 11, W - 50, 2, '#8a5a3a'); rect(x, 50, 11, W - 50, 1, '#aa7a52');
+  rect(x, 196, 9, 4, H - 12, '#5a5450'); rect(x, 196, 9, 1, H - 12, '#7a746e'); rect(x, 194, H - 6, 8, 3, '#3a3430');
+  // rejilla de ventilación a la acera (de noche se cuela la luz de la calle)
+  const vx = 112, vy = 3; rect(x, vx - 1, vy - 1, 26, 10, '#2a2a30'); for (let i = 0; i < 24; i += 3) { rect(x, vx + i, vy, 2, 8, '#14141a'); rect(ex, vx + i, vy, 2, 8, 'rgba(255,200,120,0.18)'); }
+  // cuadro eléctrico con la nota de Lou
+  const fx = 66, fy = 20; rect(x, fx, fy, 16, 22, '#4a4e56'); rect(x, fx + 1, fy + 1, 14, 20, '#6a6e76'); rect(x, fx + 7, fy + 1, 1, 20, '#3a3e46');
+  rect(x, fx + 12, fy + 9, 2, 4, '#2a2a2e'); rect(x, fx + 3, fy + 6, 8, 10, '#f4efe0'); for (let k = 0; k < 4; k++) rect(x, fx + 4, fy + 8 + k * 2, 5 + (k % 2), 1, '#3a3a6a');
+  rect(x, fx + 6, fy - 12, 2, 12, '#2a2a2e'); rect(x, fx + 10, fy + 22, 2, H - fy - 24, '#2a2a2e');
+  // calendario de 1979, parado en agosto, con el 14 en rojo
+  const cx = 168, cy = 20; rect(x, cx, cy, 14, 18, '#d8d0b8'); rect(x, cx, cy, 14, 5, '#3a5a8a'); pixelText(x, '79', cx + 3, cy + 6, '#2a2a3a');
+  for (let k = 0; k < 12; k++) rect(x, cx + 1 + (k % 4) * 3, cy + 12 + Math.floor(k / 4) * 2, 2, 1, k === 6 ? '#c8283c' : '#8a8478');
+  // marcas de tiza: alguien contó algo (palotes) junto a la escalera
+  for (let k = 0; k < 7; k++) rect(x, 40 + k * 2 + (k === 4 ? 1 : 0), 34, 1, 6, '#c8c8c0'); rect(x, 39, 37, 11, 1, '#c8c8c0');
 }
 
 // ---------------------------------------------------------------- objetos
@@ -64,6 +98,30 @@ function pantalla(f, fe, X, Y, w, h, game, seed) {
   else if (game === 'nieve') { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (hash2(i + seed, j, 5) > 0.55) rect(fe, X + i, Y + j, 1, 1, hash2(i, j, 7) > 0.5 ? '#e0e0e8' : '#8a8a96'); }
 }
 export const ARCADE_PAINTERS = {
+  // Recreativa vieja del sótano, sin enchufar (el cable cuelga)… y con la pantalla encendida. Medio tapada con una sábana.
+  recreativaVieja(o, p) {
+    const { x, P } = o, c = '#3a3a44';
+    box(x, P, 0.08, 0.12, 0.92, 0.7, 0, 52, shade(c, 0.1), c, shade(c, -0.35));
+    top(o, 0.12, 0.88, 0.7, 0.92, 22, shade(c, 0.1));
+    face(o, 0.08, 0.92, 0.7, 0, 52, (f, fe, w, h) => {
+      rect(f, 0, 0, w, h, shade(c, -0.1)); rect(f, 1, 1, w - 2, 7, '#4a3a2a'); pixelText(f, 'C-RUN', 1, 2, '#8a7a5a');
+      rect(f, 1, 10, w - 2, 16, '#14141a'); rect(f, 2, 11, w - 4, 14, '#04080a'); rect(fe, 2, 11, w - 4, 14, '#06201a');
+      const E = (a, b, cc) => { pixelText(f, a, 2, b, cc); pixelText(fe, a, 2, b, cc); };
+      E('RV.', 15, '#80ffd0');
+      // la sábana que alguien retiró a medias, colgando del lado izquierdo
+      for (let j = 0; j < h - 4; j++) { const ww = 4 + Math.round(2 * Math.sin(j * 0.3)); for (let i = 0; i < ww; i++) rect(f, i, j + 2, 1, 1, (i + j) % 5 ? '#c8c4b8' : '#a8a498'); }
+      rect(f, 3, 34, w - 6, 10, shade(c, -0.3)); pixelText(f, '25', (w >> 1) - 4, 40, '#7a7480');
+      rect(f, 0, h - 3, w, 3, '#0a0a0e');
+    });
+    // cable desenchufado en el suelo
+    const [kx, ky] = P(0.8, 0.85, 0); for (let i = 0; i < 9; i++) rect(x, kx + i, ky - 1 + Math.round(Math.sin(i * 0.8)), 1, 1, '#1a1a1e'); rect(x, kx + 9, ky - 2, 2, 2, '#8a8a90');
+  },
+  // Tapa de registro de hierro en el suelo (baja al colector de la Calle Mayor)
+  tapaRegistro(o) {
+    const { x, P } = o, [cx, cy] = P(0.5, 0.5, 0);
+    for (let j = -3; j <= 3; j++) for (let i = -9; i <= 9; i++) { const d = (i * i) / 81 + (j * j) / 9; if (d <= 1) rect(x, cx + i, cy + j, 1, 1, d > 0.7 ? '#2a2620' : (i + j * 3) % 4 ? '#4a443a' : '#5a5446'); }
+    rect(x, cx - 4, cy, 8, 1, '#6a3a20'); rect(x, cx - 2, cy - 1, 4, 1, '#7a4a28'); rect(x, cx + 5, cy - 2, 2, 1, '#8a8478');
+  },
   // Recreativa de frente. p: c (mueble), m (color de la marquesina), game, seed, broken
   recreativa(o, p) {
     const { x, P } = o, c = p.c || '#3a2a5a', m = p.m || PINK;
