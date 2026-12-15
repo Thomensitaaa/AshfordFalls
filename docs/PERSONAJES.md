@@ -65,3 +65,4 @@ Familias fundadoras que creen que entregar niños a Pip protege al pueblo. Organ
 
 ## Peatones y otros
 - Vecinos generados al azar con ropa de la época. Comentan el cometa, el embalse, Fairhaven y sus sueños con agua.
+- **Vecinos con nombre**: los secundarios que ya están en el juego (tenderos, vecinos, la guía del museo, la voluntaria de la Feria…) están en [`EN_EL_JUEGO.md`](EN_EL_JUEGO.md#3-personajes-secundarios-inventados).

@@ -83,7 +83,7 @@ Resumen rápido (los números son los del mapa visual):
 - **Escenas**:
   1. *Calle Mayor oeste* (ferretería, Rewind Video, ranchera de Ray) ← Barrio residencial · → centro · ↑ tiendas · ↓ socavón de las obras.
   2. *Calle Mayor centro* (diner, parquecillo, cabina) ← oeste · → este · ↑ Dot's Diner · ↑ Plaza (Biblioteca y Comisaría).
-  3. *Calle Mayor este · el Arco* (Galaxy Arcade, el Arco) ← centro · → Museo · ↑ arcade · ⇡ escalera de mantenimiento del Arco (Kevin).
+  3. *Calle Mayor este · el Arco* (Galaxy Arcade, el Arco) ← centro · → Museo · ↑ arcade · ⇡ escalera de mantenimiento del Arco (Kevin). *En el juego: el arcade está en el centro y aquí hay ACE TV & Radio, Pawn & Loan y The Spillway (ver [`EN_EL_JUEGO.md`](EN_EL_JUEGO.md)).*
   4. Interiores: Rewind Video (tienda + trastienda), Dot's Diner, Galaxy Arcade (+ sótano), Ferretería de Gus.
 - **Quién**: Ray y Jason (Rewind Video), Dot, Gus, Kevin (pasa las tardes en el arcade), la señora Holloway (banco, por la mañana), peatones.
 - **Salas seguras**: **Rewind Video** (baúl común en la trastienda). **Dot's Diner** hasta que en el Cap. 3 se descubre que Dot es Vigilante: entonces deja de serlo (y su baúl se vacía *(provisional)*).

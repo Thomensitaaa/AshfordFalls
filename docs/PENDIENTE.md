@@ -13,9 +13,17 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Nombre del hermano pequeño de Kevin
 - [ ] Nombres y textos definitivos de los 5 finales
 - [ ] Filtro opcional de gore en las opciones
+- [ ] ¿**Doc Pruitt** (farmacia) es pariente de Ruth Ann Pruitt?
+- [ ] ¿El **señor Fitch** (plaza) es el padre de Robert Fitch, uno de los 7 de Fairhaven?
+- [ ] ¿Qué pasó en **1971** (banderín del gimnasio)? ¿Y por qué el museo fotocopió los **nacimientos de 1968**?
+- [ ] ¿De quién es la **cajita de música de 1962** de la casa de empeños?
+- [ ] ¿El Galaxy Arcade se queda en la Calle Mayor centro (como en el juego) o va junto al Arco (como en MAPA)?
+- [ ] Revisar todo lo marcado *(provisional)* en [`EN_EL_JUEGO.md`](EN_EL_JUEGO.md)
 
 ## Desarrollo
 ### Arte (prioridad 1)
+> Esta lista es del modelo isométrico antiguo. Con la vista lateral (rama `vista-lateral`) seguramente ya no aplica: revisar antes de hacer nada.
+
 - [ ] Migrar baldosas de 32×16 a **24×12** (`src/iso.js`: `TW`, `TH`, `toS`, `fromS`, `tileDirFromInput`, `dirFromTile`)
 - [ ] Migrar personajes de 20×32 a **16×24** (`src/art/characters.js`: `CW`, `CH`)
 - [ ] Reajustar props y edificios (`src/art/props.js`) y las coordenadas de `src/data/scenes.js`

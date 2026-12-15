@@ -11,7 +11,7 @@ import { PLAZA } from './plaza.js';
 import { BIBLIOTECA } from './biblioteca.js'; import { COMISARIA } from './comisaria.js'; import { JUZGADO } from './juzgado.js';
 import { ESCUELA_PASILLO, GIMNASIO } from './escuela_int.js';
 import { ESCUELA } from './escuela.js';
-import { MAYOR_ESTE } from './mayor_este.js'; import { FERIA } from './feria.js'; import { MUSEO } from './museo.js';
+import { MAYOR_ESTE } from './mayor_este.js'; import { FAIRHAVEN } from './fairhaven.js'; import { FERIA } from './feria.js'; import { MUSEO } from './museo.js';
 import { CALLEJON } from './callejon.js'; import { PATIOS } from './patios.js';
 import { CASA_SALON } from './casa_salon.js'; import { CASA_PASILLO } from './casa_pasillo.js'; import { CASA_JASON } from './casa_jason.js'; import { CASA_MAMA } from './casa_mama.js'; import { CASA_SOTANO } from './casa_sotano.js';
 export const ZONAS = {
@@ -22,6 +22,7 @@ export const ZONAS = {
   biblioteca: BIBLIOTECA, comisaria: COMISARIA, juzgado: JUZGADO, // interiores de la plaza
   escuelaPasillo: ESCUELA_PASILLO, gimnasio: GIMNASIO, // interiores de la escuela
   mayorEste: MAYOR_ESTE, // Calle Mayor este: el Arco
+  fairhaven: FAIRHAVEN, // Parque Fairhaven (cerrado desde 1979)
   feria: FERIA, museo: MUSEO, // Museo de Ashford Falls y explanada de la Feria del Cometa
   escuela: ESCUELA, // Escuela del condado (fachada, parada y campo)
   callejon: CALLEJON, patios: PATIOS, // callejón de detrás de la Calle Mayor y patios traseros de Elm

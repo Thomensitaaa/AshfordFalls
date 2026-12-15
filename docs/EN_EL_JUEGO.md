@@ -1,0 +1,160 @@
+# Lo que ya está en el juego
+
+Registro de lo que se ha construido en la rama `vista-lateral` y de **todo lo inventado al hacerlo** (personajes secundarios, rótulos, objetos y pistas). Sirve para no contradecirse: lo que está aquí es canon de trabajo. Todo lo marcado *(provisional)* se puede cambiar; lo que choque con [`BIBLIA.md`](BIBLIA.md) o [`MAPA.md`](MAPA.md) se corrige aquí, no allí.
+
+Las zonas están abiertas desde el Día 1 (decisión de desarrollo: «abiertas siempre»), aunque en MAPA se abran por capítulos.
+
+---
+
+## 1. Recorrido del pueblo (cómo se enlazan las escenas)
+
+```
+Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Explanada de la Feria ↑ Museo
+        ↓ Elm Street              ↑ Plaza del Condado (biblioteca, juzgado, comisaría)      → (Fairhaven, cerrado)
+        ↑ patios traseros         ↑ callejón · ↑ School Road → Escuela (pasillo, aula 4, gimnasio)
+```
+
+- Las calles se enlazan **andando por los laterales**; los interiores, por **puertas con horario**.
+- La calzada de la Calle Mayor está **cortada por obras en los dos extremos del centro** y en los dos extremos del tramo este: no pasa tráfico al este. Se pasa por la **acera norte**.
+
+## 2. Zonas construidas
+
+### Calle Mayor · oeste
+- **Tiendas**: tienda de segunda mano, **lavandería** (Wanda), supermercado (Darryl), **barbería** (Sal, corta en la acera), seguros, **farmacia con bar de sodas** (Doc Pruitt), librería, boca de Elm Street y caja de ahorros.
+- El extremo oeste está cortado por obras (hacia la Carretera 9).
+- **Detalle**: la **lavadora nº 3 gira sola desde 1979**; nadie la puso y nadie la apaga.
+
+### Calle Mayor · centro
+- Ferretería de Gus, **Rewind Video**, Dot's Diner, **Galaxy Arcade**, callejón, **Cine Rialto**, **Kapow Comics**, School Road, **Correos** y la entrada a la Plaza.
+- **El Galaxy Arcade está aquí**, no en el tramo este como dice MAPA (ver §6).
+- Interiores: **Rewind Video** (tienda y trastienda), **Rialto** (Walt Fenwick), **Kapow Comics** (Spike y Kip), **Correos** (señora Delgado).
+- Rótulos inventados: películas *Cosmic Cop*, *Noche Roja*, *Lago*, *Zap!*; Kapow «NO, NO TENEMOS EL NÚMERO 13».
+
+### Calle Mayor · este · El Arco
+- **El Arco VII (1934)** cruza la calle: placa «ARCO VII 1934». Por debajo se ve la calle que sigue hacia el norte y el acueducto alejándose.
+- **Escalera de mantenimiento** en la pila izquierda: enjaulada, candado, cartel «MANTENIMIENTO — PROHIBIDO SUBIR». Los primeros peldaños están brillantes (alguien sube a menudo: Kevin).
+- **Sigilo en la clave**: un círculo con cola (un cometa), picado hace poco. Marca la pista `sigiloArco`.
+- **Tiendas** *(provisional)*:
+  - **ACE TV & Radio**: escaparate con tres teles con nieve que no se apagan nunca; de noche parecen formar una cara.
+  - **Pawn & Loan**: en el escaparate, una **cajita de música** con la etiqueta «1962 — NO SE VENDE».
+  - **The Spillway**: bar (16-24 h), con la tele siempre encendida.
+- **El canal abierto** corre por la acera sur, casi seco; las pilas del Arco están dentro, con marcas de lo alto que llegaba el agua.
+
+### Plaza del Condado
+- Biblioteca municipal (1935), **juzgado** con la torre del reloj, **Oficina del Sheriff** con garaje, fuente seca del acueducto y **estatua de Elias Dalton**.
+- El **reloj de la torre va tres minutos tarde** (el relojero viene una vez al año, lo ajusta y al día siguiente vuelve a ir tarde).
+
+### Biblioteca (interior)
+- Recepción con radio, sala de lectura, hemeroteca con lectores de microfichas (cajones de los años 11, 30, 50 y 70) y la puerta del archivo del sótano (cerrada).
+
+### Oficina del Sheriff (interior)
+- Mostrador con cristal, despachos, pizarra de casos, centralita, máquina de chocolatinas «YUM». Puertas cerradas: SHERIFF, CELDAS, PRUEBAS.
+
+### Juzgado (interior)
+- Vestíbulo de mármol, escalinata a la **planta 2 (cerrada «por obras» desde 1979)**, **Registro del Condado**, puerta de la **torre** (solo la abre el relojero) y la **sala del tribunal**.
+- **El reloj de la sala está parado a las 3:33.**
+- **Jueces** *(provisional)*: **Calloway** y **Pemberton** (retratos).
+- **Libro de registro de 1968 con cinta roja**; «un señor del museo» fotocopió todos los nacimientos de 1968.
+- Los libros de antes de 1934 están en el sótano y «huelen a río».
+
+### Escuela del condado
+- Fachada, parada del autobús, campo de béisbol y, detrás, **los arcos del acueducto**.
+- **Pasillo**: taquillas, pancarta «GO OTTERS», puertas DIRECTOR y VIDEO (sala audiovisual, cerrada), cartel de la Feria.
+- **Aula 4**: pizarra «EL CICLO DEL AGUA» con **3:33** escrito; dibujos de los niños en el corcho.
+- **Gimnasio**: marcador **HOME 00 – GUEST 13**, banderines de **1962, 1971 y 1979**, mural de las nutrias (Otters).
+- Mascota: **las nutrias (Otters)** *(provisional)*.
+
+### Callejón y patios traseros
+- Callejón detrás de la Calle Mayor: contenedores, la puerta del **Courier** (rotativas de noche), salida de humos del Rialto (Vince).
+- Patios de Elm: porches, vallas, la **caseta vieja de Max**, la colada, el columpio, las **cajas de la mudanza de Jason** y el canal de Elm al fondo.
+
+### Elm Street y casa de Jason (Elm 33)
+- Vecinos: señor Dempsey (riega el césped dormido), Becky (comba), señora Abernathy.
+- Casa: salón, pasillo, cuarto de Jason, cuarto de Karen y sótano. Objetos: **linterna del sótano**, **chapa de Fairhaven**.
+
+### Museo de Ashford Falls y explanada de la Feria
+- **Fachada**: «ASHFORD FALLS MUSEUM», «1910», pórtico de seis columnas, frontón con el cometa y **cúpula de cobre con el telescopio asomando**.
+- **Explanada** (jueves, a medio montar): casetas de premios, algodón, cometas y perritos («2 × 1 si vienes disfrazado de cometa»), caseta del **tiro al pato** (sin patos: alguien se llevó cuarenta patos de madera), taquilla, escenario «HALLEY 86», telescopios a 25 centavos, figura del cometa «¡HOLA!».
+- Cartel: «FERIA DEL COMETA — SÁBADO 5 DE ABRIL — 6 PM. Discurso del Dr. Ashby. ¡Que no se lo pierda ningún niño!».
+- Al fondo, **la noria de Fairhaven parada con una sola bombilla roja encendida**. El camino está cortado: «PARK CLOSED — PROPIEDAD DEL CONDADO — **DEMOLICIÓN EN JUNIO**» *(provisional)*.
+- Una **tapa de alcantarilla en el césped** por la que se oye agua (la rama de Fairhaven, enterrada).
+- **Museo** (abre de 10 a 18 h; martes a domingo, lunes cerrado *(provisional)*):
+  - **Sala del pueblo**: **maqueta del pueblo viejo (1933)** con el puente de trece arcos y la iglesia; junto a la iglesia, **una cruz roja pintada a mano** más nueva que la maqueta (pista `maquetaCruz`: la cripta). Plano enmarcado con una marca roja en el mismo sitio. Retrato «E. DALTON». Fotos «PRESA 1934». Vitrina de herramientas (pico, barrena, casco), «donación de la familia Dalton».
+  - **Vestíbulo**: taquilla, **libro de visitas** (en agosto de 1979, ocho firmas de niños; **la octava borrada con goma**: Jorge Thomen). Puertas cerradas: **CÚPULA** (abre el sábado, 25 centavos) y **SÓTANO — PRIVADO** (candado nuevo, aire frío, olor a río).
+  - **Sala del cometa**: fotos de **mayo de 1910** (fila de niños; alguien contó a lápiz: trece), **meteorito de Ashford** (cayó en 1910) *(provisional)*, maniquí de astrónomo, vitrina de recuerdos («píldoras anticometa», máscara antigás, postal «¡Sobrevivimos al cometa!»), órbita del Halley con «1934 — 1962 — 1979» añadidos a lápiz.
+  - **Despacho del Dr. Ashby** (cerrado): se oye **tic, tic, metal contra piedra** (el cincel de los sigilos).
+  - El telescopio de la cúpula es de 1910; lo trajo **un astrónomo de Boston** que se quedó en el pueblo y está enterrado en el cementerio *(provisional)*.
+
+## 3. Personajes secundarios inventados
+
+Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
+
+| Personaje | Dónde | Quién es |
+|---|---|---|
+| **Wanda** | Lavandería (oeste) | Lleva la lavandería «desde que tenían manivela». |
+| **Darryl** | Supermercado (oeste) | «Cajero del mes» de enero de 1984. |
+| **Sal** | Barbería (oeste) | Corta en la acera porque dentro hay goteras. |
+| **Doc Pruitt** | Farmacia (oeste) | Farmacéutico y «maestro batidor». ¿Pariente de Ruth Ann Pruitt? (por decidir) |
+| **Otis** | Calle Mayor oeste | Vecino. |
+| **Marge** | Rialto (centro) | Taquillera del cine. |
+| **Walt Fenwick** | Rialto | Acomodador desde 1949 y proyeccionista desde 1961. |
+| **Vince** | Callejón | Cambia los rollos en el Rialto; fuma entre bobinas. |
+| **Spike** | Kapow Comics | Dueño de la tienda de cómics. |
+| **Kip** | Kapow Comics | «Becario» de Spike; cobra en cómics. |
+| **Señora Pratt** | Correos (calle) | Vecina de la cola de correos. |
+| **Señora Delgado** | Correos | 32 años en correos; «cartas que llegan antes de escribirse». |
+| **Lou** | Galaxy Arcade | Encargado del arcade. |
+| **Bud** | Calle Mayor centro | Vecino. |
+| **Señora Kowalski y Lucy** | Calle Mayor centro | Vecina y niña de la calle. |
+| **Tommy** | Calle Mayor centro | Es **Tommy Briggs**, el nombrado del Día 1 (personaje principal). |
+| **Señor Dempsey** | Elm Street | Riega el césped; se bautizó en la iglesia del pueblo viejo. |
+| **Becky** | Elm Street | Niña de la comba. |
+| **Señora Abernathy** | Elm Street | Vecina que pregunta si has merendado. |
+| **Bibliotecaria** *(sin nombre)* | Biblioteca | 31 años en la biblioteca. |
+| **Ayudante del sheriff** *(sin nombre)* | Comisaría | Ray le debe dos cintas «y una explicación». |
+| **Señor Fitch** | Plaza | Da de comer a las palomas. ¿Padre de **Robert Fitch**, uno de los 7 de Fairhaven? (por decidir) |
+| **Guardia del juzgado** | Juzgado | 30 años en la puerta; el detector no funciona. |
+| **Secretaria del Registro** | Juzgado | Lo sabe todo de los Dalton. |
+| **Conserje** | Escuela | Se sabe todas las llaves «menos una». |
+| **Entrenador Boyle** | Escuela | Entrenador de todo (y de mecanografía los jueves). |
+| **Petey y Ruthie** | Campo de la escuela | Niños del equipo de béisbol. |
+| **Chico castigado** | Aula 4 | Castigado por la **señorita Hale** (maestra del aula 4). |
+| **Guía del museo** | Museo | Guía los jueves y viernes; vende chapas el sábado. |
+| **Voluntaria de la Feria** | Explanada | «El Comité de la Feria» entero. |
+
+## 4. Pistas y señales que ya están colocadas
+
+| Pista | Dónde | Apunta a |
+|---|---|---|
+| Reloj de la sala parado a las **3:33** | Juzgado | La hora de Pip |
+| **3:33** en la pizarra del aula 4 | Escuela | Ídem |
+| Marcador **00-13** | Gimnasio | Los 13 niños de 1910 |
+| Banderines **1962 / 1971 / 1979** | Gimnasio | Años malos del pueblo (1971 por definir) |
+| Libro de **1968** con cinta roja; el museo fotocopió los nacimientos de 1968 | Juzgado | Los Vigilantes eligen niños *(por definir)* |
+| Planta 2 cerrada **desde 1979** | Juzgado | Fairhaven |
+| **Lavadora nº 3** girando desde 1979 | Lavandería | Fairhaven |
+| **Cruz roja** en la maqueta y en el plano | Museo | La cripta de la iglesia |
+| **Octava firma borrada** (agosto de 1979) | Libro de visitas | Jorge Thomen |
+| «**Trece**» a lápiz en la foto de 1910 | Museo | Los 13 niños |
+| «1934 — 1962 — 1979» en la órbita | Museo | Los años de los Vigilantes |
+| **Tic, tic** de metal contra piedra | Despacho de Ashby | El cincel de los sigilos |
+| **Sigilo nuevo** en la clave del Arco | Calle Mayor este | Quien pica los sigilos |
+| **Cajita de música de 1962** | Pawn & Loan | ¿Ruth Ann? *(por definir)* |
+| Teles con nieve que forman una cara | ACE TV | La señal de Pip |
+| Bombilla roja de la noria | Explanada | Fairhaven sigue «encendido» |
+
+## 5. Horarios
+
+| Sitio | Horario |
+|---|---|
+| Biblioteca | 9-20 h |
+| Juzgado | 9-17 h |
+| Oficina del Sheriff | siempre |
+| Escuela (edificio) / gimnasio | 7-17 h / 7-21 h |
+| Museo | 10-18 h |
+| ACE TV & Radio / Pawn & Loan / The Spillway | 9-18 h / 10-19 h / 16-24 h |
+
+## 6. Diferencias con MAPA que hay que decidir
+- **Galaxy Arcade**: MAPA lo pone en la Calle Mayor este, junto al Arco; en el juego está en el centro. Propuesta: dejarlo en el centro y que su neón se vea desde el Arco.
+- **Calle Mayor este**: MAPA solo cita el arcade y el Arco; en el juego tiene además ACE TV, Pawn & Loan y The Spillway.
+- **Interiores de la escuela**: MAPA habla de aulas y despacho del director; de momento solo hay un pasillo con el aula 4 y el gimnasio.

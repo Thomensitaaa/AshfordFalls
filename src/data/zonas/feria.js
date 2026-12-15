@@ -34,7 +34,7 @@ add('escenario', 49, 8, { id: 'escenario' });
 [45, 46, 47].forEach(x => add('guirnalda', x, 7, { block: false })); add('guirnalda', 48, 7, { block: false, end: true });
 add('crates', 53, 8); add('crates', 53, 9); add('bench', 51, 12); add('trash', 54, 12);
 // camino a Fairhaven, cortado
-for (let y = 8; y <= 12; y++) add('barrier', 59, y);
+[8, 9, 11, 12].forEach(y => add('barrier', 59, y));   // falta una valla (y 10): por ahí se cuela uno a Fairhaven
 add('cartelFeria', 57, 7, { id: 'fairhavenSign', t1: 'PARK', t2: 'CLOSED' });
 // límites: setos y árboles
 for (let x = 0; x < 60; x++) add('hedge', x, 17);
@@ -69,7 +69,7 @@ export const FERIA = {
   ],
   props,
   bounds: { x0: 1, y0: 4, x1: 59, y1: 17 },
-  sideExits: { left: { to: 'mayorEste', tx: 48.4, ty: 5.2, dir: 'W' } },
+  sideExits: { left: { to: 'mayorEste', tx: 48.4, ty: 5.2, dir: 'W' }, right: { to: 'fairhaven', tx: 1.6, ty: 10.3, dir: 'E' } },
   points: {
     museoDoor: [29.5, 4.35], fromStreet: [1.6, 5.4], start: [1.6, 5.4],
     edgeL1: [1.2, 5.4],

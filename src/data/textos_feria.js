@@ -65,7 +65,7 @@ export const INTERACT_FERIA = {
   async escenario(g) { await J(g, 'El escenario de la Feria. "HALLEY 86". Un micrófono de pie, un altavoz y dos focos apuntando hacia aquí. El sábado habla el director del museo. Desde aquí arriba se verá a todos los niños del pueblo.'); },
   async fairhavenSign(g) {
     await J(g, 'El camino del parque Fairhaven, cortado con vallas. Cartel: "PARK CLOSED". Debajo, otro más pequeño: "PROPIEDAD DEL CONDADO — DEMOLICIÓN EN JUNIO".');
-    await J(g, 'Hoy no. Me espera el videoclub. Y no me apetece meterme en un parque cerrado de noche. Ni de día.');
+    await J(g, 'Falta una de las vallas. El hueco tiene la hierba pisada. Alguien entra por aquí. Mucho.');
   },
   async noria(g) { await J(g, 'Allí, detrás de los pinos: la noria de Fairhaven. Parada. Desde 1979, dicen. Una de las bombillas sigue encendida. Una sola. ¿Quién paga esa luz?'); },
   async cupula(g) { await J(g, 'La cúpula del museo, verde de cobre viejo. La rendija está abierta y asoma el telescopio. Apunta al cielo… o al pueblo. Desde aquí no lo sé.'); },
