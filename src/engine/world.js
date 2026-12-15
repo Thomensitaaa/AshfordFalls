@@ -93,7 +93,7 @@ export class World {
     const R = this.R, a = propArt(p);
     const [sx, sy] = toN(p.x, p.y);
     const isCar = p.kind === 'car';
-    const fw = isCar ? 3 : 1;
+    const fw = isCar ? 3 : (p.fw || 1), fd = p.fd || 1; // huella: ancho (x) y fondo hacia atrás (y)
     // orden de dibujo: el borde delantero de la huella (en vista lateral solo cuenta la profundidad)
     const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: p.light || LIGHT_RULE[p.kind] || null, alpha: 1 };
     const mkView = (tex, etex, key, crop) => {
@@ -108,7 +108,7 @@ export class World {
     };
     mkView(a.tex, a.etex, obj.key, null);
     if (p.frames) obj.frames = Array.from({ length: p.frames }, (_, k) => propArt({ ...p, frame: k })); // objetos animados (p. ej. poste de barbero)
-    if (p.block !== false && !p.deco) for (let i = 0; i < fw; i++) this.setBlock(p.x + i, p.y);
+    if (p.block !== false && !p.deco) for (let i = 0; i < fw; i++) for (let j = 0; j < fd; j++) this.setBlock(p.x + (p.bx || 0) + i, p.y - j);
     this.props.push(obj);
     return obj;
   }

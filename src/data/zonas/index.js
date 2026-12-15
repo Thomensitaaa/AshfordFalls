@@ -7,10 +7,14 @@ import { ELM } from './elm.js';
 import { CINEMA } from './cine.js';
 import { COMICS } from './comics.js';
 import { POST } from './correos.js';
+import { PLAZA } from './plaza.js';
+import { ESCUELA } from './escuela.js';
 import { CASA_SALON } from './casa_salon.js'; import { CASA_PASILLO } from './casa_pasillo.js'; import { CASA_JASON } from './casa_jason.js'; import { CASA_MAMA } from './casa_mama.js'; import { CASA_SOTANO } from './casa_sotano.js';
 export const ZONAS = {
   mayorOeste: MAYOR_OESTE,
   elm: ELM,
   cinema: CINEMA, comics: COMICS, post: POST,
+  plaza: PLAZA, // Plaza del Condado (biblioteca, juzgado, comisaría)
+  escuela: ESCUELA, // Escuela del condado (fachada, parada y campo)
   casaSalon: CASA_SALON, casaPasillo: CASA_PASILLO, casaJason: CASA_JASON, casaMama: CASA_MAMA, casaSotano: CASA_SOTANO, // casa de Jason (Elm 33)
 };

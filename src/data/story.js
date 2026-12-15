@@ -2,6 +2,8 @@
 import { pickFresh, SALUDOS, CHARLAS, CHARLA_PAREJAS, TRABAJO } from './dialogos.js';
 import { wait, pick } from '../util.js';
 import { GREET_OESTE, TALK_OESTE, INTERACT_OESTE } from './textos_oeste.js';
+import { GREET_PLAZA, TALK_PLAZA, INTERACT_PLAZA } from './textos_plaza.js';
+import { GREET_ESCUELA, TALK_ESCUELA, INTERACT_ESCUELA } from './textos_escuela.js';
 import { GREET_ELM, TALK_ELM, INTERACT_ELM } from './textos_elm.js';
 
 export const ITEMS = {
@@ -256,8 +258,8 @@ export const INTERACT = {
   async comicsDoor(g) { await g.say('jason', g.clock.hourAbs < 20 ? 'Kapow Comics. Hay un número 1 de "Cosmic Cop" en el escaparate. Cuesta más que mi bici.' : 'Cerrado. En el cristal pone: "NO, NO TENEMOS EL NÚMERO 13".'); },
   async postDoor(g) { await g.say('jason', g.clock.hourAbs < 17 ? 'La oficina de correos. Cola de tres abuelas y un señor con una caja que hace tic-tac.' : 'Cerrado. Abren a las 9.'); },
   async alley(g) { await g.say('jason', 'El callejón detrás del cine. Alguien ha pintado "MK" en la pared. No pienso entrar de noche.'); },
-  async schoolRd(g) { await g.say('jason', 'School Road. Al fondo se ve el instituto. Por hoy, ya he tenido bastante instituto.'); },
-  async plazaGate(g) { await g.say('jason', 'La Plaza del Condado. El reloj del ayuntamiento siempre va tres minutos tarde.'); },
+  async schoolRd(g) { await g.goScene('escuela', 26.5, 15.6, 'N'); }, // School Road → la escuela
+  async plazaGate(g) { await g.goScene('plaza', 29.5, 15.6, 'N'); }, // arco de la plaza → Plaza del Condado
   async copCar(g) { await g.say('jason', 'El coche patrulla de Mercer. Hay un donut a medio comer en el salpicadero.'); },
   async phone2(g) { await g.say('jason', 'Otra cabina. Alguien ha escrito un número en la pared: 555-0333. Mejor no.'); },
   // ---- videoclub ----
@@ -352,6 +354,8 @@ export const BROADCAST = [
 Object.assign(GREET, GREET_OESTE);
 Object.assign(TALK, TALK_OESTE);
 Object.assign(INTERACT, INTERACT_OESTE);
+Object.assign(GREET, GREET_PLAZA); Object.assign(TALK, TALK_PLAZA); Object.assign(INTERACT, INTERACT_PLAZA); // Plaza del Condado
+Object.assign(GREET, GREET_ESCUELA); Object.assign(TALK, TALK_ESCUELA); Object.assign(INTERACT, INTERACT_ESCUELA); // Escuela
 // Elm Street
 Object.assign(GREET, GREET_ELM); Object.assign(TALK, TALK_ELM); Object.assign(INTERACT, INTERACT_ELM);
 // Interiores de la Calle Mayor centro (cine, cómics, correos)

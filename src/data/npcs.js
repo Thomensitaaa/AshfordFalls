@@ -2,6 +2,8 @@
 // Horas absolutas: 16 = 16:00 del Día 1; 27.5 = 3:30 de la madrugada siguiente.
 import { rng, pick } from '../util.js';
 import { NPCS_OESTE } from './npcs_oeste.js';
+import { NPCS_PLAZA } from './npcs_plaza.js';
+import { NPCS_ESCUELA } from './npcs_escuela.js';
 import { NPCS_ELM } from './npcs_elm.js';
 import { NPCS_INTERIORES } from './npcs_interiores.js';
 
@@ -72,6 +74,8 @@ export const PEDS = [
   ['nina1', ['Niña']], ['nina2', ['Niña']], ['nino1', ['Niño']], ['nino2', ['Niño']], ['nino4', ['Niño']],
 ];
 NPCS.push(...NPCS_OESTE);
+NPCS.push(...NPCS_PLAZA); // Plaza del Condado
+NPCS.push(...NPCS_ESCUELA); // Escuela
 NPCS.push(...NPCS_ELM);
 export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 

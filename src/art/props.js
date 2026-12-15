@@ -8,6 +8,9 @@ import { OESTE_PAINTERS } from './oeste.js';
 import { paintHouse, CASAS_PAINTERS } from './casas.js';
 import { INTERIOR_PAINTERS, sueloInterior } from './interiores.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
+import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
+import { ESCUELA_PAINTERS, ESCUELA_FACADES, ESCUELA_ROOF, ESCUELA_GAPS, sueloEscuela } from './escuela.js';
+const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF }; // fachadas y tejados a medida
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -79,7 +82,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -162,6 +165,7 @@ function shopInterior(x, ex, X, Y, W, H, kind, seed) {
 }
 
 export function paintFacade(B) {
+  if (B.facade && FACADES[B.facade]) return FACADES[B.facade](B); // fachadas a medida (plaza)
   const L = B.x1 - B.x0, W = 16 * L, H = B.H;
   const [c, x] = mkCanvas(W, H), [e, ex] = mkCanvas(W, H);
   const seed = B.seed || 7;
@@ -219,12 +223,12 @@ export function paintFacade(B) {
 export function paintBuilding(B) {
   if (B.house) return paintHouse(B);
   const { x0, x1, D, H } = B;
-  const minX = TXN * x0 - 6, maxX = TXN * x1 + 6, minY = -H - 50, maxY = TYN * (D + 1.2) + 6;
+  const minX = TXN * x0 - 6, maxX = TXN * x1 + 6, minY = -H - (B.extraTop || 50), maxY = TYN * (D + 1.2) + 6;
   const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
   const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
   if (B.gap) {
     const W = 16 * (x1 - x0), [g, gx] = mkCanvas(W, H), [ge, gex] = mkCanvas(W, H);
-    paintGap(B, W, H, gx, gex);
+    (ESCUELA_GAPS[B.gap] || paintGap)(B, W, H, gx, gex);
     onPlaneY(x, g, ...P(x0, D, H)); onPlaneY(ex, ge, ...P(x0, D, H));
     crisp(c); crisp(e);
     return { canvas: c, emissive: e, x: minX, y: minY };
@@ -274,6 +278,7 @@ export function paintBuilding(B) {
     poly(x, [P(A.a1, D, zt), P(A.a1, D + out, zb), P(A.a1, D + out, zb - 4), P(A.a1, D, zt - 2)], shade(A.c1, -0.35));
   }
   if (B.marquee) paintMarquee(x, ex, P, B);
+  if (B.roofExtra && ROOFS[B.roofExtra]) ROOFS[B.roofExtra](x, ex, P, B); // torre del reloj, frontón…
   if (B.flag) { const [fx, fy] = P(B.flag, D + 0.3, 0); rect(x, fx, fy - H - 6, 1, H + 6, '#c8ccd4'); for (let j = 0; j < 9; j++) rect(x, fx + 1, fy - H - 6 + j, 14, 1, j < 5 ? (j % 2 ? '#f4efe0' : '#c8283c') : (j % 2 ? '#f4efe0' : '#c8283c')); rect(x, fx + 1, fy - H - 6, 6, 5, '#2a4a8a'); }
   crisp(c); outline(c, OUT, false); crisp(e);
   return { canvas: c, emissive: e, x: minX, y: minY };
@@ -511,8 +516,11 @@ const PAINTERS = {
 
 Object.assign(PAINTERS, CASAS_PAINTERS);
 Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
+Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
+Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
+const SIZES = { fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78] };
 export function paintProp(kind, params = {}) {
-  const size = kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
+  const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);
   PAINTERS[kind](o, params);
   return done(o, { outline: true });
