@@ -1,6 +1,6 @@
 // ===== Interior de la Ferretería de Gus =====
 // Estanterías en la pared del fondo y en el lateral, góndolas en el pasillo, el mostrador a la derecha
-// (con el tablón de llaves detrás) y barriles de clavos. Gus atiende en la acera (npcs.js): dentro hay un timbre.
+// (con el tablón de llaves detrás) y barriles de clavos. Gus atiende detrás del mostrador (npcs.js).
 // Abierto hasta las 19 h.
 const fp = [];
 const f = (kind, x, y, p = {}) => fp.push({ kind, x, y, ...p });
@@ -27,7 +27,7 @@ export const FERRETERIA = {
   bounds: { x0: 0, y0: 0, x1: 14, y1: 8 },
   exit: { x0: 6.2, x1: 7.8, y: 7.62, to: 'street', tx: 5.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
   edges: ['door'],
-  points: { door: [7.0, 7.4], entry: [7.0, 6.9] },
+  points: { door: [7.0, 7.4], entry: [7.0, 6.9], gusIn: [10.6, 4.4] },
   lights: [
     { kind: 'ceiling', x: 3.5, y: 3.0, z: 74, color: 0xffe6b0, r: 130, k: 0.32 }, { kind: 'ceiling', x: 10.5, y: 3.0, z: 74, color: 0xffe6b0, r: 130, k: 0.32 },
     { kind: 'power', x: 13.4, y: 3.4, z: 26, color: 0xffd880, r: 34, glow: 0.3 },

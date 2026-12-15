@@ -35,7 +35,7 @@ export const CINEMA = {
   exit: { x0: 4.7, x1: 6.3, y: 9.62, to: 'street', tx: 49.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
   edges: ['door'],
   points: {
-    door: [5.5, 9.4], entry: [5.5, 8.9],
+    door: [5.5, 9.4], entry: [5.5, 8.9], margeIn: [2.2, 4.3],
     walt1: [2.6, 1.9], walt2: [7.2, 4.6], walt3: [12.5, 5.6], walt4: [6.0, 6.0], walt5: [12.5, 1.6],
   },
   lights: [

@@ -33,7 +33,7 @@ export const TALK_INT = {
     const m = g.mem('kip');
     if (!m.talks) {
       await g.say('kip', 'Soy Kip. Ayudante de Spike. Bueno, "becario". Bueno, me paga en cómics con las esquinas dobladas.');
-      await g.say('kip', 'Spike está fuera porque dice que los clientes "huelen la desesperación" si está detrás del mostrador.');
+      await g.say('kip', 'Spike dice que los clientes "huelen la desesperación" si nadie les habla. Por eso habla él. Mucho.');
       return;
     }
     await g.say('kip', pick([

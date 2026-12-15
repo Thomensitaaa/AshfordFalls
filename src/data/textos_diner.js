@@ -24,7 +24,7 @@ const VERN = [
 export const TALK_DINER = {
   async earl(g) {
     const E = t => g.say('earl', t);
-    if (g.q && g.q.active && g.q.active('cena') && !g.has('cena')) { await E('¿La cena de Ray? Doble y sin pepinillos, ya está hecha. Te la da Dot, que está fuera en la terraza. Aquí dentro mando yo solo en la plancha.'); return; }
+    if (g.q && g.q.active && g.q.active('cena') && !g.has('cena')) { await E('¿La cena de Ray? Doble y sin pepinillos, ya está hecha. Te la da Dot, en la barra. Yo solo mando en la plancha.'); return; }
     if (!g.mem('earl').talks) await E('Tú eres el sobrino de Ray, ¿no? Soy Earl. Cocino. No hago cafés, no cobro y no doy conversación. Bueno, a veces la doy.');
     await E(pickFresh('talk_earl', EARL));
   },
@@ -36,11 +36,6 @@ export const TALK_DINER = {
 };
 
 export const INTERACT_DINER = {
-  async dinEarl(g) {
-    const n = g.npc && g.npc('earl');
-    if (!n || n.state !== 'out') { await J(g, 'No hay nadie en la plancha.'); return; }
-    n.face(g.player.x, g.player.y); await TALK_DINER.earl(g, n); g.mem('earl').talks++;
-  },
   async dinMenu(g) { await J(g, 'MENÚ: hamburguesa 1,95, tortitas 1,50, tarta 0,95, café 0,40. Debajo, a tiza: "Rellenamos el café gratis. Las tortitas, no. Dot."'); },
   async dinCocina(g) { await J(g, 'La ventanilla de la cocina. Huele a cebolla y a sirope. Un timbre de "ORDER" y una rueda llena de comandas escritas con la letra de Dot.'); },
   async dinCaja(g) { await J(g, 'Una caja registradora que suena como una máquina tragaperras. Pegado al lado: "Se fía a Ray Dalton: 2 semanas de cafés".'); },
@@ -63,7 +58,7 @@ export const INTERACT_DINER = {
   },
   async dinReservado(g) { await J(g, 'Un reservado con un cartelito: "RSV". Por detrás, a boli: "Jueves noche — no sentar a nadie". Las tazas ya están puestas boca abajo. Siete.'); },
   async dinMesa(g) { await J(g, 'Dos tazas de café a medias y un plato con migas de tortita. Quien estuviera aquí se fue con prisa. La propina está debajo del plato: una moneda de 1962.'); },
-  async dinMesa2(g) { await J(g, 'Una mesa limpia junto a la ventana. Desde aquí se ve la terraza, a Dot con su libreta y, al fondo, la luz del Galaxy Arcade.'); },
+  async dinMesa2(g) { await J(g, 'Una mesa limpia junto a la ventana. Desde aquí se ve la calle, las mesas de la terraza vacías y, al fondo, la luz del Galaxy Arcade.'); },
   async dinGramola(g) {
     await J(g, 'La gramola. Elvis, los Beach Boys, Buddy Holly… nada posterior a 1965. Cuesta 10 centavos la canción.');
     await J(g, 'La tecla B-7 no tiene etiqueta. Alguien la ha tapado con cinta. Mejor no.');

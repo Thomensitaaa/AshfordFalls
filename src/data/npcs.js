@@ -21,18 +21,18 @@ export const NPCS = [
   { id: 'ray', sheet: 'ray', name: 'Tío Ray', scene: 'video', speed: 1.3,
     spec: { skin: '#e8b890', hair: '#4a2e1e', hairStyle: 'short', top: '#2f8a6a', bottom: '#2e4a7a', shoes: '#5a3a2a', acc: ['mustache'], beard: '#3a2418', portraitBg: '#1f3a33' },
     schedule: [{ from: 0, to: 99, act: 'wander', pts: ['rayCounter', 'rayCounter', 'rayCounter', 'rayShelf1', 'rayCounter', 'rayShelf2'], key: 'rayWork' }] },
-  { id: 'dot', sheet: 'dot', name: 'Dot', home: 'dinerDoor', rain: 'inside', speed: 1.2,
+  { id: 'dot', sheet: 'dot', name: 'Dot', scene: 'diner', talkR: 3.0, speed: 1.2,
     spec: { skin: '#f0c8a8', hair: '#c8502a', hairStyle: 'bun', top: '#e88aa8', topStyle: 'dress', outer: 'apron', bottomStyle: 'skirt', legs: '#e8c0a0', shoes: '#f4f4f4', portraitBg: '#3a1f28' },
-    schedule: [{ from: 0, to: 23, act: 'wander', pts: ['dot1', 'dot2', 'dot3', 'dot4'], door: 'dinerDoor', insideChance: 0.2, key: 'dotWork' }, { from: 23, to: 99, act: 'inside', door: 'dinerDoor' }] },
+    schedule: [{ from: 0, to: 23, act: 'wander', pts: ['dotBar2', 'dotBar2', 'dotBar1', 'dotBar3', 'dotBar4'], key: 'dotWork' }, { from: 23, to: 99, act: 'absent' }] }, // delante de la barra del diner
   { id: 'hank', sheet: 'mercer', name: 'Agente Mercer', home: 'edgeR2', rain: null, speed: 1.2,
     spec: { skin: '#d8a07a', hair: '#3a2a1a', hairStyle: 'cap', hatColor: '#1f2a55', top: '#7a9ac8', topStyle: 'uniform', bottom: '#1f2a45', shoes: '#141414', acc: ['mustache'], beard: '#3a2a1a', portraitBg: '#1a2340' },
     schedule: [{ from: 16, to: 24.5, act: 'patrol' }, { from: 24.5, to: 99, act: 'absent' }] },
   { id: 'edna', sheet: 'holloway', name: 'Señora Holloway', rain: 'leave', speed: 0.8,
     spec: { skin: '#f2d2b8', hair: '#dcdcdc', hairStyle: 'bun', top: '#6a8ac0', topStyle: 'dress', outer: 'jacket', outerColor: '#9a6a8a', bottomStyle: 'skirt', legs: '#c8a890', shoes: '#4a3a30', acc: ['glasses'], portraitBg: '#2a2340' },
     schedule: [{ from: 16, to: 18.6, act: 'sit', at: 'benchP2', dir: 'S' }, { from: 18.6, to: 19.2, act: 'leave', edge: 'edgeL2' }, { from: 19.2, to: 99, act: 'absent' }] },
-  { id: 'gus', sheet: 'gus', name: 'Gus', home: 'hwDoor', rain: 'shelter', speed: 1.1,
+  { id: 'gus', sheet: 'gus', name: 'Gus', scene: 'ferreteria', talkR: 3.0, speed: 1.1,
     spec: { skin: '#c88a60', hair: '#8a8a8a', hairStyle: 'bald', top: '#a83a2a', outer: 'apron', bottom: '#4a4a3a', shoes: '#3a2a1a', acc: ['beard'], beard: '#9a9a9a', portraitBg: '#2f2a1a' },
-    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusSpot', dir: 'SE', wanderR: 0.5 }, { from: 19, to: 19.4, act: 'inside', door: 'hwDoor' }, { from: 19.4, to: 19.8, act: 'leave', edge: 'edgeL1' }, { from: 19.8, to: 99, act: 'absent' }] },
+    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusIn', dir: 'S', wanderR: 0.4 }, { from: 19, to: 99, act: 'absent' }] }, // delante del mostrador de la ferretería
   { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
@@ -49,14 +49,14 @@ export const NPCS = [
 
 // Trabajadores y vecinos fijos de la Calle Mayor centro (hojas del modelo 2)
 NPCS.push(
-  { id: 'marge', sheet: 'mujer3', name: 'Marge', home: 'cinemaDoor', rain: 'shelter', speed: 1.0, spec: { portraitBg: '#3a1a1a' },
-    schedule: [{ from: 0, to: 23.5, act: 'stand', at: 'cinemaBooth', dir: 'S', wanderR: 0.8 }, { from: 23.5, to: 99, act: 'inside', door: 'cinemaDoor' }] },
-  { id: 'spike', sheet: 'hombre7', name: 'Spike', home: 'comicsDoor', rain: 'inside', speed: 1.1, spec: { portraitBg: '#1a2a3a' },
-    schedule: [{ from: 0, to: 20, act: 'wander', pts: ['comicsSpot', 'comicsSpot', 'comicsSpot2'], door: 'comicsDoor', insideChance: 0.3, key: 'spikeWork' }, { from: 20, to: 99, act: 'inside', door: 'comicsDoor' }] },
+  { id: 'marge', sheet: 'mujer3', name: 'Marge', scene: 'cinema', talkR: 3.0, speed: 1.0, spec: { portraitBg: '#3a1a1a' },
+    schedule: [{ from: 0, to: 24, act: 'stand', at: 'margeIn', dir: 'S', wanderR: 0.6 }, { from: 24, to: 99, act: 'absent' }] }, // delante del mostrador del Rialto
+  { id: 'spike', sheet: 'hombre7', name: 'Spike', scene: 'comics', talkR: 3.0, speed: 1.1, spec: { portraitBg: '#1a2a3a' },
+    schedule: [{ from: 0, to: 20, act: 'stand', at: 'spikeIn', dir: 'S', wanderR: 0.5 }, { from: 20, to: 99, act: 'absent' }] }, // delante del mostrador de Kapow Comics
   { id: 'pratt', sheet: 'mujer4', name: 'Señora Pratt', home: 'postDoor', rain: 'inside', speed: 0.9, spec: { portraitBg: '#2a2a3a' },
     schedule: [{ from: 0, to: 17, act: 'stand', at: 'postSpot', dir: 'S', wanderR: 1.0 }, { from: 17, to: 17.5, act: 'inside', door: 'postDoor' }, { from: 17.5, to: 18, act: 'leave', edge: 'edgeR1' }, { from: 18, to: 99, act: 'absent' }] },
-  { id: 'lou', sheet: 'gordo2', name: 'Lou', home: 'arcadeDoor', rain: 'inside', speed: 0.9, spec: { portraitBg: '#1a1030' },
-    schedule: [{ from: 0, to: 22, act: 'stand', at: 'arcadeBoss', dir: 'S', wanderR: 1.2 }, { from: 22, to: 99, act: 'inside', door: 'arcadeDoor' }] },
+  { id: 'lou', sheet: 'gordo2', name: 'Lou', scene: 'arcade', talkR: 3.0, speed: 0.9, spec: { portraitBg: '#1a1030' },
+    schedule: [{ from: 0, to: 22, act: 'stand', at: 'louIn', dir: 'S', wanderR: 0.6 }, { from: 22, to: 99, act: 'absent' }] }, // delante del mostrador de premios del arcade
   { id: 'bud', sheet: 'hombre6', name: 'Bud', rain: 'shelter', speed: 0.8, spec: { portraitBg: '#1a2a1a' },
     schedule: [{ from: 0, to: 20.5, act: 'wander', pts: ['sweep1', 'sweep2', 'sweep3', 'sweep4'], key: 'budWork' }, { from: 20.5, to: 21, act: 'leave', edge: 'edgeL2' }, { from: 21, to: 99, act: 'absent' }] },
   { id: 'kowalski', sheet: 'abuela', name: 'Señora Kowalski', rain: 'leave', speed: 0.7, spec: { portraitBg: '#2a1a2a' },

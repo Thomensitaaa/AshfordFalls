@@ -1,5 +1,5 @@
 // ===== Textos de la Ferretería de Gus (interior) =====
-// Gus es Vigilante (PERSONAJES): vende linternas «porque sabe lo que viene». Atiende en la acera; dentro, el timbre.
+// Gus es Vigilante (PERSONAJES): vende linternas «porque sabe lo que viene». Atiende detrás del mostrador.
 const J = (g, t) => g.say('jason', t);
 
 export const INTERACT_FERRETERIA = {
@@ -26,9 +26,9 @@ export const INTERACT_FERRETERIA = {
   async ferCaja(g) { await J(g, 'Una caja registradora de manivela. Al lado, un bote de caramelos de menta "para los clientes". Está vacío.'); },
   async ferTimbre(g) {
     const n = g.npc('gus');
-    if (n && n.state === 'out' && g.clock.hourAbs < 19) {
+    if (n && n.state === 'out' && n.scene === g.sceneId) {
       await J(g, 'Ding.');
-      await g.say('gus', '¡Un momento, chico! ¿Qué buscas? Si son linternas, llegas tarde. Vuelve el lunes.');
+      await g.say('gus', 'Te estoy viendo, chico. No hace falta el timbre. Si buscas linternas, llegas tarde. Vuelve el lunes.');
       await g.say('gus', 'Y no toques las llaves de detrás del mostrador. Esas no están a la venta.');
       return;
     }

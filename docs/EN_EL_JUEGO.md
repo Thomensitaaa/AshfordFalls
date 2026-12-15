@@ -27,7 +27,9 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 ### Calle Mayor · centro
 - Ferretería de Gus, **Rewind Video**, Dot's Diner, **Galaxy Arcade**, callejón, **Cine Rialto**, **Kapow Comics**, School Road, **Correos** y la entrada a la Plaza.
 - **El Galaxy Arcade está aquí**, no en el tramo este como dice MAPA (ver §6).
-- Interiores: **Rewind Video** (tienda y trastienda), **Rialto** (Walt Fenwick), **Kapow Comics** (Spike y Kip), **Correos** (señora Delgado).
+- Interiores: **Rewind Video** (tienda y trastienda), **Rialto** (Marge y Walt Fenwick), **Kapow Comics** (Spike y Kip), **Correos** (señora Delgado), **Dot's Diner**, **Galaxy Arcade** (Lou) y **Ferretería de Gus**.
+- **Los vendedores atienden dentro de sus tiendas** (Dot, Gus, Lou, Spike y Marge), detrás del mostrador: hay que entrar para hablarles y comprar. En la acera quedan vecinos y peatones.
+- Las tiendas de la Calle Mayor oeste (lavandería, supermercado, barbería, farmacia) aún no tienen interior: sus dueños siguen en la acera.
 - Rótulos inventados: películas *Cosmic Cop*, *Noche Roja*, *Lago*, *Zap!*; Kapow «NO, NO TENEMOS EL NÚMERO 13».
 
 ### Calle Mayor · este · El Arco
@@ -121,9 +123,9 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - El **sótano** del arcade (MAPA) aún no está.
 
 ### Dot's Diner (interior)
-- Se entra por la puerta del diner (abierto hasta las 23 h). **Dot sigue atendiendo la terraza**; dentro están **Earl** (cocinero) y **Vern** (camionero de paso, hasta las 21 h).
+- Se entra por la puerta del diner (abierto hasta las 23 h). **Dot atiende detrás de la barra**; con ella están **Earl** (cocinero, en la plancha) y **Vern** (camionero de paso, en la barra hasta las 21 h).
 - Barra roja con tapa de formica menta y taburetes cromados, la cocina detrás (plancha, nevera, ventanilla), neón **DOT'S**, pizarra del menú, reservados de vinilo rojo y una gramola.
-- Si la misión de la cena está activa, Earl te manda a la terraza: la cena te la da Dot.
+- La cena de Ray te la da Dot en la barra (si hablas antes con Earl, te manda a ella).
 - **Tablón de corcho**: «**COMET WATCH** — observación del cometa, jueves a las 21:00, aquí». El Día 1 es jueves. Su chincheta es la única roja (flag `cometWatchDiner`). Apunta a la reunión de los Vigilantes en el diner (BIBLIA).
 - **Foto de 1962**: vecinos delante del diner en la Feria del Cometa (Dot joven y pelirroja, Gus con pelo), **todos con el mismo broche de cometa** (flag `fotoDiner1962`).
 - **Reservado «RSV»**: «Jueves noche — no sentar a nadie»; **siete tazas** boca abajo.
@@ -132,7 +134,7 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - La «sala segura» del diner (baúl, REGLAS) todavía no está programada.
 
 ### Ferretería de Gus (interior)
-- Se entra por la puerta de la ferretería (abierto hasta las 19 h). **Gus sigue en la acera**, ahora a la izquierda de la puerta para no taparla; dentro hay un **timbre** y, si lo tocas, Gus contesta desde fuera.
+- Se entra por la puerta de la ferretería (abierto hasta las 19 h). **Gus atiende detrás del mostrador**; si tocas el **timbre** te dice que ya te ha visto.
 - Rótulo «GUS HARDWARE — SINCE 1958», estanterías (pilas, velas, linternas, pintura, tornillos, cuerda), góndolas, mostrador con caja, timbre, **máquina de copiar llaves** y radio, barriles de clavos, cortacésped y botas de agua.
 - **Linternas «SOLD OUT»**, «pedir 60 más antes del sábado» (flag `linternasGus`); 200 velas; «REFUERCE SU PUERTA»; las **dos últimas botas de agua**, con el embalse seco. Gus vende lo que hará falta (BIBLIA).
 - **Libro de pedidos**: «cadena de 10 m y candado de seguridad, pagado en efectivo, sin nombre», recogido el martes (flag `pedidoCadena`). ¿La cadena de la emisora o la de Fairhaven? *(por definir)*

@@ -1,7 +1,7 @@
 // ===== Interior de Dot's Diner =====
 // Barra roja con taburetes, la cocina detrás (plancha, nevera y la ventanilla), reservados a la derecha y la gramola.
-// Dot atiende la terraza (está fuera, en la calle); dentro están Earl, el cocinero, y Vern, un camionero en la barra
-// (ver data/npcs_diner.js). Abierto hasta las 23 h.
+// Dot atiende detrás de la barra; Earl cocina en la plancha y Vern, un camionero, se sienta en la barra
+// (ver data/npcs.js y data/npcs_diner.js). Abierto hasta las 23 h.
 const dp = [];
 const d = (kind, x, y, p = {}) => dp.push({ kind, x, y, ...p });
 // cocina detrás de la barra
@@ -24,7 +24,7 @@ export const DINER = {
   bounds: { x0: 0, y0: 0, x1: 14, y1: 8 },
   exit: { x0: 6.2, x1: 7.8, y: 7.62, to: 'street', tx: 23.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
   edges: ['door'],
-  points: { door: [7.0, 7.4], entry: [7.0, 6.9], earl1: [3.4, 1.15], earl2: [4.6, 1.15], earl3: [5.4, 1.2], vernSeat: [5.0, 3.35] },
+  points: { door: [7.0, 7.4], entry: [7.0, 6.9], earl1: [1.6, 1.0], earl2: [2.6, 1.0], earl3: [2.0, 1.1], dotBar1: [2.4, 3.9], dotBar2: [6.4, 3.9], dotBar3: [8.6, 2.6], dotBar4: [8.6, 4.3], vernSeat: [5.0, 3.35] },
   lights: [
     { kind: 'ceiling', x: 3.5, y: 3.0, z: 70, color: 0xffe0b0, r: 130, k: 0.3 }, { kind: 'ceiling', x: 10.5, y: 3.5, z: 70, color: 0xffe0b0, r: 130, k: 0.3 },
     { kind: 'always', x: 6.5, y: 0.3, z: 62, color: 0xff5a6a, r: 60, glow: 0.4 },
@@ -38,7 +38,6 @@ export const DINER = {
     { id: 'dinCaja', x: 2.5, y: 2.8, r: 0.8, label: 'Caja registradora' },
     { id: 'dinPeriodico', x: 3.5, y: 2.8, r: 0.8, label: 'Periódico' },
     { id: 'dinTartas', x: 4.5, y: 2.8, r: 0.8, label: 'Tartas' },
-    { id: 'dinEarl', x: 5.5, y: 2.8, r: 0.8, label: 'Hablar con Earl' },
     { id: 'dinCafe', x: 6.5, y: 2.8, r: 0.8, label: 'Cafetera' },
     { id: 'dinBatidora', x: 7.5, y: 2.8, r: 0.8, label: 'Batidora' },
     { id: 'dinTablon', x: 10.5, y: 0.6, r: 1.4, label: 'Tablón de corcho' },

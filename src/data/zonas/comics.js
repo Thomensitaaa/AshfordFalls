@@ -31,7 +31,7 @@ export const COMICS = {
   bounds: { x0: 0, y0: 0, x1: 14, y1: 9 },
   exit: { x0: 6.2, x1: 7.8, y: 8.62, to: 'street', tx: 58.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
   edges: ['door'],
-  points: { door: [7.0, 8.4], entry: [7.0, 7.9], kip1: [12.5, 3.85], kip2: [10.4, 3.8], kip3: [10.6, 2.4], kip4: [12.5, 2.0] },
+  points: { door: [7.0, 8.4], entry: [7.0, 7.9], spikeIn: [11.0, 5.4], kip1: [12.5, 3.85], kip2: [10.4, 3.8], kip3: [10.6, 2.4], kip4: [12.5, 2.0] },
   lights: [
     { kind: 'ceiling', x: 3.5, y: 4.0, z: 68, color: 0xf0f4ff, r: 150, k: 0.4 }, { kind: 'ceiling', x: 9.5, y: 4.0, z: 68, color: 0xf0f4ff, r: 150, k: 0.4 },
     { kind: 'ceiling', x: 6.5, y: 7.5, z: 68, color: 0xf0f4ff, r: 140, k: 0.35 },

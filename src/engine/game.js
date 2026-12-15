@@ -459,10 +459,11 @@ export class Game {
       const d = dist(p.x, p.y, x, y); if (d > r) return;
       const dot = d < 0.01 ? 1 : (f[0] * (x - p.x) + f[1] * (y - p.y)) / d;
       if (dot < -0.15 && d > 0.6) return;
-      const s = d - dot * 0.6 + (t.pri || 0);
+      // vendedores tras el mostrador (talkR): si los miras de frente, ganan a los objetos del mostrador
+      const s = t.npc && t.npc.def.talkR && dot > 0.9 ? -1 : d - dot * 0.6 + (t.pri || 0);
       if (s < bs) { bs = s; best = t; }
     };
-    for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
+    for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, n.def.talkR || 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
     for (const it of sc.interact) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it });
     if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.label, door: d, pri: -0.2 });
     for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y - 0.5 && p.x > X.x0 && p.x < X.x1) best = { label: X.label, exit: X };

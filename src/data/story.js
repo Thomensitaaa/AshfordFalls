@@ -258,8 +258,8 @@ export const INTERACT = {
     await g.say('jason', 'Alguien ha pegado una pegatina debajo del banco. "HALLEY \'86". Ahora es mía.'); g.addSticker('st2');
   },
   async rayCar(g) { await g.say('jason', 'La ranchera del tío Ray. Paneles de imitación madera y una pegatina: "REBOBINA, SÉ AMABLE".'); },
-  async hwDoor(g) { await g.say('jason', g.clock.hourAbs < 19 ? 'La ferretería de Gus. Huele a aceite y a madera. Gus está fuera, en la acera.' : 'Cerrado. "VOLVEMOS MAÑANA A LAS 8".'); },
-  async dinerDoor(g) { await g.say('jason', g.clock.hourAbs < 23 ? 'Huele a café y a tortitas. Dot atiende la terraza.' : 'Cerrado. Las sillas están encima de las mesas.'); },
+  async hwDoor(g) { await g.say('jason', g.clock.hourAbs < 19 ? 'La ferretería de Gus. Huele a aceite y a madera.' : 'Cerrado. "VOLVEMOS MAÑANA A LAS 8".'); },
+  async dinerDoor(g) { await g.say('jason', g.clock.hourAbs < 23 ? 'Huele a café y a tortitas.' : 'Cerrado. Las sillas están encima de las mesas.'); },
   async arcadeDoor(g) { await g.say('jason', g.clock.hourAbs < 22 ? 'Galaxy Arcade. El ruido de las máquinas se oye desde la calle. Hoy no tengo tiempo… ni dinero.' : 'Cerrado. Dentro, las pantallas siguen encendidas en modo demostración.'); },
   async barrierL(g) { await g.say('jason', 'Calle cortada por obras. "DESVÍO POR ELM STREET". Hoy no hay escapatoria del turno.'); },
   async barrierR(g) { return INTERACT.barrierL(g); },

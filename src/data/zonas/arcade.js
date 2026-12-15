@@ -24,7 +24,7 @@ export const ARCADE = {
   bounds: { x0: 0, y0: 0, x1: 16, y1: 9 },
   exit: { x0: 7.2, x1: 8.8, y: 8.62, to: 'street', tx: 32.5, ty: 5.0, dir: 'S', label: 'Salir a la calle' },
   edges: ['door'],
-  points: { door: [8.0, 8.4], entry: [8.0, 7.9], kevArc: [8.5, 1.45], danArc: [9.4, 1.75], danArc2: [7.6, 1.9], danArc3: [10.5, 3.4] },
+  points: { door: [8.0, 8.4], entry: [8.0, 7.9], louIn: [13.8, 6.4], kevArc: [8.5, 1.45], danArc: [9.4, 1.75], danArc2: [7.6, 1.9], danArc3: [10.5, 3.4] },
   lights: [
     { kind: 'ceiling', x: 4.0, y: 4.0, z: 74, color: 0xb080ff, r: 140, k: 0.28 }, { kind: 'ceiling', x: 11.5, y: 4.0, z: 74, color: 0xb080ff, r: 140, k: 0.28 },
     { kind: 'always', x: 8.0, y: 0.3, z: 62, color: 0xff3cac, r: 70, glow: 0.45 },
