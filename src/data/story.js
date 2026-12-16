@@ -402,6 +402,7 @@ Object.assign(ITEMS, ITEMS_CASA); Object.assign(DOCS, DOCS_CASA); Object.assign(
 // Misiones secundarias de las salas (data/secundarias.js): los ganchos van antes de la charla normal de cada personaje
 import { SIDE_SEC, ITEMS_SEC, DOCS_SEC, INTERACT_SEC, HOOKS } from './secundarias.js';
 import { SIDE_TRAB, DOCS_TRAB, HOOKS_TRAB } from './trabajos.js'; // trabajillos con minijuego (correos, diner, ferretería)
-Object.assign(SIDE, SIDE_SEC, SIDE_TRAB); Object.assign(ITEMS, ITEMS_SEC); Object.assign(DOCS, DOCS_SEC, DOCS_TRAB); Object.assign(INTERACT, INTERACT_SEC);
+import { SIDE_BILLAR, HOOKS_BILLAR } from './billar.js'; // billar con Clem (The Spillway)
+Object.assign(SIDE, SIDE_SEC, SIDE_TRAB, SIDE_BILLAR); Object.assign(ITEMS, ITEMS_SEC); Object.assign(DOCS, DOCS_SEC, DOCS_TRAB); Object.assign(INTERACT, INTERACT_SEC);
 // primero los trabajillos y por fuera los encargos: si Ace espera su válvula, Gus atiende eso antes de ofrecer el inventario
-for (const H of [HOOKS_TRAB, HOOKS]) for (const [id, hook] of Object.entries(H)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }
+for (const H of [HOOKS_TRAB, HOOKS_BILLAR, HOOKS]) for (const [id, hook] of Object.entries(H)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }
