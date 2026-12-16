@@ -200,6 +200,15 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Libro de empeños** (flag `pawnSuper8`): escopeta, crucifijo de plata, una tele que el dueño solo quiere que se queden… y, en 1979, «**15-VIII-79: cámara Super 8 con película dentro, sin revelar. "Vuelvo el lunes". NO VOLVIÓ**» (el día después del Túnel). La Super 8 está en la estantería, «NO SE VENDE». Mort no ha revelado la película (flag `mortSuper8`). *(Qué hay en la película: por definir.)*
 - Otros: muro de relojes cada uno a su hora (ninguno a las 3:33), guitarras, anillos de boda de agosto del 79, placa de la Feria de 1910 sin el cometa, un disco rayado «HORA DEL SUEÑO — CANAL 9», un baúl viejo con candado nuevo y la cortina «PRIVADO» de la trastienda.
 
+### The Spillway (interior)
+- Bar con el nombre del **aliviadero de la presa**. Abre a las 16 h; **Jason puede entrar hasta las 21 h** («MENORES HASTA 21 — SOLO REFRESCOS»). Después, el portero no le deja pasar y, si sigue dentro, **Roz lo saca** a la calle.
+- **Roz** (dueña y camarera) atiende de pie al final de la barra y vende **zarzaparrilla** (0,50 $) y **cacahuetes** (0,25 $), que calman el miedo. **Clem**, pescador jubilado, se sienta en la barra de 17 a 23 h mirando el partido.
+- **La tele del soporte no se apaga nunca** (Roz la apagó una vez y volvió a encenderse sola «a las tres y pico»). Cada 25-40 s se va **a nieve** un momento; la primera vez **el bar entero se calla a la vez** (flag `teleBarNieve`).
+- **Porra del campanario** (flag `porraVista`): se apuesta cuántos palmos del **campanario del pueblo hundido** asomarán el sábado con la sequía (MAPA). Alguien tachó su apuesta en rojo y escribió «**ENTERO**». Roz lo explica (flag `rozPorra`).
+- **Fotos de la inauguración de la presa (1934)**: «E. DALTON, INGENIERO, Y EL ALCALDE». Jason ve su apellido (flag `fotoDaltonBar`).
+- Clem: el embalse nunca había estado tan bajo, «ya se le ven las campanas»; **el abuelo de Danny, el guarda de la presa**, se sentaba en la barra y decía que «el agua tiene memoria». Roz: **Ray se sentaba siempre de espaldas a la tele**.
+- Otros: neones «RIVER BOCK» y «ON TAP» (marcas inventadas), grifo rojo «NO VA», cigarro encendido sin dueño, gramola con «Bajo el agua» de tecla gastada, trucha «CLEM — 1979 — LA ÚLTIMA QUE PICÓ», reservado con iniciales del 62 y del 79, billar y diana.
+
 ## 2b. Dinero y tiendas (versión sencilla)
 - **Dinero** en el reloj del HUD y en la pestaña Objetos. Jason empieza con **0,85 $**.
 - **Sueldo** (3 $/hora, JUGABLES): Ray da un **adelanto de 3 $** al llevarle la cena y **el resto (15 $) al cerrar** el turno.
@@ -249,6 +258,8 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Wanda** | Lavandería (oeste) | Lleva la lavandería «desde que tenían manivela». |
 | **Ace (Horace Pell)** | ACE TV & Radio (este) | Técnico de teles y radios; «ACE 52300» en el COMET RUN. Desenchufó las teles del escaparate y siguen con nieve. |
 | **Mort (Mortimer Kessler)** | Pawn & Loan (este) | Prestamista desde 1958. Guarda la cajita de 1962 por un trato que no cuenta y la Super 8 del 79. |
+| **Roz** | The Spillway (este) | Dueña y camarera del bar. A Jason solo le sirve refrescos y lo echa a las 21 h. |
+| **Clem** | The Spillway (este) | Pescador jubilado; cuenta lo bajo que está el embalse. |
 | **Darryl** | Supermercado (oeste) | «Cajero del mes» de enero de 1984. |
 | **Sal** | Barbería (oeste) | Corta en la acera porque dentro hay goteras. |
 | **Doc Pruitt** | Farmacia (oeste) | Farmacéutico y «maestro batidor». ¿Pariente de Ruth Ann Pruitt? (por decidir) |
@@ -300,6 +311,8 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Sigilo nuevo** en la clave del Arco | Calle Mayor este | Quien pica los sigilos |
 | **Cajita de música de 1962** | Pawn & Loan | ¿Ruth Ann? *(por definir)* |
 | Depósito de la cajita «hasta que vengan a por ella», que acaba este mes; suena una nota sin cuerda | Pawn & Loan (interior) | ¿Ruth Ann? / la nana de Pip *(por definir)* |
+| Porra del campanario: «ENTERO» | The Spillway | El sello se rompe (MAPA) |
+| Tele del bar que se va a nieve y el bar se calla | The Spillway | La señal de Pip |
 | Super 8 empeñada el 15-VIII-79 con la película sin revelar | Pawn & Loan (interior) | El Túnel de Fairhaven *(por definir)* |
 | Teles con nieve que forman una cara | ACE TV | La señal de Pip |
 | Muro de teles que forma una cara; carta de ajuste del 9; reloj parado a las 3:33 | ACE TV (interior) | La señal de Pip |
@@ -332,7 +345,7 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Escuela (edificio) / gimnasio | 7-17 h / 7-21 h |
 | Museo | 10-18 h |
 | Galaxy Arcade / Dot's Diner / Ferretería | hasta las 22 h / hasta las 23 h / hasta las 19 h |
-| ACE TV & Radio / Pawn & Loan / The Spillway | 9-18 h / 10-19 h / 16-24 h |
+| ACE TV & Radio / Pawn & Loan / The Spillway | 9-18 h / 10-19 h / 16-24 h (Jason, solo hasta las 21 h) |
 
 ## 6. Diferencias con MAPA que hay que decidir
 - **Galaxy Arcade**: MAPA lo pone en la Calle Mayor este, junto al Arco; en el juego está en el centro. Propuesta: dejarlo en el centro y que su neón se vea desde el Arco.

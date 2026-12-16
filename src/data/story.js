@@ -19,6 +19,7 @@ import { GREET_DINER, INTERACT_DINER, TALK_DINER } from './textos_diner.js';
 import { INTERACT_FERRETERIA } from './textos_ferreteria.js';
 import { GREET_TVSHOP, INTERACT_TVSHOP, TALK_TVSHOP } from './textos_tvshop.js';
 import { GREET_PAWN, INTERACT_PAWN, TALK_PAWN, ITEMS_PAWN } from './textos_pawn.js';
+import { GREET_SPILLWAY, INTERACT_SPILLWAY, TALK_SPILLWAY, ITEMS_SPILLWAY } from './textos_spillway.js';
 import { ITEMS_TIENDA, comprarOHablar } from './tiendas.js';
 
 export const ITEMS = {
@@ -390,6 +391,7 @@ Object.assign(GREET, GREET_ARCADE); Object.assign(INTERACT, INTERACT_ARCADE, INT
 Object.assign(GREET, GREET_DINER); Object.assign(INTERACT, INTERACT_DINER); Object.assign(TALK, TALK_DINER); // Dot's Diner
 Object.assign(GREET, GREET_TVSHOP); Object.assign(INTERACT, INTERACT_TVSHOP); Object.assign(TALK, TALK_TVSHOP); // ACE TV & Radio
 Object.assign(GREET, GREET_PAWN); Object.assign(INTERACT, INTERACT_PAWN); Object.assign(TALK, TALK_PAWN); Object.assign(ITEMS, ITEMS_PAWN); // Pawn & Loan
+Object.assign(GREET, GREET_SPILLWAY); Object.assign(INTERACT, INTERACT_SPILLWAY); Object.assign(TALK, TALK_SPILLWAY); Object.assign(ITEMS, ITEMS_SPILLWAY); // The Spillway
 Object.assign(INTERACT, INTERACT_FERRETERIA); // Ferretería de Gus
 // Interiores de la Calle Mayor centro (cine, cómics, correos)
 import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';

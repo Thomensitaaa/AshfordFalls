@@ -51,7 +51,8 @@ export const MAYOR_ESTE = {
   props,
   bounds: { x0: 1, y0: 4, x1: 49, y1: 14 },
   doors: [{ id: 'tvDoor', x: 3.5, y: 4.3, r: 0.6, to: 'tvshop', tx: 7.0, ty: 6.9, dir: 'N', label: 'Entrar en ACE TV & Radio', shop: 'tvshop' },
-    { id: 'pawnDoor', x: 13.5, y: 4.3, r: 0.6, to: 'pawn', tx: 7.0, ty: 6.9, dir: 'N', label: 'Entrar en Pawn & Loan', shop: 'pawn' }],
+    { id: 'pawnDoor', x: 13.5, y: 4.3, r: 0.6, to: 'pawn', tx: 7.0, ty: 6.9, dir: 'N', label: 'Entrar en Pawn & Loan', shop: 'pawn' },
+    { id: 'spillwayDoor', x: 33.5, y: 4.3, r: 0.6, to: 'spillway', tx: 7.0, ty: 6.9, dir: 'N', label: 'Entrar en The Spillway', shop: 'spillwayMenores' }],
   sideExits: { left: { to: 'street', tx: 78.2, ty: 5.2, dir: 'W' }, right: { to: 'feria', tx: 1.6, ty: 5.4, dir: 'E' } },
   points: {
     tvDoor: [3.5, 4.35], pawnDoor: [13.5, 4.35], spillwayDoor: [33.5, 4.35],
@@ -76,7 +77,6 @@ export const MAYOR_ESTE = {
   interact: [
     { id: 'tvs', x: 7, y: 5.0, r: 1.2, label: 'Escaparate de teles' },
     { id: 'pawnWindow', x: 11, y: 4.4, r: 0.9, label: 'Escaparate de la casa de empeños' },
-    { id: 'spillwayDoor', x: 33.5, y: 4.3, r: 0.6, label: 'The Spillway' },
     { id: 'arcoEscalera', x: 18.0, y: 4.3, r: 0.9, label: 'Escalera del Arco' },
     { id: 'arcoPlaca', x: 23.0, y: 4.3, r: 1.4, label: 'Mirar el Arco', pri: 0.3 },
     { id: 'arcoCalle', x: 26.5, y: 4.3, r: 0.9, label: 'Calle del norte' },

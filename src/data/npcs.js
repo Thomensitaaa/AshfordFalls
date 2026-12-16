@@ -12,6 +12,7 @@ import { NPCS_ARCADE } from './npcs_arcade.js';
 import { NPCS_DINER } from './npcs_diner.js';
 import { NPCS_TVSHOP } from './textos_tvshop.js';
 import { NPCS_PAWN } from './textos_pawn.js';
+import { NPCS_SPILLWAY } from './textos_spillway.js';
 
 export const JASON = {
   id: 'jason', name: 'Jason',
@@ -89,6 +90,7 @@ NPCS.push(...NPCS_ARCADE); // Kevin y Danny dentro del Galaxy Arcade
 NPCS.push(...NPCS_DINER); // Earl y Vern dentro de Dot's Diner
 NPCS.push(...NPCS_TVSHOP); // Ace dentro de ACE TV & Radio
 NPCS.push(...NPCS_PAWN); // Mort dentro de Pawn & Loan
+NPCS.push(...NPCS_SPILLWAY); // Roz y Clem dentro de The Spillway
 export const NPC_SHEETS = [...new Set([...NPCS.map(n => n.sheet).filter(Boolean), ...PEDS.map(p => p[0])])];
 
 // Generador de peatones con ropa de la época

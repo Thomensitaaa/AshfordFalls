@@ -11,7 +11,7 @@ export const INTERACT_ESTE = {
   async tvDoor(g) { await J(g, 'Cerrado. "Volvemos mañana a las 9. Si se le ha roto la tele, no la mire."'); }, // abierta (9-18 h): se entra (data/zonas/tvshop.js)
   async pawnDoor(g) { await J(g, 'Cerrado, con persiana metálica. Alguien ha escrito encima con rotulador: "NO COMPRAMOS RECUERDOS".'); }, // abierta (10-19 h): se entra (data/zonas/pawn.js)
   async pawnWindow(g) { await J(g, 'Guitarras, relojes, un trofeo de bolos y una cámara Super 8. Al fondo, una cajita de música abierta con una bailarina que no gira. Etiqueta: "1962 — NO SE VENDE". ¿Para qué la tienen en el escaparate?'); },
-  async spillwayDoor(g) { await J(g, h24(g) >= 16 ? 'The Spillway. Música country, bolas de billar y humo. Tengo quince años: el portero me mira como si yo fuera un chiste malo. Tiene razón.' : 'The Spillway, cerrado hasta las 4. Por la rendija se ve la tele del bar encendida, sin nadie mirando.'); },
+  async spillwayDoor(g) { await J(g, h24(g) >= 16 ? 'The Spillway. Música country, bolas de billar y humo. Son más de las nueve y tengo quince años: el portero me mira como si yo fuera un chiste malo. Tiene razón.' : 'The Spillway, cerrado hasta las 4. Por la rendija se ve la tele del bar encendida, sin nadie mirando.'); }, // de 16 a 21 h se entra (data/zonas/spillway.js)
   async arcoEscalera(g) {
     await J(g, 'Una escalera de hierro sube por la pila del Arco hasta el canal. Está enjaulada, con una portezuela y un candado. Cartel amarillo: "MANTENIMIENTO — PROHIBIDO SUBIR".');
     await J(g, 'Los primeros peldaños están brillantes, sin óxido. Alguien sube por aquí. A menudo.');
