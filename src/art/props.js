@@ -301,23 +301,76 @@ export function paintBuilding(B) {
 }
 
 // ---------------------------------------------------------------- interior (paredes)
-export function paintRoom(R) {
-  const { W, D, H } = R;
-  const minX = -8, maxX = TXN * W + 8, minY = -H - 12, maxY = TYN * D + 4;
-  const [c, x] = mkCanvas(maxX - minX, maxY - minY), [e, ex] = mkCanvas(maxX - minX, maxY - minY);
+// Sala completa: además de la pared del fondo, se rellena lo que rodea la sala para que llene la pantalla
+// (techo con vigas y lámparas, paredes laterales en perspectiva, el suelo que sigue por los lados y, por delante,
+// la base de la pared de la entrada con el hueco de la puerta). Lo de dentro (fondo y suelo) no se toca.
+export const ROOM_MARGEN = { lado: 150, techo: 64, frente: 56 };
+export function paintRoom(R, def = {}) {
+  const { W, D, H } = R, M = ROOM_MARGEN;
+  const minX = -M.lado, maxX = TXN * W + M.lado, minY = -H - M.techo, maxY = TYN * D + M.frente;
+  const CW = maxX - minX, CH = maxY - minY;
+  const [c, x] = mkCanvas(CW, CH), [e, ex] = mkCanvas(CW, CH);
   const P = (a, b, z = 0) => [TXN * a - minX, TYN * b - z - minY];
   // pared del fondo (plano y = 0), de a=0 a a=W
   const [bw, bx] = mkCanvas(16 * W, H), [bwe, bxe] = mkCanvas(16 * W, H);
   R.paintBack(bx, bxe, 16 * W, H);
+  // colores de la sala sacados de su propia pared: pared, zócalo y suelo
+  const muestra = (cx, cy) => { const d = bx.getImageData(Math.min(16 * W - 1, cx), Math.min(H - 1, cy), 1, 1).data; return d[3] ? [d[0], d[1], d[2]] : [90, 80, 70]; };
+  const media = (cy) => { const m = [0, 0, 0]; const pts = [6, 16 * W - 7, 3, 16 * W - 4]; pts.forEach(px => { const v = muestra(px, cy); m[0] += v[0]; m[1] += v[1]; m[2] += v[2]; }); return m.map(v => v / pts.length); };
+  const paredC = media(Math.round(H * 0.45)), zocC = media(H - 8), altoC = media(4);
+  const techoC = altoC.map((v, i) => v * 0.42 + [22, 18, 16][i] * 0.58), vigaC = techoC.map(v => v * 0.6);
+  const s = Math.min(0.5, (H / 2) / (8 * W)) + 0.06; // pendiente de las líneas de fuga del techo
+  const sf = (TYN * D) / 60; // la base de las paredes laterales llega al frente de la sala a 60 px del borde
+  const img = x.createImageData(CW, CH), a = img.data;
+  const lamps = (def.lights || []).filter(l => l.kind === 'ceiling' || l.kind === 'bulb');
+  const ex0 = def.exit ? TXN * def.exit.x0 : -1, ex1 = def.exit ? TXN * def.exit.x1 : -1;
+  const suelo = (X, Y) => {
+    if (!def.groundAt) return [60, 50, 44];
+    const tx = clamp(Math.floor(X / TXN), 0, W - 1), ty = clamp(Math.floor(Y / TYN), 0, D - 1), t = def.groundAt(tx, ty);
+    return t ? groundColor(t, X / TXN, Y / TYN, X, Y, {}) : [60, 50, 44];
+  };
+  for (let py = 0; py < CH; py++) for (let px = 0; px < CW; px++) {
+    const X = px + minX, Y = py + minY;
+    if (X >= 0 && X < 16 * W && Y >= -H && Y < TYN * D) continue; // dentro de la sala
+    const dx = X < 0 ? -X : X >= 16 * W ? X - 16 * W + 1 : 0;
+    const ceilY = -H - s * dx, floorY = sf * dx, n = hash2(px, py, 5) - 0.5;
+    let col, oscuro = Math.min(0.6, dx / 200);
+    if (Y >= TYN * D) { // por delante: un poco de suelo y la base de la pared de la entrada
+      const fy = Y - TYN * D;
+      if (fy < 3 || (X >= ex0 && X < ex1)) { col = suelo(X, Y); oscuro = Math.max(oscuro, 0.15 + fy * 0.012); if (X >= ex0 + 2 && X < ex1 - 2 && fy > 5 && fy < 16) col = [120, 52, 40]; }
+      else { col = paredC.map(v => v * 0.38); if (fy < 5) col = paredC.map(v => v * 0.62); oscuro = Math.max(oscuro, 0.1); }
+    } else if (Y < ceilY) { // techo con vigas que se abren hacia delante
+      const t = (ceilY - Y) / s + dx, k = Math.sqrt(Math.max(0, (-H - Y)) / s) * 1.15;
+      col = (k % 2.2 < 0.28) ? vigaC : techoC.map(v => v + n * 3);
+      oscuro = Math.max(0, oscuro * 0.6);
+      void t;
+    } else if (Y < floorY) { // paredes laterales
+      const alt = floorY - Y, altura = floorY - ceilY, rel = alt / altura;
+      col = rel < 22 / H ? zocC : paredC.map(v => v + n * 4);
+      if (rel > 0.985) col = altoC.map(v => v * 0.8);
+      oscuro = Math.max(0.12, oscuro);
+    } else { col = suelo(X, Y); oscuro = Math.max(0.2, oscuro + 0.1); } // el suelo sigue por los lados
+    const k = (py * CW + px) * 4, f = 1 - oscuro;
+    a[k] = col[0] * f; a[k + 1] = col[1] * f; a[k + 2] = col[2] * f; a[k + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  // líneas de las esquinas (fondo con laterales, techo y suelo)
+  const [ox, oy] = [-minX, -minY];
+  const linea = (x0, y0, x1, y1, col) => { const nn = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= nn; k++) rect(x, Math.round(x0 + (x1 - x0) * k / nn), Math.round(y0 + (y1 - y0) * k / nn), 1, 1, col); };
+  const esquina = 'rgba(10,8,14,0.55)';
+  linea(ox - 1, oy - H, ox - 1, oy, esquina); linea(ox + 16 * W, oy - H, ox + 16 * W, oy, esquina);
+  linea(ox - 1, oy - H, ox - 1 - M.lado, oy - H - s * M.lado, esquina); linea(ox + 16 * W, oy - H, ox + 16 * W + M.lado, oy - H - s * M.lado, esquina);
+  linea(ox - 1, oy, ox - 61, oy + TYN * D, esquina); linea(ox + 16 * W, oy, ox + 16 * W + 60, oy + TYN * D, esquina);
+  // lámparas del techo (en perspectiva) con su brillo
+  const tD = M.techo / s;
+  for (const l of lamps) {
+    const t = (l.y / D) * tD * 0.8, XL = ox - t, XR = ox + 16 * W + t, X = XL + (l.x / W) * (XR - XL), Y = oy - H - t * s;
+    if (Y < 2) continue;
+    rect(x, X, Y - 3, 1, 3, '#1a1a1a'); rect(x, X - 5, Y, 11, 2, '#3a3a40'); rect(x, X - 4, Y + 2, 9, 1, '#fff0c8'); rect(ex, X - 4, Y + 2, 9, 1, '#fff0c8');
+  }
   onPlaneY(x, bw, ...P(0, 0, H)); onPlaneY(ex, bwe, ...P(0, 0, H));
-  // pared izquierda (plano x = 0), de b=D a b=0
-  const [lw, lx] = mkCanvas(16 * D, H), [lwe, lxe] = mkCanvas(16 * D, H);
-  R.paintLeft(lx, lxe, 16 * D, H);
-  onPlaneX(x, lw, ...P(0, D, H)); onPlaneX(ex, lwe, ...P(0, D, H));
-  // canto superior
-  // cantos: techo del fondo y pared izquierda/derecha vistas de canto (columnas oscuras)
-  poly(x, [P(-0.3, 0, H + 4), P(W + 0.3, 0, H + 4), P(W + 0.3, 0, H), P(-0.3, 0, H)], '#16101e');
-  for (const a of [-0.3, W]) poly(x, [P(a, 0, H + 4), P(a + 0.3, 0, H + 4), P(a + 0.3, D, 0), P(a, D, 0)], '#16101e');
+  // canto superior del fondo
+  poly(x, [P(0, 0, H + 3), P(W, 0, H + 3), P(W, 0, H), P(0, 0, H)], '#16101e');
   crisp(c); crisp(e);
   return { canvas: c, emissive: e, x: minX, y: minY };
 }

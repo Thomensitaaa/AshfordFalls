@@ -20,6 +20,7 @@ import { toS, tileDirFromInput, dirFromTile, DIR_VEC, WS, TW, TYN } from '../iso
 import { clamp, lerp, dist, wait, pick, pixelText } from '../util.js';
 
 const SAVE_KEY = 'ashfordfalls.save.v1';
+const HUD_ALTO = 64; // px de pantalla que ocupa el recuadro de estado arriba
 const PED_NAMES = ['Vecino', 'Vecina', 'Señor Kowalski', 'Señora Pratt', 'Estudiante', 'Repartidor', 'Señor Lee', 'Señora Ortiz', 'Cartero'];
 
 export class Game {
@@ -84,19 +85,47 @@ export class Game {
     this.ui.clearBubbles();
     this.snapCamera();
   }
+  // distancia mínima: los personajes no se amontonan unos encima de otros ni encima de Jason (los sentados no se mueven)
+  separarPNJ(dt) {
+    const W = this.world, p = this.player, MIN = 0.62, out = this.npcs.filter(n => n.state === 'out' && n.scene === this.sceneId && !n.sitting);
+    const empuja = (n, vx, vy, k) => { const l = Math.hypot(vx, vy) || 1; W.move(n, (vx / l) * k, (vy / l) * k); };
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i];
+      for (let j = i + 1; j < out.length; j++) {
+        const b = out[j], d = dist(a.x, a.y, b.x, b.y);
+        if (d < MIN) { // si uno anda y el otro está quieto en su sitio (un dependiente), se aparta el que anda
+          const k = Math.min(MIN - d, dt * 2.5), vx = d > 0.01 ? a.x - b.x : 1, vy = d > 0.01 ? a.y - b.y : 0.3, am = !!a.path, bm = !!b.path;
+          if (am === bm) { empuja(a, vx, vy, k / 2); empuja(b, -vx, -vy, k / 2); } else if (am) empuja(a, vx, vy, k); else empuja(b, -vx, -vy, k);
+          // si el que anda iba a pararse justo donde está el otro (mismo punto de paseo), se queda aquí y no insiste
+          for (const [m, q] of [[a, b], [b, a]]) if (m.path && !q.path && !m.then) { const f = m.path[m.path.length - 1]; if (dist(f[0], f[1], q.x, q.y) < MIN) { m.path = null; m.setPose('idle'); } }
+        }
+      }
+      const dp = dist(a.x, a.y, p.x, p.y);
+      if (dp < (a.path ? MIN : 0.45) && !a.talking) empuja(a, dp > 0.01 ? a.x - p.x : 1, dp > 0.01 ? a.y - p.y : 0, Math.min(MIN - dp, dt * 2.5));
+    }
+  }
   attachNPC(n) { if (n.scene === this.sceneId && !n.view.parent) this.R.worldObj.addChild(n.view); }
   detachNPC(n) { if (n.view.parent) n.view.parent.removeChild(n.view); }
   async goScene(id, x, y, dir) {
+    // cambio de zona instantáneo (sin fundido)
     this.locked = true; this.audio.play('door');
-    await this.ui.fade(1, 320);
-    this.loadScene(id, x, y, dir);
-    await this.ui.fade(0, 380);
+    this.loadScene(id, x, y, dir); this._cambioT = this.R.time + 0.35; // un respiro antes de que las puertas vuelvan a saltar solas
     this.locked = false;
     this.onEnter(id);
   }
-  zoomDefault() { return clamp(Math.round(this.R.H / 330), 2, 6); }
+  zoomDefault() {
+    // interiores: la sala (con un poco de techo y de suelo delantero) llena el alto de la pantalla; pasos de 0,5 para
+    // que cada píxel del dibujo siga ocupando un número entero de píxeles de pantalla (WS = 2)
+    const r = this.scene && !this.scene.outdoor && this.scene.room;
+    if (r) return clamp(Math.floor(2 * (this.R.H - HUD_ALTO) / (this.roomSpan(r) * WS)) / 2, 2, 6);
+    return clamp(Math.round(this.R.H / 330), 2, 6);
+  }
+  roomSpan(r) { return r.H + 8 + TYN * r.D + 6; } // alto en píxeles nativos: techo visible + pared + suelo + frente
   // Vista lateral: la cámara sigue en horizontal y encuadra desde el tejado hasta el borde delantero
   camBounds() {
+    const r = !this.scene.outdoor && this.scene.room;
+    // arriba se deja el alto del HUD (en px de mundo) para que no tape los rótulos altos de la pared
+    if (r) return { x0: TW * -0.6, x1: TW * (r.W + 0.6), y0: (-r.H - 8) * WS - HUD_ALTO / this.R.cam.z, y1: (TYN * r.D + 6) * WS };
     const b = this.scene.bounds, top = Math.max(this.scene.outdoor ? 150 : 96, this.scene.cam && this.scene.cam.top != null ? TYN * b.y0 - this.scene.cam.top : 0);
     return { x0: TW * (b.x0 - 1), x1: TW * (b.x1 + 1), y0: (TYN * b.y0 - top) * WS, y1: (TYN * b.y1 + 14) * WS };
   }
@@ -175,7 +204,7 @@ export class Game {
     await this.say('jason', 'Primer día de trabajo en el videoclub del tío Ray.');
     await this.say('jason', 'Rewind Video, a mitad de calle. Si llego tarde el primer día, mamá me mata.');
     this.q.activate('llegar');
-    this.ui.toast(this.input.usingPad ? 'Stick: mover · B: correr · A: interactuar · Y: inventario · Start: menú' : 'WASD/flechas: mover · Shift: correr · E: interactuar · I: inventario · Esc: menú · +/−: zoom', 'help');
+    this.ui.toast(this.input.usingPad ? 'Stick: mover · B: correr · A: interactuar · Y: inventario · Select: misiones · Start: menú' : 'WASD/flechas: mover · Shift: correr · E: interactuar · I: inventario · M: misiones · Esc: menú · +/−: zoom', 'help');
     this.locked = false;
   }
   onEnter(id) {
@@ -385,6 +414,7 @@ export class Game {
     else if (!this.ui.dlgOpen && this.mode === 'play') {
       if (I.consume('menu')) this.openPause();
       else if (I.consume('inv')) { this.ui.toggleInv(true); this.audio.play('select'); }
+      if (I.consume('quest')) { this.ui.el.quest.classList.toggle('plegado'); this.audio.play('select'); } // plegar/desplegar las misiones
       if (I.consume('zoomIn')) { this.userZoom = Math.min(6, (this.userZoom || this.zoomDefault()) + 1); }
       if (I.consume('zoomOut')) { this.userZoom = Math.max(1, (this.userZoom || this.zoomDefault()) - 1); }
       if (I.consume('light') && !this.locked) toggleLinterna(this);
@@ -398,6 +428,7 @@ export class Game {
     this.weather.update(dt, this.clock.hourAbs, this.audio);
     // NPC
     for (const n of this.npcs) { if (n.scene !== this.sceneId) continue; if (n.state === 'inside') n.insideTick(); n.update(dt); if (n.state === 'out') n.refresh(); }
+    this.separarPNJ(dt);
     this.npcs = this.npcs.filter(n => !(n.def.ped && n.gone));
     if (this.scene.outdoor) { if (this.scene.edges) this.spawnPeds(dt); if (this.scene.traffic) this.updateTraffic(dt); }
     if (this.scene.tick) this.scene.tick(this, dt);
@@ -458,14 +489,14 @@ export class Game {
       p.stepT -= dt; if (p.stepT <= 0) { p.stepT = run ? 0.16 : 0.27; this.audio.play('step', { vol: 0.045, indoor: !this.scene.outdoor, wet: this.weather.wet > 0.3 }); }
     } else if (p.pose !== 'sit') p.setPose('idle');
     // puertas y salida automáticas
-    const sc = this.scene;
-    if (sc.doors) for (const d of sc.doors) if (!d.manual && dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { // d.manual: solo con E (tapas en el suelo)
+    const sc = this.scene, enfriando = this.R.time < (this._cambioT || 0);
+    if (sc.doors && !enfriando) for (const d of sc.doors) if (!d.manual && dist(p.x, p.y, d.x, d.y) < d.r && iy < -0.4) { // d.manual: solo con E (tapas en el suelo)
       if (!this.doorOpen(d)) { if (!(this.R.time < this._doorNag)) { this._doorNag = this.R.time + 6; this.doInteract({ it: d }); } continue; }
       this.goScene(d.to, d.tx, d.ty, d.dir); return;
     }
-    for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y && p.x > X.x0 && p.x < X.x1 && iy > 0.4) { this.goScene(X.to, X.tx, X.ty, X.dir); return; } // salidas por abajo (sc.exits: varias)
+    if (!enfriando) for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y && p.x > X.x0 && p.x < X.x1 && iy > 0.4) { this.goScene(X.to, X.tx, X.ty, X.dir); return; } // salidas por abajo (sc.exits: varias)
     // salir andando por un lateral hacia la calle de al lado
-    if (sc.sideExits) {
+    if (sc.sideExits && !enfriando) {
       const L = sc.sideExits.left, Rr = sc.sideExits.right;
       if (L && SCENES[L.to] && p.x < sc.bounds.x0 + 0.4 && ix < -0.4) { this.goScene(L.to, L.tx, L.ty, L.dir || 'W'); return; }
       if (Rr && SCENES[Rr.to] && p.x > sc.bounds.x1 - 0.4 && ix > 0.4) { this.goScene(Rr.to, Rr.tx, Rr.ty, Rr.dir || 'E'); return; }

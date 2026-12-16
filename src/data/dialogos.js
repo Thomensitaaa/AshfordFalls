@@ -229,7 +229,7 @@ export const TRABAJO = {
     ],
   },
   lucy: {
-    saludo: ['¡No pisas la raya! ¡Pierdes!', '¡Hola! Mi gorro tiene una bola.', '¿Juegas a la comba? ¡No tengo comba!', '¡Tommy hace trampas!'],
+    saludo: ['¡Has pisado la raya! ¡Pierdes!', '¡Hola! Mi gorro tiene una bola.', '¿Juegas a la comba? ¡No tengo comba!', '¡Tommy hace trampas!'],
     charla: [
       '¿Sabías que si pisas la raya se te cae la casa? Lo dice Tommy. Tommy no sabe nada.', 'Mi gorro tiene una bola. La bola se llama Pompón. Es mi mejor amiga.',
       'Cuando sea mayor voy a ser astronauta. O pez. Lo que haya.', 'Mi abuela dice que no me acerque al agua. Pero el agua se acerca sola cuando llueve.',

@@ -27,7 +27,7 @@ export class World {
   paintScene(def) {
     const g = paintGround(def);
     const out = { ground: { tex: PIXI.Texture.from(g.canvas), wet: PIXI.Texture.from(g.wet), x: g.x, y: g.y }, buildings: [], room: null };
-    if (def.room) { const r = paintRoom(def.room); out.room = { tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }; }
+    if (def.room) { const r = paintRoom(def.room, def); out.room = { tex: PIXI.Texture.from(r.canvas), etex: PIXI.Texture.from(r.emissive), x: r.x, y: r.y }; }
     if (def.room && !def.outdoor) { // luz de la calle que entra por el escaparate y ventanas del fondo (art/ambiente.js)
       const A = def.ambiente || {}, T = o => o && { dia: PIXI.Texture.from(o.dia), noche: PIXI.Texture.from(o.noche), x: o.x, y: o.y };
       out.amb = { esc: A.escaparate === false ? null : T(paintEscaparate(def.room.W, def.room.D, A.escaparate)), ven: def.room.ventanas ? T(paintVentanas(def.room.W, def.room.H, def.room.ventanas)) : null };

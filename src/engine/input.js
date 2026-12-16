@@ -3,7 +3,7 @@ const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   ShiftLeft: 'run', ShiftRight: 'run', KeyE: 'act', Space: 'act', Enter: 'act', NumpadEnter: 'act',
   Escape: 'menu', KeyP: 'menu', KeyI: 'inv', Tab: 'inv', KeyQ: 'cancel', Backspace: 'cancel',
-  KeyF: 'light', KeyL: 'light', Equal: 'zoomIn', NumpadAdd: 'zoomIn', Minus: 'zoomOut', NumpadSubtract: 'zoomOut', KeyX: 'cancel',
+  KeyF: 'light', KeyL: 'light', Equal: 'zoomIn', NumpadAdd: 'zoomIn', Minus: 'zoomOut', NumpadSubtract: 'zoomOut', KeyX: 'cancel', KeyM: 'quest',
 };
 export class Input {
   constructor() {
@@ -28,7 +28,7 @@ export class Input {
       const b = i => p.buttons[i] && p.buttons[i].pressed;
       ax = Math.abs(p.axes[0]) > 0.25 ? p.axes[0] : 0; ay = Math.abs(p.axes[1]) > 0.25 ? p.axes[1] : 0;
       if (b(12)) ay = -1; if (b(13)) ay = 1; if (b(14)) ax = -1; if (b(15)) ax = 1;
-      if (b(0)) now.add('act'); if (b(1)) { now.add('run'); now.add('cancel'); } if (b(3)) now.add('inv'); if (b(9)) now.add('menu');
+      if (b(0)) now.add('act'); if (b(1)) { now.add('run'); now.add('cancel'); } if (b(3)) now.add('inv'); if (b(9)) now.add('menu'); if (b(8)) now.add('quest');
       if (b(6)) now.add('light'); if (b(4)) now.add('zoomOut'); if (b(5)) now.add('zoomIn'); if (b(2)) now.add('run');
       if (ay < -0.5) now.add('up'); if (ay > 0.5) now.add('down'); if (ax < -0.5) now.add('left'); if (ax > 0.5) now.add('right');
       if (now.size || ax || ay) this.usingPad = true;

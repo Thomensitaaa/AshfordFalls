@@ -12,12 +12,10 @@ q('fichero', 0, 3, { seed: 3 }); q('fichero', 1, 3, { seed: 5, open: true }); q(
 q('mesaLectura', 6, 4, { end: 'L', libros: true, seed: 2 }); q('mesaLectura', 7, 4, { lamp: true, light: 'power' }); q('mesaLectura', 8, 4, { periodico: true });
 q('mesaLectura', 9, 4, { lamp: true, light: 'power', libros: true, seed: 5 }); q('mesaLectura', 10, 4, { end: 'R' });
 q('sillaBib', 6, 3, { dir: 'S', block: false }); q('sillaBib', 8, 3, { dir: 'S', block: false }); q('sillaBib', 10, 3, { dir: 'S', block: false });
-q('sillaBib', 7, 5, { dir: 'N', block: false }); q('sillaBib', 9, 5, { dir: 'N', block: false });
 q('mesaLectura', 12, 7, { end: 'L', lamp: true, light: 'power' }); q('mesaLectura', 13, 7, { libros: true, seed: 9 }); q('mesaLectura', 14, 7, { lamp: true, light: 'power' }); q('mesaLectura', 15, 7, { end: 'R', periodico: true });
 q('sillaBib', 12, 6, { dir: 'S', block: false }); q('sillaBib', 14, 6, { dir: 'S', block: false });
-q('sillaBib', 13, 8, { dir: 'N', block: false }); q('sillaBib', 15, 8, { dir: 'N', block: false });
-// hemeroteca (tabique en x = 16, y 0..2)
-[0, 1, 2].forEach(y => q('wally', 16, y, { color: '#8a6a48' }));
+// hemeroteca (x 16..20)
+// (sin tabique: en esta vista, una pared de delante a atrás se ve como un poste; el letrero ya marca la hemeroteca)
 q('microlector', 17, 2, { seed: 4, light: 'power' }); q('microlector', 18, 2, { seed: 8, light: 'power' });
 q('sillaBib', 17, 3, { dir: 'N', block: false }); q('sillaBib', 18, 3, { dir: 'N', block: false });
 q('cajonMicro', 19, 5); q('periodiquero', 17, 6); q('globo', 15, 4);
@@ -40,7 +38,7 @@ export const BIBLIOTECA = {
   edges: ['door'],
   points: {
     door: [10.5, 9.4], entry: [10.5, 8.9],
-    bib1: [2.5, 5.3], bib2: [5.4, 2.2], bib3: [11.4, 5.6], bib4: [17.5, 4.6], bib5: [3.4, 5.3],
+    bib1: [2.6, 7.2], bib2: [5.4, 2.2], bib3: [11.2, 5.2], bib4: [15.6, 5.6], bib5: [4.6, 7.4],
   },
   lights: [
     { kind: 'ceiling', x: 3.5, y: 4.5, z: 74, color: 0xfff0d0, r: 150, k: 0.4 }, { kind: 'ceiling', x: 9.5, y: 4.5, z: 74, color: 0xfff0d0, r: 150, k: 0.4 },

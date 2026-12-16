@@ -166,7 +166,7 @@ const BIB = {
       face(o, 0.1, 0.9, 0.5 + k * 0.08, 18 - k * 0, 38 - k * 5, (f, fe, w, h) => {
         rect(f, 0, 0, w, 1, '#3a2414');
         rect(f, 1, 1, w - 2, h - 1, k === 1 ? '#ece4cc' : '#e0d8c0'); rect(f, w - 2, 1, 1, h - 1, '#b8b098');
-        if (k === 0) { pixelText(f, 'COURIER', 1, 2, '#1a1a1a'); }
+        if (k === 0) { rect(f, 2, 2, w - 4, 3, '#1a1a1a'); rect(f, 2, 6, w - 4, 1, '#1a1a1a'); } // cabecera del periódico (no cabe el nombre)
         for (let j = 9; j < h - 1; j += 2) for (let i = 2; i < w - 3; i += 1) if (r() > 0.35) rect(f, i, j, 1, 1, '#8a8678');
         if (k === 2) { rect(f, 3, 3, 6, 5, '#5a5a5a'); }
       });
@@ -225,14 +225,20 @@ export function paintBibBack(x, ex, W, H) {
   rect(x, dx - 2, zb - 38, 22, 40, OAK_DK); rect(x, dx, zb - 36, 18, 38, '#4a2e1a');
   rect(x, dx + 2, zb - 34, 14, 14, '#5a3a22'); rect(x, dx + 2, zb - 18, 14, 16, '#5a3a22'); rect(x, dx + 14, zb - 14, 2, 2, GOLD);
   rect(x, dx - 7, zb - 47, 32, 8, '#1a1a1a'); pixelText(x, 'ARCHIVO', dx - 5, zb - 46, GOLD_HI); pixelText(ex, 'ARCHIVO', dx - 5, zb - 46, '#a89048');
-  rect(x, dx + 1, zb - 31, 16, 7, '#f0e8d0'); pixelText(x, 'PRIV', dx + 2, zb - 30, '#8a1a1a');
+  rect(x, dx - 6, zb - 31, 30, 7, '#f0e8d0'); rect(x, dx - 6, zb - 31, 30, 1, '#c8b898'); pixelText(x, 'PRIVADO', dx - 4, zb - 30, '#8a1a1a');
   // retrato de Elias Dalton con una mancha de humedad justo en la cara
   const px0 = 206, py0 = 12;
   rect(x, px0 - 2, py0 - 2, 22, 28, GOLD_DK); rect(x, px0 - 1, py0 - 1, 20, 26, GOLD); rect(x, px0, py0, 18, 24, '#3a3428');
   rect(x, px0 + 4, py0 + 14, 10, 10, '#1a1a20'); rect(x, px0 + 8, py0 + 14, 2, 4, '#e8e0d0'); // traje y camisa
-  rect(x, px0 + 6, py0 + 5, 6, 8, '#c8a888');                                                   // cara…
-  for (let j = 0; j < 12; j++) for (let i = 0; i < 10; i++) if ((i - 5) ** 2 / 25 + (j - 6) ** 2 / 36 < 1 && hash2(i, j, 9) > 0.2) rect(x, px0 + 4 + i, py0 + 2 + j, 1, 1, mixHex('#6a6450', '#8a8468', hash2(i, j, 4))); // …tapada por la humedad
-  rect(x, px0 - 4, py0 + 27, 26, 7, '#1a1a1a'); pixelText(x, 'DALTON', px0 - 2, py0 + 28, GOLD_HI);
+  rect(x, px0 + 6, py0 + 2, 6, 3, '#2a221a'); rect(x, px0 + 6, py0 + 5, 6, 8, '#c8a888'); rect(x, px0 + 5, py0 + 7, 1, 3, '#b89878'); rect(x, px0 + 12, py0 + 7, 1, 3, '#b89878'); // pelo, cara y orejas…
+  // …tapada por una mancha de humedad: borde oscuro con cerco claro y un goterón que baja por el traje
+  for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) {
+    const d = (i - 5.5) ** 2 / 30 + (j - 5.5) ** 2 / 34 + (hash2(i, j, 9) - 0.5) * 0.25;
+    if (d < 0.62) rect(x, px0 + 3 + i, py0 + 1 + j, 1, 1, d > 0.42 ? '#5a5040' : mixHex('#7a7258', '#8a8264', hash2(i, j, 4)));
+    else if (d < 0.8) rect(x, px0 + 3 + i, py0 + 1 + j, 1, 1, '#b8ac88');
+  }
+  rect(x, px0 + 9, py0 + 13, 1, 6, '#5a5040'); rect(x, px0 + 9, py0 + 19, 1, 1, '#7a7258');
+  rect(x, px0 - 5, py0 + 27, 28, 7, '#1a1a1a'); pixelText(x, 'DALTON', px0 - 3, py0 + 28, GOLD_HI);
   // reloj de pared y cartel de SILENCIO
   for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const d = i * i + j * j; if (d <= 25) rect(x, 240 + i, 20 + j, 1, 1, d > 17 ? OAK_DK : '#f4efe0'); }
   rect(x, 240, 16, 1, 4, '#222'); rect(x, 240, 20, 3, 1, '#222');
@@ -245,16 +251,15 @@ export function paintBibBack(x, ex, W, H) {
     rect(x, X + 2, Y + 9, 26, 3, '#3a3a3a'); rect(x, X + 2, Y + 14, 9, 8, '#7a7a70');               // titular y foto (la presa)
     rect(x, X + 3, Y + 18, 7, 1, '#4a4a48'); for (let k = 0; k < 3; k++) rect(x, X + 4 + k * 2, Y + 19, 1, 3, '#4a4a48');
     for (let j = Y + 14; j < Y + 26; j += 2) rect(x, X + 13, j, 15, 1, '#9a968a');
-    pixelText(x, '1934', X + 2, Y + 23, '#3a3a3a');
   };
-  fp(264, 20);
+  fp(271, 18);
   // mapa grande del pueblo viejo (el que se hundió)
-  const mx = 299, my = 20, mw = 18, mh = 26;
+  const mx = 303, my = 18, mw = 15, mh = 26;
   rect(x, mx - 1, my - 1, mw + 2, mh + 2, OAK_DK); rect(x, mx, my, mw, mh, '#d8c898');
   for (let j = 0; j < mh; j++) { const rv = Math.round(10 + Math.sin(j / 4) * 4); rect(x, mx + rv, my + j, 2, 1, '#5a8ab8'); }
   const r = rng(51); for (let k = 0; k < 14; k++) rect(x, mx + 2 + Math.floor(r() * (mw - 4)), my + 3 + Math.floor(r() * (mh - 8)), 2, 2, '#8a5a3a');
   rect(x, mx + 6, my + 8, 1, 3, '#3a2414'); rect(x, mx + 5, my + 9, 3, 1, '#3a2414');   // la iglesia
-  rect(x, mx, my + mh - 5, mw, 5, '#c8b888'); pixelText(x, '1890', mx + 1, my + mh - 5, '#5a3a22');
+  rect(x, mx, my + mh - 5, mw, 5, '#c8b888'); pixelText(x, '1890', mx, my + mh - 5, '#5a3a22');
 }
 
 // ================================================================ OFICINA DEL SHERIFF

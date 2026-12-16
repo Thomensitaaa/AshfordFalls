@@ -25,7 +25,10 @@ export class UI {
     setTimeout(() => d.classList.add('out'), 3200); setTimeout(() => d.remove(), 3800);
   }
   // ---------- bocadillos sobre personajes ----------
-  bubble(ent, text, dur = 2.6) {
+  bubble(ent, text, dur = 2.6, espera = 6) {
+    // uno cada vez: si otro personaje cercano (menos de 4 casillas) ya tiene bocadillo, este espera su turno
+    const cerca = this.bubbles.some(b => b.ent !== ent && Math.hypot(b.ent.x - ent.x, b.ent.y - ent.y) < 4);
+    if (cerca) { this.cola = (this.cola || []).filter(q => q.ent !== ent); this.cola.push({ ent, text, dur, t: espera }); return; }
     this.bubbles = this.bubbles.filter(b => { if (b.ent === ent) { b.d.remove(); return false; } return true; });
     const d = document.createElement('div'); d.className = 'bubble'; d.textContent = text; this.el.bubbles.appendChild(d);
     this.bubbles.push({ ent, d, t: dur });
@@ -43,8 +46,13 @@ export class UI {
       b.d.style.opacity = Math.min(1, b.t * 3);
       return true;
     });
+    // los que esperaban turno salen en cuanto no hay otro bocadillo cerca (y caducan si esperan demasiado)
+    if (this.cola && this.cola.length) {
+      const pend = this.cola; this.cola = [];
+      for (const q of pend) { q.t -= dt; if (q.t > 0 && (q.ent.fixed || !q.ent.scene || q.ent.scene === this.g.sceneId)) this.bubble(q.ent, q.text, q.dur, q.t); }
+    }
   }
-  clearBubbles() { for (const b of this.bubbles) b.d.remove(); this.bubbles = []; }
+  clearBubbles() { for (const b of this.bubbles) b.d.remove(); this.bubbles = []; this.cola = []; }
   // ---------- diálogo ----------
   async say(name, text, opt = {}) {
     const g = this.g, el = this.el;
