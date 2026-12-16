@@ -406,3 +406,8 @@ import { SIDE_BILLAR, HOOKS_BILLAR } from './billar.js'; // billar con Clem (The
 Object.assign(SIDE, SIDE_SEC, SIDE_TRAB, SIDE_BILLAR); Object.assign(ITEMS, ITEMS_SEC); Object.assign(DOCS, DOCS_SEC, DOCS_TRAB); Object.assign(INTERACT, INTERACT_SEC);
 // primero los trabajillos y por fuera los encargos: si Ace espera su válvula, Gus atiende eso antes de ofrecer el inventario
 for (const H of [HOOKS_TRAB, HOOKS_BILLAR, HOOKS]) for (const [id, hook] of Object.entries(H)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }
+
+// Día 2 · mañana (data/dia2.js): misiones, nota de mamá, la señora Briggs y las huellas de Elm baja
+import { QUESTS_D2, DOCS_D2, GREET_D2, TALK_D2, INTERACT_D2, neveraDia2 } from './dia2.js';
+Object.assign(QUESTS, QUESTS_D2); Object.assign(DOCS, DOCS_D2); Object.assign(GREET, GREET_D2); Object.assign(TALK, TALK_D2); Object.assign(INTERACT, INTERACT_D2);
+{ const orig = INTERACT.csNevera; INTERACT.csNevera = async (g, it) => (g.clock.day === 2 && !g.st.flags.d2Nota ? neveraDia2(g) : orig(g, it)); }

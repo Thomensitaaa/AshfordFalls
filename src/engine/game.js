@@ -5,6 +5,7 @@ import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './lintern
 import { entrarEscenaRez, updateRezSub } from './rezagados.js';
 import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
 import { farolasOverride } from '../data/cuadro.js';
+import { empezarDia2 } from '../data/dia2.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -389,7 +390,7 @@ export class Game {
     const intro = caught ? '<p class="small">Jason abre los ojos en el sofá de la trastienda. No recuerda haber vuelto.</p>' : '<p class="small">Jason no pega ojo en toda la noche.</p>';
     await this.ui.card(`<h2>Fin del Día 1</h2>${intro}<p>A la mañana siguiente, Tommy Briggs no fue a clase. «Está enfermo», dijo su madre.</p><p>Tommy no habla. Solo sueña con agua. Le queda hasta esta noche.</p><p class="small">Documentos: ${this.inv.docs.length}/6 · Pegatinas: ${this.inv.col.length}/3 · Secundarias completadas: ${Object.values(this.sides).filter(v => v === 'done').length}/2</p>`, 400);
     const g = this;
-    this.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
+    this.ui.openMenu([{ label: 'Empezar el Día 2', fn: () => empezarDia2(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
   }
   async freeMode() {
     this.ui.closeMenu(); this.ui.hideCard();
@@ -461,7 +462,7 @@ export class Game {
     // audio
     if (this.audio.ready) {
       let song = this.mode === 'title' ? 'title' : this.st.terrorMusic ? 'terror' : this.sceneId === 'video' ? (this.st.rayGone ? 'streetNight' : 'video') : !this.scene.outdoor && this.scene.music ? this.scene.music[env.night > 0.55 ? 'night' : 'day'] : env.night > 0.55 ? 'streetNight' : 'streetDay';
-      if (this.st.flags.dayOver && this.mode === 'play' && !this.st.free) song = 'silence';
+      if (this.st.flags.dayOver && this.mode === 'play' && !this.st.free && this.clock.day === 1) song = 'silence';
       this.audio.setSong(song);
       this.audio.setTension(clamp(Math.max(this.st.terror, (this.st.miedo || 0) * 0.7) * 1.2, 0, 1));
       this.audio.setMuffle(this.scene.outdoor ? this.weather.rain * 0.35 : 0.15);
@@ -554,7 +555,7 @@ export class Game {
     const items = [];
     for (const id of Object.keys(STORY.QUESTS)) if (this.qs[id] === 'active') items.push({ text: this.questText(id) });
     for (const [id, step] of Object.entries(this.sides)) if (step !== 'done') items.push({ text: '◇ ' + STORY.SIDE[id].steps[step] });
-    const title = this.st.free ? 'Modo libre' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
+    const title = this.st.free ? 'Modo libre' : this.clock.day === 2 ? 'Día 2 · Tommy no despierta' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
     if (!items.length && this.st.free) items.push({ text: 'Explora Ashford Falls. El Día 2 llegará pronto.' });
     this.ui.setQuest(title, items);
   }

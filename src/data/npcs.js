@@ -66,7 +66,7 @@ NPCS.push(
     schedule: [{ from: 16, to: 19, act: 'sit', at: 'benchS2', dir: 'S' }, { from: 19, to: 19.6, act: 'leave', edge: 'edgeR2' }, { from: 19.6, to: 99, act: 'absent' }] },
   { id: 'lucy', sheet: 'nina3', name: 'Lucy', rain: 'leave', speed: 1.6, spec: { kid: true, portraitBg: '#2a2a10' },
     schedule: [{ from: 16, to: 19, act: 'wander', pts: ['kids1', 'kids2', 'kids3'], key: 'kidsPlay' }, { from: 19, to: 19.5, act: 'leave', edge: 'edgeR1', run: true }, { from: 19.5, to: 99, act: 'absent' }] },
-  { id: 'tommy', sheet: 'nino3', name: 'Tommy', rain: 'leave', speed: 1.7, spec: { kid: true, portraitBg: '#10202a' },
+  { id: 'tommy', sheet: 'nino3', name: 'Tommy', rain: 'leave', speed: 1.7, spec: { kid: true, portraitBg: '#10202a' }, porDia: { 2: [] }, // Día 2: en la cama, sin despertar
     schedule: [{ from: 16, to: 19, act: 'wander', pts: ['kids2', 'kids3', 'kids1'], key: 'kidsPlay2' }, { from: 19, to: 19.5, act: 'leave', edge: 'edgeR1', run: true }, { from: 19.5, to: 99, act: 'absent' }] },
 );
 

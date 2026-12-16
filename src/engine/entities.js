@@ -76,7 +76,8 @@ export class NPC extends Character {
   currentAct() {
     const h = this.g.clock.hourAbs;
     if (this.def.override) return this.def.override;
-    let a = (this.def.schedule || []).find(s => h >= s.from && h < s.to) || { act: 'absent' };
+    const sched = (this.def.porDia && this.def.porDia[this.g.clock.day]) || this.def.schedule || []; // def.porDia[día]: horario propio de ese día
+    let a = sched.find(s => h >= s.from && h < s.to) || { act: 'absent' };
     const w = this.g.weather;
     if (w.rain > 0.35 && this.g.sceneDef(this.scene)?.outdoor && this.def.rain && !['absent', 'inside'].includes(a.act)) {
       if (this.def.rain === 'shelter') a = { act: 'shelter', key: 'rainShelter' };

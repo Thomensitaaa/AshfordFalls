@@ -92,7 +92,9 @@ add('hydrant', 23, 8); add('hydrant', 45, 14);
 add('car', 13, 9, { color: '#7a4a2a', model: 'sedan' }); add('car', 40, 13, { color: '#2f6a8a', model: 'pickup' }); add('car', 24, 13, { color: '#c8b890', model: 'hatch' });
 
 // ---------------------------------------------------------------- césped de enfrente (primer plano)
-for (let x = 0; x < 60; x++) add('hedge', x, 17);
+for (let x = 0; x < 60; x++) if (x !== 8 && x !== 9) add('hedge', x, 17);
+// bajada a Elm Street baja: hueco en el seto con escalones y cartel (zonas/elm_baja.js)
+add('escalones', 8, 16, { block: false, deco: true }); add('escalones', 9, 16, { block: false, deco: true }); add('cartelCalle', 7, 16, { t1: 'ELM ST', t2: 'BAJA', block: true });
 [6, 26, 41, 57].forEach((x, i) => add('tree', x, 16, { seed: 120 + i, blossom: i % 2 === 0, fade: true }));
 [14, 34, 50].forEach((x, i) => add('fir', x, 16, { h: 66 + i * 6, seed: 140 + i, fade: true }));
 [[4, 16], [17, 16], [30, 16], [50, 16], [56, 16]].forEach(([x, y], i) => add('shrub', x, y, { w: 8, h: 8, flower: ['#e8609a', null, '#f4f0f0', '#ff8ab0', null][i] }));
@@ -130,6 +132,7 @@ export const ELM = {
     if (y < 9) return 'sidewalk';
     if (y < 14) return 'road';
     if (y < 16) return 'sidewalk';
+    if (x >= 8 && x < 10) return 'concrete';                                // bajada a Elm baja
     return 'grass';
   },
   groundDeco: {
@@ -157,6 +160,7 @@ export const ELM = {
   doors: [{ id: 'jasonDoor', x: 26, y: 4.3, r: 0.7, to: 'casaSalon', tx: 3.4, ty: 8.0, dir: 'N', label: 'Entrar en casa' },
     ...[[12.5, 12.5], [22.5, 21.5], [33.5, 32.5], [45.5, 44.5], [54.5, 53.5]].map(([x, tx]) => ({ id: 'patio' + Math.floor(x), x, y: 4.3, r: 0.8, to: 'patios', tx, ty: 15.6, dir: 'N', label: 'Pasar a los patios' }))], // pasillos entre casas → patios traseros
   sideExits: { right: { to: 'mayorOeste', tx: 72, ty: 5.4, dir: 'S' } },
+  exits: [{ y: 16.4, x0: 7.6, x1: 10.4, to: 'elmBaja', tx: 1.9, ty: 15.2, dir: 'E', label: 'Bajar a Elm baja' }], // escalones del seto de enfrente
   // qué casas tienen la luz encendida (lienzo emisivo de las fachadas)
   openAt: ha => ({ casaMiller: ha < 23, casaDempsey: ha < 22.5, casaJason: true, casaAbernathy: ha < 24.5, casaBecker: ha < 22, casaVacia: true }),
   tick: elmTick,

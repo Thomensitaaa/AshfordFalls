@@ -21,6 +21,7 @@ import { COLECTOR_PAINTERS, sueloColector } from './colector.js';
 import { TV_PAINTERS } from './tvshop.js';
 import { PAWN_PAINTERS } from './pawn.js';
 import { SPILLWAY_PAINTERS } from './spillway.js';
+import { ELMB_PAINTERS } from './elm_baja.js';
 import { FERIA_FACADES, FERIA_ROOF, FERIA_GAPS, FERIA_PAINTERS, sueloFeria } from './feria.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
@@ -583,7 +584,7 @@ const PAINTERS = {
   plant(o) { const { x, P } = o; box3(x, P, 0.32, 0.32, 0.68, 0.68, 0, 9, '#c86a3a'); const [cx, cy] = P(0.5, 0.5, 9); const r = rng(9); for (let k = 0; k < 9; k++) { const ang = -Math.PI / 2 + (r() - 0.5) * 2.4, len = 7 + r() * 9; for (let s = 0; s < len; s++) rect(x, cx + Math.cos(ang) * s, cy + Math.sin(ang) * s * 0.9 + s * s * 0.03, 2, 1, s > len * 0.6 ? '#5fae44' : '#2f7a34'); } },
 };
 
-Object.assign(PAINTERS, CASAS_PAINTERS);
+Object.assign(PAINTERS, CASAS_PAINTERS, ELMB_PAINTERS); // Elm baja: huellas, verja del sendero, cartel (art/elm_baja.js)
 Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
 Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
 Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
@@ -593,11 +594,12 @@ Object.assign(PAINTERS, JUZGADO_PAINTERS); // juzgado (art/juzgado.js)
 Object.assign(PAINTERS, ESCUELA_INT_PAINTERS); // pasillo, aula 4 y gimnasio (art/escuela_int.js)
 Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS, ARCO_PAINTERS, FAIRHAVEN_PAINTERS, COLINA_PAINTERS, ARCADE_PAINTERS, DINER_PAINTERS, FERR_PAINTERS, COLECTOR_PAINTERS, TV_PAINTERS, PAWN_PAINTERS, SPILLWAY_PAINTERS); // explanada de la Feria (art/feria.js)
 const SIZES = { socavon: [72, 48, 16, 30], fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78], arcoFrente: [224, 200, 16, 186], carrusel: [64, 110, 8, 92], chocones: [64, 112, 8, 92], puestoViejo: [64, 104, 12, 84], posteCables: [64, 120, 32, 104], furgonetaTV: [72, 64, 8, 54], parabolica: [64, 80, 32, 66], pinball: [72, 90, 16, 74], airHockey: [72, 70, 16, 56], mostradorPremios: [64, 104, 16, 78], reservado: [88, 90, 16, 74], plancha: [72, 80, 16, 64], muroTeles: [88, 104, 16, 88], bancoTV: [88, 84, 16, 66], estanteRadios: [72, 96, 16, 80], estantePawn: [72, 100, 16, 84], mesaBillar: [72, 104, 16, 88] };
+const SIN_CONTORNO = new Set(['huellas', 'escalones']); // planos en el suelo: sin contorno oscuro
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);
   PAINTERS[kind](o, params);
-  return done(o, { outline: true });
+  return done(o, { outline: !SIN_CONTORNO.has(kind) });
 }
 
 // ---------------------------------------------------------------- FX / cielo

@@ -6,4 +6,7 @@ export const NPCS_ELM = [
     schedule: [{ from: 0, to: 19.5, act: 'wander', pts: ['becky1', 'becky2', 'becky3', 'becky4'], key: 'beckyPlay' }, { from: 19.5, to: 99, act: 'inside', door: 'beckerDoor' }] },
   { id: 'abernathy', sheet: 'el_abernathy', name: 'Señora Abernathy', scene: 'elm', home: 'aberDoor', rain: 'inside', speed: 0.7, spec: { portraitBg: '#3a1a2a' },
     schedule: [{ from: 0, to: 21.5, act: 'stand', at: 'aberSpot', dir: 'S', wanderR: 0.5 }, { from: 21.5, to: 99, act: 'inside', door: 'aberDoor' }] },
+  // Elm baja: la madre de Tommy, en el porche (solo el Día 2; hoja compartida mujer2, provisional)
+  { id: 'briggs', sheet: 'mujer2', name: 'Señora Briggs', scene: 'elmBaja', home: 'briggsDoor', rain: 'inside', speed: 0.8, spec: { portraitBg: '#1a2a2a' },
+    schedule: [], porDia: { 2: [{ from: 0, to: 99, act: 'stand', at: 'briggsSpot', dir: 'S', wanderR: 0.3 }] } },
 ];

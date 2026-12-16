@@ -3,7 +3,7 @@
 // Para añadir una: crear data/zonas/<id>.js y registrarla aquí.
 // Conexiones entre calles: sideExits.left / sideExits.right = { to, tx, ty, dir } (al salir andando por un lateral).
 import { MAYOR_OESTE } from './mayor_oeste.js';
-import { ELM } from './elm.js';
+import { ELM } from './elm.js'; import { ELM_BAJA } from './elm_baja.js';
 import { CINEMA } from './cine.js';
 import { COMICS } from './comics.js';
 import { POST } from './correos.js';
@@ -16,7 +16,7 @@ import { CALLEJON } from './callejon.js'; import { PATIOS } from './patios.js';
 import { CASA_SALON } from './casa_salon.js'; import { CASA_PASILLO } from './casa_pasillo.js'; import { CASA_JASON } from './casa_jason.js'; import { CASA_MAMA } from './casa_mama.js'; import { CASA_SOTANO } from './casa_sotano.js';
 export const ZONAS = {
   mayorOeste: MAYOR_OESTE,
-  elm: ELM,
+  elm: ELM, elmBaja: ELM_BAJA, // Elm Street (alta) y Elm Street baja (Carla, Danny, los Briggs)
   cinema: CINEMA, comics: COMICS, post: POST,
   plaza: PLAZA, // Plaza del Condado (biblioteca, juzgado, comisaría)
   biblioteca: BIBLIOTECA, comisaria: COMISARIA, juzgado: JUZGADO, // interiores de la plaza
