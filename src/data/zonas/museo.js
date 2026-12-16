@@ -13,12 +13,12 @@ q('cordon', 2, 6, { block: false }); q('cordon', 3, 6, { block: false }); q('cor
 q('vitrinaPresa', 6, 1); q('vitrinaPresa', 7, 1);
 q('bancoNogal', 1, 8, { end: 'L' }); q('bancoNogal', 2, 8, { end: 'R' });
 q('plant', 0, 9); q('plant', 8, 9);
-[0, 1, 2, 3].forEach(y => q('wally', 9, y, { color: '#3a4a5a' }));
+// (sin tabique: en vista lateral se veía como un poste)
 // vestíbulo: taquilla y libro de visitas
 q('bibMostrador', 10, 6, { v: 'end' }); q('bibMostrador', 11, 6, { v: 'stamp' });
 q('libroFirmas', 14, 6, { id: 'libroFirmas' });
 q('trash', 15, 9);
-[0, 1, 2, 3, 4, 5].forEach(y => q('wally', 16, y, { color: '#3a4a5a' }));
+// (sin tabique: en vista lateral se veía como un poste)
 // sala del cometa
 q('maniqui', 23, 2); q('meteorito', 19, 4);
 q('cordon', 18, 6, { block: false }); q('cordon', 19, 6, { block: false }); q('cordon', 20, 6, { block: false, end: true });

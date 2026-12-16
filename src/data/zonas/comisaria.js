@@ -39,7 +39,7 @@ export const COMISARIA = {
   edges: ['door'],
   points: {
     door: [9.0, 9.4], entry: [9.0, 8.9],
-    dep1: [1.5, 2.9], dep2: [4.6, 4.3], dep3: [12.4, 1.5], dep4: [7.0, 3.6], dep5: [6.6, 4.3],
+    dep1: [1.5, 2.9], dep2: [4.6, 4.3], dep3: [14.6, 4.2], dep4: [7.0, 3.6], dep5: [6.6, 4.3],
   },
   lights: [
     // fluorescentes del techo (uno parpadea encima de los calabozos)
