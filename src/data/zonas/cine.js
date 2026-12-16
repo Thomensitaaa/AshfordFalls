@@ -14,8 +14,8 @@ c('catenaria', 6, 3, { end: 'L' }); c('catenaria', 7, 3, { end: 'R' }); c('atril
 c('banqueta', 1, 7, { end: 'L' }); c('banqueta', 2, 7, { end: 'R' }); c('libroBib', 2, 7, { alto: 11, a: 0.35, block: false, deco: true, color: '#6a2a2a', visibleIf: libroVisible('libroBib3') }); // libro de la biblioteca (misión) c('cenicero', 3, 7);
 c('cartelera', 8, 7, { title: 'FARO', color: '#2a6ab0', seed: 5, light: 'power' }); c('standee', 9, 7, { block: false });
 c('plant', 0, 9); c('plant', 10, 9);
-// Sala 2: tabique, pantalla, butacas y murete recortado con entrada en x = 12
-[0, 1, 2, 3, 4, 5, 6, 7].forEach(y => c('wally', 11, y, { color: '#5a1a24' }));
+// Sala 2: pantalla, butacas y murete recortado con entrada en x = 12
+// (sin tabique en x = 11: en vista lateral se veía como un poste; la sala se distingue por la moqueta y el murete)
 c('pantalla', 13, 0, { part: 'L', block: false, light: 'flicker', id: 'screenL' }); c('pantalla', 15, 0, { part: 'R', block: false, light: 'flicker', id: 'screenR' });
 for (const y of [3, 4, 5]) for (let x = 13; x <= 17; x++) c('butacas', x, y, { num: x === 13 });
 [13, 14, 15, 16, 17].forEach(x => c('murobajo', x, 7, { sign: x === 17 ? 'SALA 2' : null, light: x === 17 ? 'power' : null }));

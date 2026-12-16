@@ -10,7 +10,7 @@ q('bascula', 4, 0, { parcel: true }); q('sacas', 5, 0, { seed: 4 }); q('carroCor
 // mostrador
 const VENT = [{ v: 'end' }, { v: 'solid', label: 'IN' }, { v: 'win', n: 1 }, { v: 'scale' }, { v: 'win', n: 2 }, { v: 'stamps', light: 'power' }, { v: 'solid', label: 'OUT' }, { v: 'end' }];
 VENT.forEach((p, x) => q('ventanilla', x, 3, { seed: x + 1, ...p }));
-[0, 1, 2, 3].forEach(y => q('wally', 8, y, { color: '#7a5232' }));
+// (sin tabique en x = 8: en vista lateral se veía como un poste)
 // zona pública
 q('pupitre', 4, 6); q('bascula', 9, 5); q('bench', 11, 6); q('bench', 12, 6); q('bandera', 14, 3);
 q('sacas', 13, 8, { seed: 11 }); q('plant', 8, 8); q('trash', 10, 8);

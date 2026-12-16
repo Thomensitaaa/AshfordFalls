@@ -14,7 +14,7 @@ const pp = [];
 const q = (kind, x, y, p = {}) => pp.push({ kind, x, y, ...p });
 q('bancoEspera', 8, 1); q('libroBib', 8, 1, { alto: 10, a: 0.3, block: false, deco: true, visibleIf: libroVisible('libroBib2') }); // libro de la biblioteca (misión) q('vitrinaTrofeos', 4, 0, { light: 'always' }); q('fuenteEsc', 12, 0);
 q('cuboFregona', 14, 7); q('trash', 4, 8); q('plant', 15, 1);
-[0, 1, 2, 3, 4, 5].forEach(y => q('wally', 16, y, { color: '#c8b890' }));
+// (sin tabique en x = 16 entre el pasillo y el aula 4: en vista lateral se veía como un poste)
 q('mesaProfe', 19, 1); q('globo', 17, 1);
 const DESKS = [[18, 3], [20, 3], [22, 3], [24, 3], [18, 5], [20, 5], [22, 5], [24, 5]];
 DESKS.forEach(([x, y], k) => q('pupitreEsc', x, y, { seed: k + 3, dibujo: k % 3 === 0, block: !(x === 20 && y === 5), silla: !(x === 20 && y === 5) }));   // en el de x 20, fila de delante, se sienta el castigado

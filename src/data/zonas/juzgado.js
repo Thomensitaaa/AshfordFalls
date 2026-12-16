@@ -14,8 +14,7 @@ q('bancoNogal', 10, 3, { end: 'L' }); q('bancoNogal', 11, 3, { end: 'R' });
 q('directorio', 12, 5); q('detector', 7, 7, { block: false }); q('escritorioPoli', 9, 7, { v: 'phone', seed: 11 }); q('sillaOfi', 9, 6, { dir: 'S', block: false });
 q('columna', 4, 9, { fade: true, fadeTo: 0.25 }); q('columna', 11, 9, { fade: true, fadeTo: 0.25 });
 q('plant', 0, 9); q('trash', 13, 8);
-// tabique de la sala (x = 14, y 0..5): se entra por abajo
-[0, 1, 2, 3, 4, 5].forEach(y => q('wally', 14, y, { color: '#5a3420' }));
+// sala del tribunal a partir de x = 14 (sin tabique: en vista lateral se veía como un poste)
 // sala del tribunal
 q('sillonJuez', 18, 0); q('estrado', 17, 1, { lampara: true }); q('estrado', 18, 1, { sello: true, mazo: true }); q('estrado', 19, 1);
 q('testigos', 16, 2); q('bandera', 15, 0);
