@@ -165,7 +165,7 @@ export class Game {
   addItem(id, n = 1) {
     const it = STORY.ITEMS[id];
     if (it && it.stack && this.has(id)) { this.inv.qty = this.inv.qty || {}; this.inv.qty[id] = this.qty(id) + n; this.audio.play('pickup'); this.ui.toast(`Objeto: ${it.name} (×${this.inv.qty[id]})`); }
-    else this.give(id);
+    else { this.give(id); if (it && it.stack && n > 1) { this.inv.qty = this.inv.qty || {}; this.inv.qty[id] = n; } } // la primera vez también cuenta n
   }
   addDoc(id) { if (this.inv.docs.includes(id)) return; this.inv.docs.push(id); this.audio.play('pickup'); this.ui.toast('Nuevo documento: ' + STORY.DOCS[id].title + ' (I para leer)', 'doc'); }
   addSticker(id) { if (this.inv.col.includes(id)) return; this.inv.col.push(id); this.audio.play('pickup'); this.ui.toast(`Pegatina del cometa (${this.inv.col.length}/${STORY.STICKERS.length})`, 'col'); }
@@ -411,6 +411,7 @@ export class Game {
     if (this.ui.dlgOpen) { /* el diálogo lee la entrada */ }
     else if (this.ui.menuOpen) this.ui.menuInput();
     else if (this.ui.invOpen) this.ui.invInput();
+    else if (this.mini) this.mini.update(dt, I); // minijuego en pantalla (engine/minijuegos.js)
     else if (!this.ui.dlgOpen && this.mode === 'play') {
       if (I.consume('menu')) this.openPause();
       else if (I.consume('inv')) { this.ui.toggleInv(true); this.audio.play('select'); }
@@ -423,7 +424,7 @@ export class Game {
     if (this.mode === 'title' && this.ui.menuOpen) this.audio.ready && this.audio.setSong('title');
     if (this.mode === 'title' && !this.audio.ready && (I.hit('act') || I.hit('up') || I.hit('down'))) this.audio.start();
     if (!this.ui.dlgOpen && p.pose !== 'sit' && (this.locked || busy)) { if (p.pose === 'walk' || p.pose === 'run') p.setPose('idle'); }
-    const timeRuns = !(this.ui.menuOpen || this.ui.invOpen) && this.mode === 'play';
+    const timeRuns = !(this.ui.menuOpen || this.ui.invOpen || this.mini) && this.mode === 'play'; // en los minijuegos el reloj se para (el trabajo cuenta 20 min al acabar)
     if (timeRuns && !(this.ui.dlgOpen && this.mode === 'play')) this.clock.update(dt);
     this.weather.update(dt, this.clock.hourAbs, this.audio);
     // NPC

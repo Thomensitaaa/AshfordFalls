@@ -144,7 +144,7 @@ html,body{margin:0;height:100%;background:#06050b;color:var(--ink);overflow:hidd
 #tv-cap{position:absolute;left:22px;right:22px;bottom:12px;text-align:center;font:clamp(10px,1.5vw,14px)/1.4 'Press Start 2P',monospace;color:#f4f4f4;text-shadow:2px 2px 0 #000;min-height:34px}
 #fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;z-index:11}
 #card{position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:12;pointer-events:none;padding:20px}
-#card[hidden]{display:none}
+#card[hidden]{display:none}#mini{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,2,10,.78)}#mini canvas{width:min(94vw,calc((94vh - 70px)*16/9));image-rendering:pixelated;border:3px solid #3a2a5a;box-shadow:0 0 0 3px #120a20,0 8px 30px #000}#mini .mtit{font:14px 'Press Start 2P',monospace;color:var(--gold)}#mini .mhelp{font-size:20px;color:#b8a8d0}
 #card h1{font:clamp(24px,5vw,52px) 'Press Start 2P',monospace;color:var(--gold);margin:0 0 18px;text-shadow:3px 3px 0 #3a1000}
 #card h2{font:clamp(20px,4vw,40px) 'Press Start 2P',monospace;color:var(--pink);margin:0 0 18px}
 #card p{font-size:26px;margin:6px auto;max-width:640px}

@@ -259,6 +259,18 @@ Se ven en el panel de misiones con «◇», debajo de la principal. Se pueden ha
 | **Libros sin devolver** (`sq_libros`) | Biblioteca (la bibliotecaria: «los Dalton me deben libros desde 1934») | Encontrar 3 libros con el sello de la biblioteca: en el reservado del **Dot's Diner** («Pesca con mosca en el noroeste»), en la silla del **pasillo de la escuela** («El cometa Halley para jóvenes astrónomos», con 1910 subrayado) y en el banco naranja del **Rialto** («Cuentos para dormir», sin la última página) | Documento **Courier del 20 de mayo de 1911** (microficha): un año sin los trece niños; «aquella primavera todos los niños soñaban lo mismo». Es el número más antiguo de la hemeroteca |
 | **El encargo de Mort** (`sq_mort`) | Pawn & Loan (hablar con Mort por segunda vez) | Comprar el **Cosmic Cop nº 12** en Kapow (0,75 $) y llevárselo | 1,50 $. El cliente de Mort, sin nombre, dice que **el nº 13 existió**: se imprimió y se retiró en una semana *(provisional)* |
 
+### Trabajillos con minijuego
+
+La primera vez los propone el personaje (secundaria ◇); luego se pueden repetir **una vez al día**: con la Sra. Delgado, hablando con ella; con Gus y Dot, como opción de su menú de tienda. Durante el minijuego el reloj se para y, al acabar, el trabajo cuenta **20 minutos**. Esc lo deja a medias sin cobrar. Código: `src/data/trabajos.js` (juegos) y `src/engine/minijuegos.js` (pantalla de minijuego).
+
+| Trabajo | Dónde | Minijuego | Paga |
+|---|---|---|---|
+| **Clasificar el correo** (`sq_correo`) | Correos (Sra. Delgado) | 40 s: meter cada carta en el casillero de su calle con las flechas (← ELM, ↑ MAYOR, ↓ PLAZA, → COLINA); fallar quita 2 s | 15 o más bien: 0,75 $ · 8 o más: 0,40 $ · menos: 0,10 $ |
+| **Turno de mesas** (`sq_mesas`) | Dot's Diner (Dot) | 1 min: coger en la barra el café, la tarta o el batido que pide cada mesa y servirlo antes de que se vaya el cliente | 8 o más servidos: 1 $ y un trozo de tarta · 4 o más: 0,50 $ · menos: 0,20 $ |
+| **El inventario de Gus** (`sq_inventario`) | Ferretería (Gus) | 3 estantes: mirar unos segundos y decir cuántas pilas, linternas, velas o rollos de cinta había | 2 o 3 bien: 2 paquetes de pilas · menos: 1 |
+
+- **La carta de E. Dalton** (documento `cartaDalton`): la sexta carta del correo es un sobre amarillento a nombre de «Sr. E. Dalton, Ingeniero jefe — Obras de la Presa», con matasellos del **2 de agosto de 1934**, sin remite y con un **lacre con el círculo cruzado por tres rayas** (el mismo símbolo de la grieta del Conducto Bajo). La Sra. Delgado se la da a Jason «por ser un Dalton». **Sigue cerrada**: qué dice queda por definir *(provisional)*.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

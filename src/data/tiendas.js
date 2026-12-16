@@ -91,9 +91,13 @@ export async function vender(g, who) {
   }
 }
 
-// Pregunta inicial al hablar con un vendedor: 0 = comprar, 1 = hablar
+// Opciones extra en el menú de un vendedor (p. ej. trabajillos, data/trabajos.js): EXTRAS[who] = [{ label, when(g), run(g) }]
+export const EXTRAS = {};
+// Pregunta inicial al hablar con un vendedor: comprar, las opciones extra que toquen o solo hablar
 export async function comprarOHablar(g, who) {
-  const c = await g.ask('jason', '…', ['Quiero comprar algo.', 'Solo quería hablar.']);
+  const ex = (EXTRAS[who] || []).filter(e => !e.when || e.when(g));
+  const c = await g.ask('jason', '…', ['Quiero comprar algo.', ...ex.map(e => e.label), 'Solo quería hablar.']);
   if (c === 0) { await vender(g, who); return true; }
+  if (c > 0 && c <= ex.length) { await ex[c - 1].run(g); return true; }
   return false;
 }
