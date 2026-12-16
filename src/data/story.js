@@ -411,3 +411,21 @@ for (const H of [HOOKS_TRAB, HOOKS_BILLAR, HOOKS]) for (const [id, hook] of Obje
 import { QUESTS_D2, DOCS_D2, GREET_D2, TALK_D2, INTERACT_D2, neveraDia2 } from './dia2.js';
 Object.assign(QUESTS, QUESTS_D2); Object.assign(DOCS, DOCS_D2); Object.assign(GREET, GREET_D2); Object.assign(TALK, TALK_D2); Object.assign(INTERACT, INTERACT_D2);
 { const orig = INTERACT.csNevera; INTERACT.csNevera = async (g, it) => (g.clock.day === 2 && !g.st.flags.d2Nota ? neveraDia2(g) : orig(g, it)); }
+
+// Día 2 · bloque 1b (data/dia2b.js): la pandilla, sus habilidades y el fin del tramo 1
+import { QUESTS_D2B, ITEMS_D2B, DOCS_D2B, kevinVentana, dannyGaraje, charlaPandilla, enPandilla } from './dia2b.js';
+Object.assign(QUESTS, QUESTS_D2B); Object.assign(ITEMS, ITEMS_D2B); Object.assign(DOCS, DOCS_D2B);
+export const TALK_PANDILLA = charlaPandilla;
+{
+  const v = INTERACT.ebVentana, gj = INTERACT.ebGaraje;
+  INTERACT.ebVentana = async (g, it) => {
+    if (enPandilla(g) && g.player.id === 'kevin') return kevinVentana(g);
+    if (enPandilla(g) && g.q.active('d2_kevin')) return g.say(g.player.id, 'Trepar ahí es cosa de Kevin. (Mantén Q o LB para cambiar de personaje).');
+    return v(g, it);
+  };
+  INTERACT.ebGaraje = async (g, it) => {
+    if (enPandilla(g) && g.player.id === 'danny') return dannyGaraje(g);
+    if (enPandilla(g) && (g.q.active('d2_danny') || g.q.active('d2_garaje'))) return g.say(g.player.id, 'Es la base de Danny: el candado solo se lo sabe él. (Mantén Q o LB para cambiar de personaje).');
+    return gj(g, it);
+  };
+}

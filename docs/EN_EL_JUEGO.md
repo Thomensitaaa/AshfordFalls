@@ -282,6 +282,20 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
 - **Ver la señal (Jason)**: huellas de pies descalzos, **mojadas y brillantes**, que solo ve Jason (el Día 2 hasta las 15:00). Bajan del tejadillo del porche de los Briggs, cruzan la calle en diagonal y se meten por debajo de la verja del sendero, **solo de bajada**. *(provisional)*
 - **Misiones del bloque**: nota de la nevera → ir a ver a Tommy → seguir las huellas → *Busca a Kevin y a Danny en el recreo de la escuela (11:00)*.
 
+## 2f. Día 2 · tramo 1, bloque 1b (11:00–15:00): la pandilla
+- **Recreo**: al llegar a la escuela con la misión del recreo, si es antes de las 11:00 Jason espera en la valla. Kevin y Danny salen a las once porque **los profes montan la Feria del Cometa** *(provisional)*; Carla **se ha saltado Química** *(provisional)*. Carla cuenta que lleva dos noches oyendo en su radio una emisora que no existe, con una voz de mujer que canta a los niños, y que anoche dijo «Tommy». Danny da **su paga ($1,50)** si no llegáis a los $2 de los walkies.
+- **Pandilla** (`engine/pandilla.js`): los cuatro van juntos y los que no llevas te siguen por el rastro, también al cambiar de zona. **Mantener Q o LB** abre la rueda con los cuatro retratos; se elige con la dirección y se suelta. El cambio es instantáneo porque van juntos. Un toque corto de LB sigue haciendo zoom. Se puede hablar con cada uno. El inventario es compartido de momento. El reloj sigue hasta las 15:00.
+- **Kevin · escalar**: sube al tejadillo del porche de los Briggs (la señora Briggs está dentro desde las 11). Ve a Tommy con los ojos medio abiertos, las sábanas empapadas, **los pies llenos de barro verde del lago**, el vaso lleno hasta el borde y el cristal empañado por dentro. Cuenta «uno, dos, tres… tres, tres». Documento: *Lo que vio Kevin por la ventana*. *(provisional)*
+- **Danny · inventor**: en su garaje arregla los **walkies** de Pawn & Loan (cable soldado al revés y antena partida): pasan a ser *Walkie-talkies (arreglados)*, **canal 3** («si se oye algo raro, al 4»). *(provisional)*
+- **Carla · enciclopedia**: con Carla, en el menú de pausa sale *Repasar el expediente*. Cruza parejas de documentos y cada cruce da un **documento de conclusión** *(provisional)*:
+  - nota de mamá (viernes) + huellas → *el agua llama*;
+  - Courier de 1911 + nota de mamá → *el mismo sueño* (1910 y 1986);
+  - recorte de 1962 + cómic nº 13 → *las 3:33*;
+  - recorte de 1962 + cartel de Fairhaven → *el Canal 9*;
+  - cómic nº 13 + Courier de hoy → *el campanario del pueblo viejo*.
+- **Fin del tramo 1**: a las 15:00, o al reuniros en el garaje de Danny con las tres habilidades hechas. Tarjeta «Continuará — tramo 2: Whitaker, el Canal 9 y la antena». Después se puede seguir en modo libre.
+- **Horarios**: el Día 2 Kevin, Danny y Carla no tienen rutina propia (van con la pandilla), y tampoco sus copias del arcade.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

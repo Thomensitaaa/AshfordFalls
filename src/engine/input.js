@@ -5,21 +5,23 @@ const KEYMAP = {
   Escape: 'menu', KeyP: 'menu', KeyI: 'inv', Tab: 'inv', KeyQ: 'cancel', Backspace: 'cancel',
   KeyF: 'light', KeyL: 'light', Equal: 'zoomIn', NumpadAdd: 'zoomIn', Minus: 'zoomOut', NumpadSubtract: 'zoomOut', KeyX: 'cancel', KeyM: 'quest',
 };
+const KEYMAP2 = { KeyQ: 'rueda' }; // segunda acción de una tecla (Q: cancelar y, mantenida, rueda de personaje)
 export class Input {
   constructor() {
     this.held = new Set(); this.pressed = new Set(); this.padHeld = new Set();
     this.axis = [0, 0]; this.usingPad = false; this.wheel = 0;
     addEventListener('keydown', e => {
       const a = KEYMAP[e.code]; if (!a) return;
+      const a2 = KEYMAP2[e.code]; if (a2) { if (!this.held.has(a2)) this.pressed.add(a2); this.held.add(a2); }
       if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!this.held.has(a)) this.pressed.add(a);
       this.held.add(a); this.usingPad = false;
     });
-    addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) this.held.delete(a); });
+    addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) this.held.delete(a); const a2 = KEYMAP2[e.code]; if (a2) this.held.delete(a2); });
     addEventListener('blur', () => this.held.clear());
     addEventListener('wheel', e => { this.wheel += Math.sign(e.deltaY); }, { passive: true });
   }
-  // Mando estándar: stick izq / cruceta mover, A acción, B correr/cancelar, Y inventario, Start menú, LB/RB zoom
+  // Mando estándar: stick izq / cruceta mover, A acción, B correr/cancelar, Y inventario, Start menú, LB rueda/zoom, RB zoom
   pollPad() {
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     const p = [...pads].find(Boolean);
@@ -29,7 +31,7 @@ export class Input {
       ax = Math.abs(p.axes[0]) > 0.25 ? p.axes[0] : 0; ay = Math.abs(p.axes[1]) > 0.25 ? p.axes[1] : 0;
       if (b(12)) ay = -1; if (b(13)) ay = 1; if (b(14)) ax = -1; if (b(15)) ax = 1;
       if (b(0)) now.add('act'); if (b(1)) { now.add('run'); now.add('cancel'); } if (b(3)) now.add('inv'); if (b(9)) now.add('menu'); if (b(8)) now.add('quest');
-      if (b(6)) now.add('light'); if (b(4)) now.add('zoomOut'); if (b(5)) now.add('zoomIn'); if (b(2)) now.add('run');
+      if (b(6)) now.add('light'); if (b(4)) now.add('rueda'); /* LB: mantener = rueda; toque corto = zoom (engine/pandilla.js) */ if (b(5)) now.add('zoomIn'); if (b(2)) now.add('run');
       if (ay < -0.5) now.add('up'); if (ay > 0.5) now.add('down'); if (ax < -0.5) now.add('left'); if (ax > 0.5) now.add('right');
       if (now.size || ax || ay) this.usingPad = true;
     }

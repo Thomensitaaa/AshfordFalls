@@ -38,12 +38,15 @@ export const NPCS = [
     schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusIn', dir: 'S', wanderR: 0.4 }, { from: 19, to: 99, act: 'absent' }] }, // delante del mostrador de la ferretería
   { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
+    porDia: { 2: [] }, // Día 2: va con la pandilla (engine/pandilla.js)
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 14, outMin: 9 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
   { id: 'danny', sheet: 'danny', name: 'Danny', home: 'arcadeDoor', rain: 'inside', speed: 1.7,
     spec: { kid: true, skin: '#f0c8a0', hair: '#d8a040', hairStyle: 'short', top: '#28a0e0', topStyle: 'stripes', top2: '#f4f0e6', bottom: '#4a6aa0', shoes: '#e0e0e0', acc: ['glasses'], portraitBg: '#1a2a3a' },
+    porDia: { 2: [] }, // Día 2: va con la pandilla (engine/pandilla.js)
     schedule: [{ from: 16, to: 19.5, act: 'visit', door: 'arcadeDoor', pts: ['arcade1', 'arcade2', 'arcade3'], inMin: 12, outMin: 10 }, { from: 19.5, to: 20, act: 'leave', edge: 'edgeR1', run: true }, { from: 20, to: 99, act: 'absent' }] },
   { id: 'carla', name: 'Carla', rain: 'shelter', speed: 1.4,
     spec: { skin: '#d8a880', hair: '#2a1810', hairStyle: 'long', top: '#ff6ab0', outer: 'jacket', outerColor: '#4a6aa0', bottom: '#1a1a24', shoes: '#f2f2f2', acc: ['walkman'], portraitBg: '#3a1a33' },
+    porDia: { 2: [] }, // Día 2: va con la pandilla (engine/pandilla.js)
     schedule: [{ from: 16.8, to: 18, act: 'wander', pts: ['dot4', 'benchS', 'arcade3', 'dot3'] }, { from: 18, to: 19.6, act: 'sit', at: 'tableA', dir: 'E' }, { from: 19.6, to: 20.1, act: 'leave', edge: 'edgeL1' }, { from: 20.1, to: 99, act: 'absent' }] },
   { id: 'whit', sheet: 'whitaker', name: 'Señor Whitaker', rain: null, speed: 0.9,
     spec: { skin: '#e0c0a8', hair: '#c8c8c8', hairStyle: 'fedora', hatColor: '#5a4a3a', top: '#d8d0c0', outer: 'coat', outerColor: '#8a7a5a', bottom: '#3a3a3a', shoes: '#2a2020', portraitBg: '#2a2a2a' },

@@ -115,7 +115,7 @@ export class UI {
   invInput() {
     const g = this.g, order = ['items', 'docs', 'col', 'notes'];
     let i = order.indexOf(this.invTab);
-    if (g.input.consume('left') || g.input.consume('zoomOut')) { this.invTab = order[(i + 3) % 4]; this.renderInv(); g.audio.play('select'); }
+    if (g.input.consume('left') || g.input.consume('zoomOut') || (g.input.padHeld.has('rueda') && g.input.consume('rueda'))) { this.invTab = order[(i + 3) % 4]; this.renderInv(); g.audio.play('select'); }
     if (g.input.consume('right') || g.input.consume('zoomIn')) { this.invTab = order[(i + 1) % 4]; this.renderInv(); g.audio.play('select'); }
     if (this.invTab === 'items' && g.inv.items.length) {
       if (g.input.consume('up')) { this.invSel = (this.invSel + g.inv.items.length - 1) % g.inv.items.length; this.renderInv(); g.audio.play('select'); }

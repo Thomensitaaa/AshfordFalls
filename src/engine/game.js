@@ -6,6 +6,8 @@ import { entrarEscenaRez, updateRezSub } from './rezagados.js';
 import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
 import { farolasOverride } from '../data/cuadro.js';
 import { empezarDia2 } from '../data/dia2.js';
+import { recreo, finTramo1, FIN_TRAMO1, carlaExpediente } from '../data/dia2b.js';
+import { colocarPandilla, updatePandilla, inputRueda, deshacerPandilla, NOMBRE as NOMBRE_PANDILLA } from './pandilla.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -34,6 +36,7 @@ export class Game {
     this.data = STORY; this.mode = 'title'; this.env = { night: 0, dayF: 1 }; this.locked = false; this.userZoom = null;
     this.shadowTex = shadowTexture();
     this.player = new Character('jason', this.artFor('jason', JASON.spec), this.shadowTex);
+    this._artJason = this.player.art; this.seguidores = []; // la pandilla (engine/pandilla.js)
     this.portraits = { jason: this.player.art.portrait };
     this.pedArts = PEDS.filter(([s]) => this.sheets[s]).map(([s, names]) => ({ art: buildSheet(this.sheets[s].img, null, { portraitBg: '#2a1f3d' }), names, sheet: s }));
     if (!this.pedArts.length) this.pedArts = Array.from({ length: 10 }, (_, i) => ({ art: buildCharacter(pedSpec(1000 + i * 37)), names: PED_NAMES }));
@@ -53,6 +56,7 @@ export class Game {
     this.npcs = this.npcDefs.map(d => { const def = { ...d, override: null }; const n = new NPC(def, this.artFor(d.sheet || d.id, d.spec), this.shadowTex, this); this.portraits[d.id] = n.art.portrait; return n; });
     if (this.rez) { this.rez.view.destroy(); this.rez = null; }
     this.clock = new Clock(); this.weather = new Weather();
+    if (this._artJason) deshacerPandilla(this); // sin pandilla: vuelve a ser Jason
     const g = this;
     this.q = {
       active: id => g.qs[id] === 'active', isDone: id => g.qs[id] === 'done',
@@ -78,6 +82,7 @@ export class Game {
     this.world.load(this.scene);
     if (!this.player.view.parent) this.R.worldObj.addChild(this.player.view);
     this.player.x = x; this.player.y = y; this.player.dir = dir || 'S'; this.player.setPose('idle');
+    colocarPandilla(this); // los de la pandilla llegan con el jugador
     for (const n of this.npcs) { if (n.scene === id) n.snap(); else this.detachNPC(n); }
     this.npcs = this.npcs.filter(n => !n.def.ped);
     if (this.rez) this.rez.view.visible = id === 'street';
@@ -216,6 +221,7 @@ export class Game {
     if (id === 'street' && this.st.flags.event333 && !this.st.flags.nightStreet) this.startNightStreet();
     if (id === 'video' && this.q.active('que') && this.st.flags.nightStreet) { this.q.done('que'); this.q.activate('volver'); }
     if (id === 'video' && this.q.active('volver')) this.say('jason', 'Cerrado. Con llave. Dos veces. Ahora… al sofá.');
+    if (id === 'escuela' && this.q.active('d2_recreo') && !this.st.pandilla) recreo(this); // Día 2: se forma la pandilla
   }
   save() {
     if (this.locked) { this.ui.toast('Ahora no se puede guardar'); return; }
@@ -247,6 +253,7 @@ export class Game {
       { label: 'Guardar partida', fn: () => { g.save(); } },
       { label: 'Cargar partida', fn: () => g.load() },
       { label: 'Inventario y documentos', fn: () => { g.ui.closeMenu(); g.ui.toggleInv(true); } },
+      ...(this.st.pandilla && this.player.id === 'carla' ? [{ label: 'Repasar el expediente (Carla)', fn: () => { g.ui.closeMenu(); carlaExpediente(g); } }] : []), // habilidad de Carla
       { label: () => 'Clima: ' + mName[g.weather.mode], fn: () => { g.weather.mode = modes[(modes.indexOf(g.weather.mode) + 1) % modes.length]; } },
       { label: () => 'Velocidad del tiempo: x' + g.clock.speed, fn: () => { g.clock.speed = speeds[(speeds.indexOf(g.clock.speed) + 1) % speeds.length]; } },
       { label: () => 'Adelantar 1 hora (' + g.clock.label + ')', fn: () => { const cap = g.clock.cap; g.clock.cap = null; g.clock.t = cap ? Math.min(g.clock.t + 60, cap) : g.clock.t + 60; g.clock.cap = cap; } },
@@ -400,7 +407,7 @@ export class Game {
     this.clock.day = 2; this.clock.t = 16 * 60; this.clock.cap = null; this.weather.wet = 0.5;
     this.loadScene('street', 14.5, 5.2, 'S'); this.locked = false; this.ui.hud(true);
     await this.ui.fade(0, 800);
-    this.ui.toast('Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
+    this.ui.toast(this.st.flags.d2Fin ? 'Modo libre: el pueblo sigue su vida. El tramo 2 llegará en el próximo hito.' : 'Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
   }
 
   // ------------------------------------------------------------ bucle
@@ -420,7 +427,9 @@ export class Game {
       if (I.consume('zoomIn')) { this.userZoom = Math.min(6, (this.userZoom || this.zoomDefault()) + 1); }
       if (I.consume('zoomOut')) { this.userZoom = Math.max(1, (this.userZoom || this.zoomDefault()) - 1); }
       if (I.consume('light') && !this.locked) toggleLinterna(this);
-      if (!this.locked) this.controlPlayer(dt);
+      const rueda = inputRueda(this, dt, I); // rueda de personaje (mantener Q / LB)
+      if (!this.locked && !rueda) this.controlPlayer(dt);
+      if (this.clock.day === 2 && this.st.pandilla && !this.st.flags.d2Fin && this.clock.t >= FIN_TRAMO1 && !this.locked) finTramo1(this); // fin del tramo 1 del Día 2
     }
     if (this.mode === 'title' && this.ui.menuOpen) this.audio.ready && this.audio.setSong('title');
     if (this.mode === 'title' && !this.audio.ready && (I.hit('act') || I.hit('up') || I.hit('down'))) this.audio.start();
@@ -431,6 +440,7 @@ export class Game {
     // NPC
     for (const n of this.npcs) { if (n.scene !== this.sceneId) continue; if (n.state === 'inside') n.insideTick(); n.update(dt); if (n.state === 'out') n.refresh(); }
     this.separarPNJ(dt);
+    updatePandilla(this, dt);
     this.npcs = this.npcs.filter(n => !(n.def.ped && n.gone));
     if (this.scene.outdoor) { if (this.scene.edges) this.spawnPeds(dt); if (this.scene.traffic) this.updateTraffic(dt); }
     if (this.scene.tick) this.scene.tick(this, dt);
@@ -523,6 +533,7 @@ export class Game {
       const s = t.npc && t.npc.def.talkR && dot > 0.9 ? -1 : d - dot * 0.6 + (t.pri || 0);
       if (s < bs) { bs = s; best = t; }
     };
+    for (const c of this.seguidores || []) consider(c.x, c.y, 1.2, { label: 'Hablar con ' + NOMBRE_PANDILLA[c.id], gang: c, pri: -0.25 });
     for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, n.def.talkR || 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
     for (const it of sc.interact) if (!it.when || it.when(this)) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it, pri: it.pri || 0 }); // it.pri < 0: gana a lo de alrededor
     if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.labelOpen && this.doorOpen(d) ? d.labelOpen : d.label, door: d, pri: -0.2 });
@@ -542,6 +553,9 @@ export class Game {
         const fn = STORY.TALK[n.def.ped ? 'ped' : n.id];
         if (fn) await fn(this, n);
         this.mem(n.id).talks++; n.talking = false; n.greetAt = performance.now() + 60000;
+      } else if (T.gang) {
+        const c = T.gang; c.face(this.player.x, this.player.y); this.player.face(c.x, c.y); c.refresh();
+        if (STORY.TALK_PANDILLA) await STORY.TALK_PANDILLA(this, c.id);
       } else if (T.it) {
         this.player.face(T.it.x, T.it.y); this.player.setPose('act'); this.player.refresh();
         const fn = STORY.INTERACT[T.it.id]; if (fn) await fn(this, T.it);
@@ -556,7 +570,7 @@ export class Game {
     for (const id of Object.keys(STORY.QUESTS)) if (this.qs[id] === 'active') items.push({ text: this.questText(id) });
     for (const [id, step] of Object.entries(this.sides)) if (step !== 'done') items.push({ text: '◇ ' + STORY.SIDE[id].steps[step] });
     const title = this.st.free ? 'Modo libre' : this.clock.day === 2 ? 'Día 2 · Tommy no despierta' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
-    if (!items.length && this.st.free) items.push({ text: 'Explora Ashford Falls. El Día 2 llegará pronto.' });
+    if (!items.length && this.st.free) items.push({ text: this.st.flags.d2Fin ? 'Explora Ashford Falls. El tramo 2 del Día 2 llegará pronto.' : 'Explora Ashford Falls. El Día 2 llegará pronto.' });
     this.ui.setQuest(title, items);
   }
   // ------------------------------------------------------------ vida en la calle
