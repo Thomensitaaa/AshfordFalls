@@ -8,6 +8,8 @@ import { farolasOverride } from '../data/cuadro.js';
 import { empezarDia2 } from '../data/dia2.js';
 import { recreo, finTramo1, FIN_TRAMO1, carlaExpediente } from '../data/dia2b.js';
 import { FIN_TRAMO2, finTramo2, enTramo2, llegarCasaTramo2 } from '../data/dia2c.js';
+import { updateTramo3, entrarCasaBriggs } from '../data/dia2d.js';
+import { updateEstatica, estaticaAturde } from './estatica.js';
 import { colocarPandilla, updatePandilla, inputRueda, deshacerPandilla, NOMBRE as NOMBRE_PANDILLA } from './pandilla.js';
 import { World } from './world.js';
 import { Input } from './input.js';
@@ -223,6 +225,7 @@ export class Game {
     if (id === 'video' && this.q.active('que') && this.st.flags.nightStreet) { this.q.done('que'); this.q.activate('volver'); }
     if (id === 'video' && this.q.active('volver')) this.say('jason', 'Cerrado. Con llave. Dos veces. Ahora… al sofá.');
     if (id === 'escuela' && this.q.active('d2_recreo') && !this.st.pandilla) recreo(this); // Día 2: se forma la pandilla
+    if (id === 'casaBriggs') entrarCasaBriggs(this); // Día 2, tramo 3: la radio de Tommy
     if (id === 'casaSalon' && enTramo2(this) && this.q.active('d2t_casa')) llegarCasaTramo2(this); // Día 2: fin del tramo 2 al volver a casa
   }
   save() {
@@ -409,7 +412,7 @@ export class Game {
     this.clock.day = 2; this.clock.t = 16 * 60; this.clock.cap = null; this.weather.wet = 0.5;
     this.loadScene('street', 14.5, 5.2, 'S'); this.locked = false; this.ui.hud(true);
     await this.ui.fade(0, 800);
-    this.ui.toast(this.st.flags.d2Fin2 ? 'Modo libre: el pueblo sigue su vida. El tramo 3 (la noche) llegará en el próximo hito.' : this.st.flags.d2Fin ? 'Modo libre: el pueblo sigue su vida. El tramo 2 llegará en el próximo hito.' : 'Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
+    this.ui.toast(this.st.flags.d2Fin3 ? 'Modo libre: el pueblo sigue su vida. El tramo 4 (la caza) llegará en el próximo hito.' : this.st.flags.d2Fin2 ? 'Modo libre: el pueblo sigue su vida. El tramo 3 (la noche) llegará en el próximo hito.' : this.st.flags.d2Fin ? 'Modo libre: el pueblo sigue su vida. El tramo 2 llegará en el próximo hito.' : 'Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
   }
 
   // ------------------------------------------------------------ bucle
@@ -430,9 +433,10 @@ export class Game {
       if (I.consume('zoomOut')) { this.userZoom = Math.max(1, (this.userZoom || this.zoomDefault()) - 1); }
       if (I.consume('light') && !this.locked) toggleLinterna(this);
       const rueda = inputRueda(this, dt, I); // rueda de personaje (mantener Q / LB)
-      if (!this.locked && !rueda) this.controlPlayer(dt);
+      if (!this.locked && !rueda && !estaticaAturde(this)) this.controlPlayer(dt); // la Estática deja aturdido un momento
       if (this.clock.day === 2 && this.st.pandilla && !this.st.flags.d2Fin && this.clock.t >= FIN_TRAMO1 && !this.locked) finTramo1(this); // fin del tramo 1 del Día 2
       if (enTramo2(this) && this.clock.t >= FIN_TRAMO2 && !this.locked) finTramo2(this); // fin del tramo 2
+      updateTramo3(this); // tramo 3: la señora Briggs a las 21:00 y el fin a medianoche
     }
     if (this.mode === 'title' && this.ui.menuOpen) this.audio.ready && this.audio.setSong('title');
     if (this.mode === 'title' && !this.audio.ready && (I.hit('act') || I.hit('up') || I.hit('down'))) this.audio.start();
@@ -453,7 +457,8 @@ export class Game {
     const h = this.clock.hour, ha = this.clock.hourAbs;
     const env = this.env = environment(this.clock, this.weather, this.scene, this.st);
     env.power = this.st.power; env.lightsOn = this.st.lightsOn; env.tvOn = this.st.tvOn; env.time = this.R.time;
-    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, tvshop: (ha % 24) >= 9 && (ha % 24) < 18, spillwayMenores: (ha % 24) >= 16 && (ha % 24) < 21, alley: true, plaza: true };
+    env.open = { hardware: ha < (this.clock.day === 2 ? 21 : 19), // los viernes (Día 2) Gus cierra a las nueve
+      video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, tvshop: (ha % 24) >= 9 && (ha % 24) < 18, spillwayMenores: (ha % 24) >= 16 && (ha % 24) < 21, alley: true, plaza: true };
     for (const b of this.scene.buildings || []) if (!(b.id in env.open)) env.open[b.id] = b.gap ? true : b.openUntil ? h >= (b.openFrom ?? 7) && h < b.openUntil : true; // horario de tiendas de otras zonas
     if (this.scene.openAt) Object.assign(env.open, this.scene.openAt(ha));
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
@@ -465,6 +470,7 @@ export class Game {
     updateLinterna(this, dt);
     updateRezSub(this, dt);
     updateAluc(this, dt);
+    updateEstatica(this, dt);
     env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta
     p.visible = this.mode !== 'title'; p.animate(dt); p.refresh();
     // cámara
@@ -574,7 +580,7 @@ export class Game {
     for (const id of Object.keys(STORY.QUESTS)) if (this.qs[id] === 'active') items.push({ text: this.questText(id) });
     for (const [id, step] of Object.entries(this.sides)) if (step !== 'done') items.push({ text: '◇ ' + STORY.SIDE[id].steps[step] });
     const title = this.st.free ? 'Modo libre' : this.clock.day === 2 ? 'Día 2 · Tommy no despierta' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
-    if (!items.length && this.st.free) items.push({ text: this.st.flags.d2Fin2 ? 'Explora Ashford Falls. La noche del Día 2 llegará pronto.' : this.st.flags.d2Fin ? 'Explora Ashford Falls. El tramo 2 del Día 2 llegará pronto.' : 'Explora Ashford Falls. El Día 2 llegará pronto.' });
+    if (!items.length && this.st.free) items.push({ text: this.st.flags.d2Fin3 ? 'Explora Ashford Falls. El rescate de Tommy llegará pronto.' : this.st.flags.d2Fin2 ? 'Explora Ashford Falls. La noche del Día 2 llegará pronto.' : this.st.flags.d2Fin ? 'Explora Ashford Falls. El tramo 2 del Día 2 llegará pronto.' : 'Explora Ashford Falls. El Día 2 llegará pronto.' });
     this.ui.setQuest(title, items);
   }
   // ------------------------------------------------------------ vida en la calle

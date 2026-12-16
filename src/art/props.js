@@ -22,6 +22,7 @@ import { TV_PAINTERS } from './tvshop.js';
 import { PAWN_PAINTERS } from './pawn.js';
 import { SPILLWAY_PAINTERS } from './spillway.js';
 import { ELMB_PAINTERS } from './elm_baja.js';
+import { BRIGGS_PAINTERS } from './briggs.js';
 import { FERIA_FACADES, FERIA_ROOF, FERIA_GAPS, FERIA_PAINTERS, sueloFeria } from './feria.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
@@ -586,6 +587,7 @@ const PAINTERS = {
 
 Object.assign(PAINTERS, CASAS_PAINTERS, ELMB_PAINTERS); // Elm baja: huellas, verja del sendero, cartel (art/elm_baja.js)
 Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
+Object.assign(PAINTERS, BRIGGS_PAINTERS); // cuarto de Tommy Briggs (art/briggs.js)
 Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
 Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
 Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.js)

@@ -6,6 +6,7 @@
 // Lo inventado está en docs/EN_EL_JUEGO.md como provisional.
 import { pick } from '../util.js';
 import { formarPandilla } from '../engine/pandilla.js';
+import { empezarTramo3 } from './dia2d.js';
 
 const S = (who, g, t) => g.say(who, t);
 const J = (g, t) => S('jason', g, t), K = (g, t) => S('kevin', g, t), D = (g, t) => S('danny', g, t), C = (g, t) => S('carla', g, t);
@@ -185,6 +186,6 @@ export async function finTramo2(g) {
   await g.ui.fade(1, 900);
   g.ui.hud(false);
   const docs = ['reglasWhit', 'cortarSenal'].filter(d => g.inv.docs.includes(d)).length;
-  await g.ui.card(`<h2>Día 2 · fin del tramo 2</h2><p>Las ocho de la tarde. Mamá se ha ido a trabajar. La luz roja de la colina ya se ve desde la ventana.</p><p>Tommy fue nombrado anoche. Le quedan siete horas y treinta y tres minutos.</p><p class="small">Pistas clave: ${docs}/2 · Documentos: ${g.inv.docs.length}</p><p>Continuará — tramo 3: la noche.</p>`, 400);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
+  await g.ui.card(`<h2>Día 2 · fin del tramo 2</h2><p>Las ocho de la tarde. Mamá se ha ido a trabajar. La luz roja de la colina ya se ve desde la ventana.</p><p>Tommy fue nombrado anoche. Le quedan siete horas y treinta y tres minutos.</p><p class="small">Pistas clave: ${docs}/2 · Documentos: ${g.inv.docs.length}</p><p>Siguiente — tramo 3: la noche.</p>`, 400);
+  g.ui.openMenu([{ label: 'Seguir con el tramo 3', fn: () => empezarTramo3(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 2');
 }

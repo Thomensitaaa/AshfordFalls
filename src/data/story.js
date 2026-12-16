@@ -195,7 +195,7 @@ export const TALK = {
   },
   async gus(g, n) {
     const G = t => g.say('gus', t);
-    if (!g.mem('gus').talks) return G('¿Tú eres el sobrino de Ray? Bienvenido. Si necesitas clavos, pintura o linternas, aquí estoy hasta las siete. Las linternas vuelan esta semana, no sé qué le pasa a la gente.');
+    if (!g.mem('gus').talks) await G('¿Tú eres el sobrino de Ray? Bienvenido. Si necesitas clavos, pintura o linternas, aquí estoy hasta las siete. Las linternas vuelan esta semana, no sé qué le pasa a la gente.'); // y luego ya se puede comprar
     if (await comprarOHablar(g, 'gus')) return;
     await G(pick(['Mi abuelo decía que cuando pasa el cometa los animales se ponen nerviosos. Mi perra lleva tres días aullando a la colina.', 'Pilas, velas, linternas. Hoy he vendido más que en todo marzo. Ni que fuera a acabarse el mundo.', '¿Ves esa antena en la colina? De pequeño veía el Canal 9 todas las tardes. Luego, un día, nada.']));
   },
@@ -441,4 +441,18 @@ TALK.karen = async g => hablarKaren(g);
   envolver('posteCables', cablesTramo2);
   envolver('transmisor', zumbidoTramo2);
   envolver('antenaBase', antenaTramo2);
+}
+
+// Día 2 · tramo 3 (data/dia2d.js): la pértiga, el cuarto de Tommy y la primera Estática
+import { QUESTS_D2D, ITEMS_D2D, DOCS_D2D, INTERACT_D2D, enTramo3, cogerPalo, cogerGuantes, montarPertiga, briggsNoche, entrarCuarto, tuboEnTienda } from './dia2d.js';
+import { STOCK } from './tiendas.js';
+Object.assign(QUESTS, QUESTS_D2D); Object.assign(ITEMS, ITEMS_D2D); Object.assign(DOCS, DOCS_D2D); Object.assign(INTERACT, INTERACT_D2D);
+STOCK.gus.items.push(tuboEnTienda);
+{
+  const envolver = (id, fn, cuando) => { const o = INTERACT[id]; INTERACT[id] = async (g, it) => (enTramo3(g) && cuando(g) ? fn(g, it) : o(g, it)); };
+  envolver('csArmario', cogerPalo, g => g.q.active('d3_pertiga') && !g.has('palo') && !g.has('pertiga'));
+  envolver('csFregadero', cogerGuantes, g => g.q.active('d3_pertiga') && !g.has('guantes') && !g.has('pertiga'));
+  envolver('ebGaraje', montarPertiga, g => g.q.active('d3_pertiga'));
+  envolver('ebBriggs', entrarCuarto, g => g.q.active('d3_tommy'));
+  const tb = TALK.briggs; TALK.briggs = async (g, n) => (enTramo3(g) && g.st.flags.d3BriggsLlama && !g.st.flags.d3BriggsFuera ? briggsNoche(g) : tb(g, n));
 }

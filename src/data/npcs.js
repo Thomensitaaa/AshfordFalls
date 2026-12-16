@@ -35,7 +35,8 @@ export const NPCS = [
     schedule: [{ from: 16, to: 18.6, act: 'sit', at: 'benchP2', dir: 'S' }, { from: 18.6, to: 19.2, act: 'leave', edge: 'edgeL2' }, { from: 19.2, to: 99, act: 'absent' }] },
   { id: 'gus', sheet: 'gus', name: 'Gus', scene: 'ferreteria', talkR: 3.0, speed: 1.1,
     spec: { skin: '#c88a60', hair: '#8a8a8a', hairStyle: 'bald', top: '#a83a2a', outer: 'apron', bottom: '#4a4a3a', shoes: '#3a2a1a', acc: ['beard'], beard: '#9a9a9a', portraitBg: '#2f2a1a' },
-    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusIn', dir: 'S', wanderR: 0.4 }, { from: 19, to: 99, act: 'absent' }] }, // delante del mostrador de la ferretería
+    schedule: [{ from: 0, to: 19, act: 'stand', at: 'gusIn', dir: 'S', wanderR: 0.4 }, { from: 19, to: 99, act: 'absent' }], // delante del mostrador de la ferretería
+    porDia: { 2: [{ from: 0, to: 21, act: 'stand', at: 'gusIn', dir: 'S', wanderR: 0.4 }, { from: 21, to: 99, act: 'absent' }] } }, // los viernes cierra a las nueve
   { id: 'kevin', name: 'Kevin', home: 'arcadeDoor', rain: 'inside', speed: 1.8,
     spec: { skin: '#8a5a3a', hair: '#1a1010', hairStyle: 'curly', top: '#ffe23c', bottom: '#3a5ab0', bottomStyle: 'shorts', socks: '#f4f4f4', sockStripe: '#c8283c', shoes: '#f2f2f2', portraitBg: '#3a3010' },
     porDia: { 2: [] }, // Día 2: va con la pandilla (engine/pandilla.js)

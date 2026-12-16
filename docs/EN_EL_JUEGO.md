@@ -315,6 +315,27 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
 - **Fin**: al volver a casa con Whitaker y la emisora hechos, o a las 20:00, aparece la tarjeta «Continuará — tramo 3: la noche». *(provisional)*
 - **Cambio de control**: los de la pandilla son ahora un objetivo de menos prioridad que los objetos y no cuentan si estás encima de ellos (tras cambiar de personaje se quedan en tu sitio).
 
+## 2h. Día 2 · tramo 3 (20:00–00:00): preparativos y la primera Estática
+- **Inicio**: al acabar el tramo 2, el menú ofrece «Seguir con el tramo 3». Empieza a las 20:00 en el salón de casa, sin mamá. Kevin aporta **petardos** del 4 de julio (para hacer ruido). *(provisional)*
+- **La pértiga aislante** (para bajar el seccionador del poste a las 3:33), con tres piezas:
+  - **palo de escoba**, en el armario de debajo de la escalera;
+  - **tubo de PVC**, en la ferretería de Gus por $1,50. Los viernes (Día 2) Gus abre hasta las 21:00;
+  - **guantes de goma**, en el fregadero.
+  - Danny la monta en su garaje; solo él puede hacerlo. *(provisional)*
+- **La señora Briggs**: a las 21:00, o antes si la pértiga ya está lista, sale al porche. Os pide que os quedéis con Tommy mientras va a la farmacia de guardia. Comenta que la radio del cuarto «se enciende sola toda la semana». *(provisional)*
+- **El cuarto de Tommy** (interior nuevo `casaBriggs`):
+  - Tommy duerme boca arriba con los ojos medio abiertos;
+  - la radio de la mesilla va enchufada a un alargador naranja que llega hasta la pared del fondo;
+  - en la pared hay un dibujo a ceras con una casa, un lago, una campana saliendo del agua y «333» escrito en lápiz con letra de adulto. *(provisional)*
+- **La Estática (primera criatura)**:
+  - la radio se enciende sola y aparece una cara de nieve con sonrisa encima;
+  - salen manos de nieve del suelo donde está el personaje que llevas. **Jason ve antes que nadie** dónde van a salir: una marca de nieve en el suelo, más clara y con más antelación si lo llevas a él;
+  - si una mano te agarra: el miedo sube (+0,3), te quedas aturdido 1,2 s y te suelta. No hay game over;
+  - se acaba **desenchufando el alargador** en la pared del fondo. *(provisional; las reglas son de REGLAS.md)*
+- **Tommy murmura** «La campana… la campana me llama» (elegido por el usuario). Carla lo relaciona con el campanario del pueblo inundado. Esto da el documento *Tommy: «La campana me llama»*.
+- **Fin**: al esperar junto a la verja del sendero de Elm baja con todo hecho, o a las 00:00, aparece la tarjeta «Continuará — tramo 4: la caza». Muestra si se tiene la pértiga, si se venció la Estática y si se tienen los petardos.
+- **Gus**: la primera vez que hablas con él te da la bienvenida y luego ya puedes comprar (antes había que hablarle dos veces).
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
