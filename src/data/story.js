@@ -17,6 +17,7 @@ import { INTERACT_CUADRO } from './cuadro.js';
 import { GREET_ARCADE, INTERACT_ARCADE, ITEMS_ARCADE, INTERACT_ARCADE_SOTANO, kevinLlave } from './textos_arcade.js';
 import { GREET_DINER, INTERACT_DINER, TALK_DINER } from './textos_diner.js';
 import { INTERACT_FERRETERIA } from './textos_ferreteria.js';
+import { GREET_TVSHOP, INTERACT_TVSHOP, TALK_TVSHOP } from './textos_tvshop.js';
 import { ITEMS_TIENDA, comprarOHablar } from './tiendas.js';
 
 export const ITEMS = {
@@ -386,6 +387,7 @@ Object.assign(INTERACT, INTERACT_FAIRHAVEN); // Parque Fairhaven
 Object.assign(INTERACT, INTERACT_COLINA, INTERACT_EMISORA); // Colina del Canal 9 (falda y emisora)
 Object.assign(GREET, GREET_ARCADE); Object.assign(INTERACT, INTERACT_ARCADE, INTERACT_ARCADE_SOTANO, INTERACT_COLECTOR, INTERACT_CUADRO); Object.assign(ITEMS, ITEMS_ARCADE); TALK.kevinArc = TALK.kevin; TALK.dannyArc = TALK.kevin; // Galaxy Arcade
 Object.assign(GREET, GREET_DINER); Object.assign(INTERACT, INTERACT_DINER); Object.assign(TALK, TALK_DINER); // Dot's Diner
+Object.assign(GREET, GREET_TVSHOP); Object.assign(INTERACT, INTERACT_TVSHOP); Object.assign(TALK, TALK_TVSHOP); // ACE TV & Radio
 Object.assign(INTERACT, INTERACT_FERRETERIA); // Ferretería de Gus
 // Interiores de la Calle Mayor centro (cine, cómics, correos)
 import { DOCS_INT, GREET_INT, TALK_INT, INTERACT_INT } from './textos_interiores.js';

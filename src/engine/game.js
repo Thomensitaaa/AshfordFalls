@@ -407,7 +407,7 @@ export class Game {
     const h = this.clock.hour, ha = this.clock.hourAbs;
     const env = this.env = environment(this.clock, this.weather, this.scene, this.st);
     env.power = this.st.power; env.lightsOn = this.st.lightsOn; env.tvOn = this.st.tvOn; env.time = this.R.time;
-    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, alley: true, plaza: true };
+    env.open = { hardware: ha < 19, video: !this.st.rayGone && ha < 22.5, diner: ha < 23, arcade: ha < 22, cinema: ha < 24 && ha > 11, comics: ha < 20, post: ha < 17, tvshop: (ha % 24) >= 9 && (ha % 24) < 18, alley: true, plaza: true };
     for (const b of this.scene.buildings || []) if (!(b.id in env.open)) env.open[b.id] = b.gap ? true : b.openUntil ? h >= (b.openFrom ?? 7) && h < b.openUntil : true; // horario de tiendas de otras zonas
     if (this.scene.openAt) Object.assign(env.open, this.scene.openAt(ha));
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;

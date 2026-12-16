@@ -182,6 +182,16 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Calendario**: el sábado 5 rodeado y un **cometa** dibujado como el broche de la foto del diner.
 - Falta el sistema de compra (dinero y tienda, JUGABLES).
 
+### ACE TV & Radio (interior)
+- Se entra por la puerta de la tienda en la Calle Mayor este (abierto de 9 a 18 h; cerrada, el cartel de siempre). Taller de reparación, **sin tienda**: Ace solo habla.
+- **Ace (Horace Pell)** atiende de pie delante de la mesa de trabajo. Es el «ACE 52300», tercero en la tabla del COMET RUN del arcade.
+- **Muro de nueve teles con nieve**, ninguna enchufada. Cada 16-26 s, **todas forman la misma cara** durante un instante (la señal de Pip). La primera vez que Jason la ve de cerca lo comenta y le sube el miedo (flag `caraTeles`). Si se lo cuenta a Ace: «interferencias… cuando la antena de la colina se despierta» (flag `aceCara`).
+- **Tablón de encargos** (flag `encargosAce`): «HOLLOWAY — TV — se enciende sola», «WHITAKER — ANTENA — no tocar el repetidor», «BRIGGS — RADIO — canta de noche», este en rosa y con «NO DEVOLVER TODAVÍA». Ace: la radio del pequeño de los Briggs **canta una nana sin enchufar** (flag `aceEncargos`). Apunta a Tommy Briggs, nombrado en el Día 1.
+- **Estantería de radios**: la pequeña color crema lleva la etiqueta «BRIGGS» y el dial un pelo a la izquierda del 9; de noche tararea sin pilas (flag `radioBriggs`).
+- **Tele de consola** con la **carta de ajuste del Canal 9** todo el día, aunque el canal cerró en 1962.
+- Otros: tele destripada con las válvulas encendidas (también de noche y desenchufada), periódico recortado de agosto del 79, **reloj pequeño parado a las 3:33**, caja «RCA / N9» con piezas de transmisor con las mismas etiquetas que la furgoneta de la emisora, antenas «para cuando Whitaker se deje», póster de una marca inventada («OREGONIC»).
+- Ace cuenta que **Ray le llevó una vez una radio**: «que no hable».
+
 ## 2b. Dinero y tiendas (versión sencilla)
 - **Dinero** en el reloj del HUD y en la pestaña Objetos. Jason empieza con **0,85 $**.
 - **Sueldo** (3 $/hora, JUGABLES): Ray da un **adelanto de 3 $** al llevarle la cena y **el resto (15 $) al cerrar** el turno.
@@ -229,6 +239,7 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Personaje | Dónde | Quién es |
 |---|---|---|
 | **Wanda** | Lavandería (oeste) | Lleva la lavandería «desde que tenían manivela». |
+| **Ace (Horace Pell)** | ACE TV & Radio (este) | Técnico de teles y radios; «ACE 52300» en el COMET RUN. Desenchufó las teles del escaparate y siguen con nieve. |
 | **Darryl** | Supermercado (oeste) | «Cajero del mes» de enero de 1984. |
 | **Sal** | Barbería (oeste) | Corta en la acera porque dentro hay goteras. |
 | **Doc Pruitt** | Farmacia (oeste) | Farmacéutico y «maestro batidor». ¿Pariente de Ruth Ann Pruitt? (por decidir) |
@@ -280,6 +291,8 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Sigilo nuevo** en la clave del Arco | Calle Mayor este | Quien pica los sigilos |
 | **Cajita de música de 1962** | Pawn & Loan | ¿Ruth Ann? *(por definir)* |
 | Teles con nieve que forman una cara | ACE TV | La señal de Pip |
+| Muro de teles que forma una cara; carta de ajuste del 9; reloj parado a las 3:33 | ACE TV (interior) | La señal de Pip |
+| Radio de Briggs que canta una nana sin pilas | ACE TV (interior) | Tommy Briggs, nombrado en el Día 1 |
 | Bombilla roja de la noria | Explanada | Fairhaven sigue «encendido» |
 | Siete aros apilados; barca con un 7 | Fairhaven | Los 7 |
 | «¿Y el octavo?» | Fairhaven | Jorge Thomen |
