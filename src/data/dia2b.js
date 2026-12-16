@@ -6,6 +6,7 @@
 // Lo inventado está en docs/EN_EL_JUEGO.md como provisional.
 import { pick } from '../util.js';
 import { formarPandilla } from '../engine/pandilla.js';
+import { empezarTramo2 } from './dia2c.js';
 
 const S = (who, g, t) => g.say(who, t);
 const J = (g, t) => S('jason', g, t), K = (g, t) => S('kevin', g, t), D = (g, t) => S('danny', g, t), C = (g, t) => S('carla', g, t);
@@ -139,8 +140,8 @@ export async function finTramo1(g) {
   await g.ui.fade(1, 900);
   g.ui.hud(false);
   const hechas = ['d2_kevin', 'd2_danny', 'd2_carla'].filter(q => g.q.isDone(q)).length;
-  await g.ui.card(`<h2>Día 2 · fin del tramo 1</h2><p>Las tres de la tarde. Mamá se despierta. Tommy, no.</p><p>Esta noche, las huellas volverán a bajar hacia el agua. Y esta vez, con Tommy dentro.</p><p class="small">Habilidades probadas: ${hechas}/3 · Documentos: ${g.inv.docs.length}</p><p>Continuará — tramo 2: Whitaker, el Canal 9 y la antena.</p>`, 400);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
+  await g.ui.card(`<h2>Día 2 · fin del tramo 1</h2><p>Las tres de la tarde. Mamá se despierta. Tommy, no.</p><p>Esta noche, las huellas volverán a bajar hacia el agua. Y esta vez, con Tommy dentro.</p><p class="small">Habilidades probadas: ${hechas}/3 · Documentos: ${g.inv.docs.length}</p><p>Siguiente — tramo 2: Whitaker, el Canal 9 y la antena.</p>`, 400);
+  g.ui.openMenu([{ label: 'Seguir con el tramo 2', fn: () => empezarTramo2(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 2');
 }
 
 // ---------------------------------------------------------------- hablar con los de la pandilla

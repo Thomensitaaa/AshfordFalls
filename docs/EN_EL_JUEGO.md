@@ -296,6 +296,25 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
 - **Fin del tramo 1**: a las 15:00, o al reuniros en el garaje de Danny con las tres habilidades hechas. Tarjeta «Continuará — tramo 2: Whitaker, el Canal 9 y la antena». Después se puede seguir en modo libre.
 - **Horarios**: el Día 2 Kevin, Danny y Carla no tienen rutina propia (van con la pandilla), y tampoco sus copias del arcade.
 
+## 2g. Día 2 · tramo 2 (15:00–20:00): Whitaker, el Canal 9 y la antena
+- **Inicio**: al acabar el tramo 1, el menú ofrece «Seguir con el tramo 2». Se empieza a las 15:00 delante del garaje de Danny, con la pandilla. Hay tres misiones: pasar por casa (mamá), hablar con Whitaker y mirar la emisora por fuera. *(provisional)*
+- **Mamá (Karen)** sale en pantalla por primera vez (hoja `karen`, peinado propio: melena ochentera a capas con flequillo de lado; ojos cansados). Está en el salón y la cocina de 15:00 a 19:30. Entra a trabajar a las 21:00. Al hablar con ella:
+  - cuenta que vio a Tommy al salir del turno;
+  - pide que nadie se acerque al embalse;
+  - tararea una canción de tres notas que suben y una que se queda colgando. Le suena a Jason. Ella dice que se la cantaban de pequeña y no recuerda quién;
+  - da $3 para la cena. *(provisional)*
+- **Whitaker** abre la puerta (de 7:00 a 20:00) cuando Jason le cuenta lo de Tommy:
+  - explica «La Hora del Sueño» y a la Señorita Pip (guantes blancos, sonrisa demasiado grande);
+  - si Jason no tiene el recorte de 1962, se lo da;
+  - cuenta lo de las dos niñas: Ruth Ann Pruitt desapareció y «la otra se salvó; no me preguntes cómo; no me preguntes quién». **No dice que era Karen.**
+  - da las cuatro reglas: 3:33 por cualquier aparato, solo a niños despiertos, 24 h, se salva con luz, ruido o cortando la señal. Esto da el documento *Las reglas de Whitaker*. *(provisional en la forma; las reglas son de REGLAS.md)*
+- **Emisora por fuera**:
+  - el poste de la colina tiene cables nuevos, de este año;
+  - el zumbido del transmisor sube y baja «tres veces arriba, una abajo», como la canción de mamá (Jason no lo dice en voz alta);
+  - en la base de la antena, **solo Danny** entiende la caja de empalmes: emite, no recibe, y la corriente sube por los postes. El **último poste de la curva** antes de la explanada tiene un **seccionador** con candado de la compañía eléctrica. Hace falta una **pértiga aislante** y hay que cortarlo a la hora, no antes. Esto da el documento *Danny: dónde cortar la señal*. *(provisional; prepara el tramo 3)*
+- **Fin**: al volver a casa con Whitaker y la emisora hechos, o a las 20:00, aparece la tarjeta «Continuará — tramo 3: la noche». *(provisional)*
+- **Cambio de control**: los de la pandilla son ahora un objetivo de menos prioridad que los objetos y no cuentan si estás encima de ellos (tras cambiar de personaje se quedan en tu sitio).
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

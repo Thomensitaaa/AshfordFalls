@@ -429,3 +429,16 @@ export const TALK_PANDILLA = charlaPandilla;
     return gj(g, it);
   };
 }
+
+// Día 2 · tramo 2 (data/dia2c.js): Karen en casa, Whitaker y la emisora por fuera
+import { QUESTS_D2C, DOCS_D2C, GREET_D2C, enTramo2, hablarKaren, whitTramo2, cablesTramo2, zumbidoTramo2, antenaTramo2 } from './dia2c.js';
+Object.assign(QUESTS, QUESTS_D2C); Object.assign(DOCS, DOCS_D2C); Object.assign(GREET, GREET_D2C);
+TALK.karen = async g => hablarKaren(g);
+{
+  const h = g => g.clock.hourAbs % 24;
+  const envolver = (id, fn, cuando = () => true) => { const o = INTERACT[id]; INTERACT[id] = async (g, it) => (enTramo2(g) && cuando(g) ? fn(g, it) : o(g, it)); };
+  envolver('whitDoor', whitTramo2, g => h(g) >= 7 && h(g) < 20);
+  envolver('posteCables', cablesTramo2);
+  envolver('transmisor', zumbidoTramo2);
+  envolver('antenaBase', antenaTramo2);
+}
