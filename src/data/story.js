@@ -399,3 +399,7 @@ Object.assign(DOCS, DOCS_INT); Object.assign(GREET, GREET_INT); Object.assign(TA
 // Casa de Jason (Elm Street nº 33)
 import { ITEMS_CASA, DOCS_CASA, INTERACT_CASA } from './textos_casa.js';
 Object.assign(ITEMS, ITEMS_CASA); Object.assign(DOCS, DOCS_CASA); Object.assign(INTERACT, INTERACT_CASA);
+// Misiones secundarias de las salas (data/secundarias.js): los ganchos van antes de la charla normal de cada personaje
+import { SIDE_SEC, ITEMS_SEC, DOCS_SEC, INTERACT_SEC, HOOKS } from './secundarias.js';
+Object.assign(SIDE, SIDE_SEC); Object.assign(ITEMS, ITEMS_SEC); Object.assign(DOCS, DOCS_SEC); Object.assign(INTERACT, INTERACT_SEC);
+for (const [id, hook] of Object.entries(HOOKS)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }

@@ -249,6 +249,16 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Los PNJ lo notan**: con el miedo a partir del 60 %, al hablarles, la mitad de las veces sueltan un globo («¿Estás bien, chico? Estás blanco como la pared.»).
 - **Falta de REGLAS**: controles torpes más allá de correr peor; que los aliados y la música bajen el miedo; que Jason responda nervioso en los diálogos.
 
+## 2d. Misiones secundarias de las salas
+
+Se ven en el panel de misiones con «◇», debajo de la principal. Se pueden hacer a cualquier hora desde el Día 1 (dentro del horario de cada tienda) y no cortan la historia. Código: `src/data/secundarias.js`.
+
+| Misión | Dónde empieza | Qué hay que hacer | Recompensa |
+|---|---|---|---|
+| **La válvula de Ace** (`sq_valvula`) | ACE TV (hablar con Ace por segunda vez) | Pedir a Gus la válvula 6V6 que le guarda («DE ACE. NO VENDER») y llevársela | 1 $ y una pista: la radio de los Briggs sigue cantando con la válvula nueva; Ace oyó esa nana **en el 62, por la tele, una madrugada** (flag `aceNana`) *(provisional)* |
+| **Libros sin devolver** (`sq_libros`) | Biblioteca (la bibliotecaria: «los Dalton me deben libros desde 1934») | Encontrar 3 libros con el sello de la biblioteca: en el reservado del **Dot's Diner** («Pesca con mosca en el noroeste»), en la silla del **pasillo de la escuela** («El cometa Halley para jóvenes astrónomos», con 1910 subrayado) y en el banco naranja del **Rialto** («Cuentos para dormir», sin la última página) | Documento **Courier del 20 de mayo de 1911** (microficha): un año sin los trece niños; «aquella primavera todos los niños soñaban lo mismo». Es el número más antiguo de la hemeroteca |
+| **El encargo de Mort** (`sq_mort`) | Pawn & Loan (hablar con Mort por segunda vez) | Comprar el **Cosmic Cop nº 12** en Kapow (0,75 $) y llevárselo | 1,50 $. El cliente de Mort, sin nombre, dice que **el nº 13 existió**: se imprimió y se retiró en una semana *(provisional)* |
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

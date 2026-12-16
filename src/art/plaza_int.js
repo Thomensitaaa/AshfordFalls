@@ -40,6 +40,18 @@ function libros(f, i0, i1, y, h, r, dark = 0) {
 
 // ================================================================ BIBLIOTECA
 const BIB = {
+  // Libro de la biblioteca olvidado (misión «Libros sin devolver»): tapa verde, cantos de papel y el tejuelo blanco.
+  // p.alto: altura (px nativos) de la mesa o el asiento donde está; p.a: posición dentro de la casilla
+  libroBib(o, p) {
+    // de pie y un poco ladeado, con la tapa hacia el jugador: tapa de color, título dorado y tejuelo blanco con el sello
+    const { x, P } = o, z = p.alto || 0, a = p.a ?? 0.25, c = p.color || '#2a6a3a';
+    box(x, P, a, 0.55, a + 0.5, 0.68, z, z + 10, '#f4ecd4', shade(c, -0.2), shade(c, -0.35));
+    face(o, a, a + 0.5, 0.68, z, z + 10, (f, fe, w, h) => {
+      rect(f, 0, 0, w, h, c); rect(f, 0, 0, 1, h, shade(c, -0.35)); rect(f, w - 1, 0, 1, h, shade(c, 0.25));
+      rect(f, 2, 2, w - 3, 1, '#e8c860'); rect(f, 2, 4, w - 4, 1, '#e8c860');
+      rect(f, 2, h - 4, w - 4, 3, '#f4f0e4'); rect(f, 3, h - 3, w - 6, 1, '#8a2a2a');
+    });
+  },
   // Mostrador de recepción de roble: v = end | lamp | radio | stamp | plain
   bibMostrador(o, p) {
     const { x, ex, P } = o;

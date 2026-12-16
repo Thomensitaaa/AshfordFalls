@@ -444,6 +444,7 @@ export class Game {
     if (this.st.lightOverride.lamp35) this.st.lightOverride.lamp35 = Math.random() < 0.08 ? 0.1 : 1;
     const fo = farolasOverride(this); env.lightOverride = Object.keys(fo).length ? { ...fo, ...this.st.lightOverride } : this.st.lightOverride; // cuadro eléctrico de la calle (data/cuadro.js)
     this.world.updateLights(env, dt);
+    for (const pr of this.world.props) if (pr.p.visibleIf) { const v = !!pr.p.visibleIf(this); for (const w of pr.views) w.visible = v; } // objetos que aparecen según la historia
     this.world.updateFades(p.x, p.y);
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
     updateLinterna(this, dt);
@@ -521,7 +522,7 @@ export class Game {
       if (s < bs) { bs = s; best = t; }
     };
     for (const n of this.npcs) if (n.state === 'out' && n.scene === sc.id && n.visible) consider(n.x, n.y, n.def.talkR || 1.4, { label: 'Hablar con ' + n.def.name, npc: n, pri: -0.3 });
-    for (const it of sc.interact) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it });
+    for (const it of sc.interact) if (!it.when || it.when(this)) consider(it.x, it.y, it.r, { label: it.id === 'phone' && this.st.phoneRinging ? 'Descolgar el teléfono' : it.label, it, pri: it.pri || 0 }); // it.pri < 0: gana a lo de alrededor
     if (sc.doors) for (const d of sc.doors) consider(d.x, d.y, d.r + 0.3, { label: d.labelOpen && this.doorOpen(d) ? d.labelOpen : d.label, door: d, pri: -0.2 });
     for (const X of sc.exits || (sc.exit ? [sc.exit] : [])) if (p.y > X.y - 0.5 && p.x > X.x0 && p.x < X.x1) best = { label: X.label, exit: X };
     return best;

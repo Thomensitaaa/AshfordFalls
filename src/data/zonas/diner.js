@@ -13,6 +13,8 @@ for (let i = 1; i <= 7; i++) d('taburete', i, 3, { block: false });
 d('reservado', 10, 1, { fw: 3, reserved: true }); d('reservado', 10, 4, { fw: 3, cups: true }); d('reservado', 1, 6, { fw: 3, c: '#b8283c' });
 d('gramola', 13, 6, { light: 'power' });
 d('perchero', 9, 7, { block: false, deco: true });
+// libro de la biblioteca olvidado en el reservado (misión «Libros sin devolver»)
+d('libroBib', 2, 6, { alto: 17, a: 0.15, block: false, deco: true, visibleIf: libroVisible('libroBib1') });
 
 export const DINER = {
   id: 'diner', name: "Dot's Diner", w: 14, h: 8, outdoor: false,
@@ -33,6 +35,7 @@ export const DINER = {
     { kind: 'always', x: 7.0, y: 7.9, z: 10, color: 0xff3030, r: 30, glow: 0.3, id: 'exitSign' },
   ],
   interact: [
+    { id: 'libroBib1', x: 2.35, y: 6.6, r: 1.1, label: 'Libro olvidado', pri: -0.4, when: libroVisible('libroBib1') },
     { id: 'dinMenu', x: 7.5, y: 1.5, r: 1.6, label: 'Pizarra del menú', pri: 0.2 },
     { id: 'dinCocina', x: 2.5, y: 2.2, r: 1.5, label: 'Ventanilla de la cocina', pri: 0.3 },
     { id: 'dinCaja', x: 2.5, y: 2.8, r: 0.8, label: 'Caja registradora' },
@@ -51,4 +54,5 @@ export const DINER = {
   ],
   music: { day: 'diner', night: 'diner' },
 };
+import { libroVisible } from '../secundarias.js';
 import { paintDinerBack as DINER_BACK } from '../../art/diner.js';

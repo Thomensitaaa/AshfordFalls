@@ -1,5 +1,6 @@
 // ===== Interior del Cine Rialto =====
 // Vestíbulo de 1931 reformado en los 70 (x 0..10) y la pequeña Sala 2, recortada como una casa de muñecas (x 12..17).
+import { libroVisible } from '../secundarias.js';
 import { paintCineBack, paintLeftPlain } from '../../art/interiores.js';
 
 const cp = [];
@@ -10,7 +11,7 @@ c('candy', 3, 3, { v: 'register', seed: 5, light: 'power' }); c('palomitera', 4,
 // cola de la Sala 1 (puerta pintada en la pared del fondo, x ≈ 7.4..9.5)
 c('catenaria', 6, 3, { end: 'L' }); c('catenaria', 7, 3, { end: 'R' }); c('atril', 10, 3, { light: 'power' });
 // zona de espera: bancos naranjas, cartelera, cenicero y la figura de Cosmic Cop
-c('banqueta', 1, 7, { end: 'L' }); c('banqueta', 2, 7, { end: 'R' }); c('cenicero', 3, 7);
+c('banqueta', 1, 7, { end: 'L' }); c('banqueta', 2, 7, { end: 'R' }); c('libroBib', 2, 7, { alto: 11, a: 0.35, block: false, deco: true, color: '#6a2a2a', visibleIf: libroVisible('libroBib3') }); // libro de la biblioteca (misión) c('cenicero', 3, 7);
 c('cartelera', 8, 7, { title: 'FARO', color: '#2a6ab0', seed: 5, light: 'power' }); c('standee', 9, 7, { block: false });
 c('plant', 0, 9); c('plant', 10, 9);
 // Sala 2: tabique, pantalla, butacas y murete recortado con entrada en x = 12
@@ -57,6 +58,7 @@ export const CINEMA = {
     { kind: 'always', x: 5.5, y: 9.9, z: 10, color: 0xff3030, r: 34, glow: 0.3, id: 'exitSign' },
   ],
   interact: [
+    { id: 'libroBib3', x: 2.5, y: 7.5, r: 1.1, label: 'Libro olvidado', pri: -0.4, when: libroVisible('libroBib3') },
     { id: 'cinePalomitas', x: 4.5, y: 3.9, r: 1.0, label: 'Máquina de palomitas' },
     { id: 'cineChuches', x: 2.0, y: 3.9, r: 1.0, label: 'Vitrina de chucherías' },
     { id: 'cineCaja', x: 3.5, y: 3.9, r: 0.8, label: 'Caja registradora' },

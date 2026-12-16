@@ -4,6 +4,7 @@
 // Gimnasio: pista, gradas, canastas y focos que parpadean. Se comunican por dentro (puertas del fondo).
 import { paintPasilloBack, paintGymBack } from '../../art/escuela_int.js';
 import { paintLeftLisa } from '../../art/plaza_int.js';
+import { libroVisible } from '../secundarias.js';
 
 // horario de las puertas de dentro (no hay edificios en la escena para calcularlo)
 const openAt = ha => { const h = ((ha % 24) + 24) % 24; return { school: h >= 7 && h < 17, gym: h >= 7 && h < 21 }; };
@@ -11,7 +12,7 @@ const openAt = ha => { const h = ((ha % 24) + 24) % 24; return { school: h >= 7 
 // ---------------------------------------------------------------- pasillo y aula 4
 const pp = [];
 const q = (kind, x, y, p = {}) => pp.push({ kind, x, y, ...p });
-q('bancoEspera', 8, 1); q('vitrinaTrofeos', 4, 0, { light: 'always' }); q('fuenteEsc', 12, 0);
+q('bancoEspera', 8, 1); q('libroBib', 8, 1, { alto: 10, a: 0.3, block: false, deco: true, visibleIf: libroVisible('libroBib2') }); // libro de la biblioteca (misión) q('vitrinaTrofeos', 4, 0, { light: 'always' }); q('fuenteEsc', 12, 0);
 q('cuboFregona', 14, 7); q('trash', 4, 8); q('plant', 15, 1);
 [0, 1, 2, 3, 4, 5].forEach(y => q('wally', 16, y, { color: '#c8b890' }));
 q('mesaProfe', 19, 1); q('globo', 17, 1);
@@ -39,6 +40,7 @@ export const ESCUELA_PASILLO = {
     { kind: 'always', x: 8.5, y: 8.9, z: 10, color: 0xff3030, r: 34, glow: 0.3, id: 'exitSign' },
   ],
   interact: [
+    { id: 'libroBib2', x: 8.5, y: 1.7, r: 1.1, label: 'Libro olvidado', pri: -0.4, when: libroVisible('libroBib2') },
     { id: 'escTaquillas', x: 3.5, y: 0.6, r: 1.6, label: 'Taquillas' },
     { id: 'escDirector', x: 6.8, y: 2.0, r: 0.8, label: 'Despacho del director' },
     { id: 'escTrofeos', x: 4.5, y: 1.2, r: 0.8, label: 'Vitrina de trofeos' },
