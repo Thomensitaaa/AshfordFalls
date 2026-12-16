@@ -192,6 +192,14 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - Otros: tele destripada con las válvulas encendidas (también de noche y desenchufada), periódico recortado de agosto del 79, **reloj pequeño parado a las 3:33**, caja «RCA / N9» con piezas de transmisor con las mismas etiquetas que la furgoneta de la emisora, antenas «para cuando Whitaker se deje», póster de una marca inventada («OREGONIC»).
 - Ace cuenta que **Ray le llevó una vez una radio**: «que no hable».
 
+### Pawn & Loan (interior)
+- Se entra por la puerta de la casa de empeños (abierto de 10 a 19 h; cerrada, la persiana de «NO COMPRAMOS RECUERDOS»).
+- **Mort (Mortimer Kessler)** atiende delante de la vitrina-mostrador. Vende un **bate de béisbol** (3 $) y unos **walkie-talkies con uno roto** (2 $; Danny podría arreglarlo, JUGABLES). Licencia de prestamista desde 1958.
+- **La cajita de música de 1962**, vista desde dentro: en un pedestal junto al escaparate, bajo una campana de cristal, con la bailarina mirando a la calle y **sin llave de cuerda** (flag `pawnCajita`). Si vuelves a mirarla, **suena una nota sola**, la misma con la que empieza la nana de la radio de Briggs (flag `cajitaNota`, sube un poco el miedo).
+- Mort sobre la cajita (flag `mortCajita`): se la trajeron **en abril del 62**, con un depósito pagado para que estuviera en el escaparate «hasta que vengan a por ella»; el depósito **acaba este mes**. Prometió no decir quién la trajo. **De quién es sigue por definir** (PENDIENTE).
+- **Libro de empeños** (flag `pawnSuper8`): escopeta, crucifijo de plata, una tele que el dueño solo quiere que se queden… y, en 1979, «**15-VIII-79: cámara Super 8 con película dentro, sin revelar. "Vuelvo el lunes". NO VOLVIÓ**» (el día después del Túnel). La Super 8 está en la estantería, «NO SE VENDE». Mort no ha revelado la película (flag `mortSuper8`). *(Qué hay en la película: por definir.)*
+- Otros: muro de relojes cada uno a su hora (ninguno a las 3:33), guitarras, anillos de boda de agosto del 79, placa de la Feria de 1910 sin el cometa, un disco rayado «HORA DEL SUEÑO — CANAL 9», un baúl viejo con candado nuevo y la cortina «PRIVADO» de la trastienda.
+
 ## 2b. Dinero y tiendas (versión sencilla)
 - **Dinero** en el reloj del HUD y en la pestaña Objetos. Jason empieza con **0,85 $**.
 - **Sueldo** (3 $/hora, JUGABLES): Ray da un **adelanto de 3 $** al llevarle la cena y **el resto (15 $) al cerrar** el turno.
@@ -240,6 +248,7 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 |---|---|---|
 | **Wanda** | Lavandería (oeste) | Lleva la lavandería «desde que tenían manivela». |
 | **Ace (Horace Pell)** | ACE TV & Radio (este) | Técnico de teles y radios; «ACE 52300» en el COMET RUN. Desenchufó las teles del escaparate y siguen con nieve. |
+| **Mort (Mortimer Kessler)** | Pawn & Loan (este) | Prestamista desde 1958. Guarda la cajita de 1962 por un trato que no cuenta y la Super 8 del 79. |
 | **Darryl** | Supermercado (oeste) | «Cajero del mes» de enero de 1984. |
 | **Sal** | Barbería (oeste) | Corta en la acera porque dentro hay goteras. |
 | **Doc Pruitt** | Farmacia (oeste) | Farmacéutico y «maestro batidor». ¿Pariente de Ruth Ann Pruitt? (por decidir) |
@@ -290,6 +299,8 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Tic, tic** de metal contra piedra | Despacho de Ashby | El cincel de los sigilos |
 | **Sigilo nuevo** en la clave del Arco | Calle Mayor este | Quien pica los sigilos |
 | **Cajita de música de 1962** | Pawn & Loan | ¿Ruth Ann? *(por definir)* |
+| Depósito de la cajita «hasta que vengan a por ella», que acaba este mes; suena una nota sin cuerda | Pawn & Loan (interior) | ¿Ruth Ann? / la nana de Pip *(por definir)* |
+| Super 8 empeñada el 15-VIII-79 con la película sin revelar | Pawn & Loan (interior) | El Túnel de Fairhaven *(por definir)* |
 | Teles con nieve que forman una cara | ACE TV | La señal de Pip |
 | Muro de teles que forma una cara; carta de ajuste del 9; reloj parado a las 3:33 | ACE TV (interior) | La señal de Pip |
 | Radio de Briggs que canta una nana sin pilas | ACE TV (interior) | Tommy Briggs, nombrado en el Día 1 |

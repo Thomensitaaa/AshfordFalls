@@ -19,6 +19,7 @@ import { DINER_PAINTERS } from './diner.js';
 import { FERR_PAINTERS } from './ferreteria.js';
 import { COLECTOR_PAINTERS, sueloColector } from './colector.js';
 import { TV_PAINTERS } from './tvshop.js';
+import { PAWN_PAINTERS } from './pawn.js';
 import { FERIA_FACADES, FERIA_ROOF, FERIA_GAPS, FERIA_PAINTERS, sueloFeria } from './feria.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
@@ -536,8 +537,8 @@ Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.
 Object.assign(PAINTERS, PLAZA_INT_PAINTERS); // biblioteca y comisaría (art/plaza_int.js)
 Object.assign(PAINTERS, JUZGADO_PAINTERS); // juzgado (art/juzgado.js)
 Object.assign(PAINTERS, ESCUELA_INT_PAINTERS); // pasillo, aula 4 y gimnasio (art/escuela_int.js)
-Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS, ARCO_PAINTERS, FAIRHAVEN_PAINTERS, COLINA_PAINTERS, ARCADE_PAINTERS, DINER_PAINTERS, FERR_PAINTERS, COLECTOR_PAINTERS, TV_PAINTERS); // explanada de la Feria (art/feria.js)
-const SIZES = { socavon: [72, 48, 16, 30], fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78], arcoFrente: [224, 200, 16, 186], carrusel: [64, 110, 8, 92], chocones: [64, 112, 8, 92], puestoViejo: [64, 104, 12, 84], posteCables: [64, 120, 32, 104], furgonetaTV: [72, 64, 8, 54], parabolica: [64, 80, 32, 66], pinball: [72, 90, 16, 74], airHockey: [72, 70, 16, 56], mostradorPremios: [64, 104, 16, 78], reservado: [88, 90, 16, 74], plancha: [72, 80, 16, 64], muroTeles: [88, 104, 16, 88], bancoTV: [88, 84, 16, 66], estanteRadios: [72, 96, 16, 80] };
+Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS, ARCO_PAINTERS, FAIRHAVEN_PAINTERS, COLINA_PAINTERS, ARCADE_PAINTERS, DINER_PAINTERS, FERR_PAINTERS, COLECTOR_PAINTERS, TV_PAINTERS, PAWN_PAINTERS); // explanada de la Feria (art/feria.js)
+const SIZES = { socavon: [72, 48, 16, 30], fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78], arcoFrente: [224, 200, 16, 186], carrusel: [64, 110, 8, 92], chocones: [64, 112, 8, 92], puestoViejo: [64, 104, 12, 84], posteCables: [64, 120, 32, 104], furgonetaTV: [72, 64, 8, 54], parabolica: [64, 80, 32, 66], pinball: [72, 90, 16, 74], airHockey: [72, 70, 16, 56], mostradorPremios: [64, 104, 16, 78], reservado: [88, 90, 16, 74], plancha: [72, 80, 16, 64], muroTeles: [88, 104, 16, 88], bancoTV: [88, 84, 16, 66], estanteRadios: [72, 96, 16, 80], estantePawn: [72, 100, 16, 84] };
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];
   const o = mk(...size);

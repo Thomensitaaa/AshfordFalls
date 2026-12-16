@@ -9,7 +9,7 @@ export const INTERACT_ESTE = {
     if (h24(g) >= 21 || h24(g) < 6) await J(g, 'De noche, la nieve se ve más blanca. Y por un segundo juraría que las tres han hecho la misma forma. Como una cara. No. Nieve.');
   },
   async tvDoor(g) { await J(g, 'Cerrado. "Volvemos mañana a las 9. Si se le ha roto la tele, no la mire."'); }, // abierta (9-18 h): se entra (data/zonas/tvshop.js)
-  async pawnDoor(g) { await J(g, h24(g) >= 10 && h24(g) < 19 ? 'Pawn & Loan. Huele a polvo y a cosas de otra gente. No tengo nada que empeñar, salvo mi dignidad, y ya la gasté el primer día de instituto.' : 'Cerrado, con persiana metálica. Alguien ha escrito encima con rotulador: "NO COMPRAMOS RECUERDOS".'); },
+  async pawnDoor(g) { await J(g, 'Cerrado, con persiana metálica. Alguien ha escrito encima con rotulador: "NO COMPRAMOS RECUERDOS".'); }, // abierta (10-19 h): se entra (data/zonas/pawn.js)
   async pawnWindow(g) { await J(g, 'Guitarras, relojes, un trofeo de bolos y una cámara Super 8. Al fondo, una cajita de música abierta con una bailarina que no gira. Etiqueta: "1962 — NO SE VENDE". ¿Para qué la tienen en el escaparate?'); },
   async spillwayDoor(g) { await J(g, h24(g) >= 16 ? 'The Spillway. Música country, bolas de billar y humo. Tengo quince años: el portero me mira como si yo fuera un chiste malo. Tiene razón.' : 'The Spillway, cerrado hasta las 4. Por la rendija se ve la tele del bar encendida, sin nadie mirando.'); },
   async arcoEscalera(g) {
