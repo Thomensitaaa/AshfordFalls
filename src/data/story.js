@@ -466,3 +466,8 @@ STOCK.gus.items.push(tuboEnTienda);
   envolver('ebBriggs', entrarCuarto, g => g.q.active('d3_tommy'));
   const tb = TALK.briggs; TALK.briggs = async (g, n) => (enTramo3(g) && g.st.flags.d3BriggsLlama && !g.st.flags.d3BriggsFuera ? briggsNoche(g) : tb(g, n));
 }
+
+// Día 3 · Capítulo 2 (data/dia3.js): la mañana después, Mercer en casa, la cabina y la pandilla en la Feria
+import { QUESTS_D3, DOCS_D3, GREET_D3, envolverDia3 } from './dia3.js';
+Object.assign(QUESTS, QUESTS_D3); Object.assign(DOCS, DOCS_D3); Object.assign(GREET, GREET_D3);
+envolverDia3(INTERACT, TALK); // va al final: sus envoltorios mandan el sábado

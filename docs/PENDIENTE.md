@@ -20,7 +20,7 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] ¿El Galaxy Arcade se queda en la Calle Mayor centro (como en el juego) o va junto al Arco (como en MAPA)?
 - [ ] Revisar todo lo marcado *(provisional)* en [`EN_EL_JUEGO.md`](EN_EL_JUEGO.md)
 - [ ] La **carta de Dalton**, la **campana** (¿qué es exactamente y por qué llama?), el **cliente de Mort** y el **nº 13**
-- [ ] Día 3: ¿cómo empieza según el final del Día 2 (salvado · con pérdida · perdido · perdido con información)? El final queda guardado en la flag `d2Final`
+- [x] Día 3: cómo empieza según el final del Día 2 (misma mañana, escenas distintas: ver EN_EL_JUEGO 2k)
 
 ## Desarrollo
 ### Arte (prioridad 1)
@@ -55,7 +55,9 @@ Estos nombres los propuso Claude y se pueden cambiar:
 
 ### Historia
 - [x] Capítulo 1 · Día 2: rescate de Tommy Briggs (4 tramos y 4 finales)
-- [ ] Capítulo 1 · Día 3
+- [x] Capítulo 2 · Día 3 · tramo 1 (la mañana después)
+- [ ] Capítulo 2 · Día 3 · tramo 2 (la Feria del Cometa), tramo 3 (Ray y R.V.) y tramo 4 (Fairhaven de noche)
+- [ ] Capítulo 2 · Día 4 (domingo): comisaría con Mercer, Casa de Compuertas, El Túnel y muerte de Mercer
 - [x] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio (tanda 2, solo ambiente)
 - [ ] Barrido de textos que se cortan en los cuadros de diálogo
 - [ ] Textos de objetos en la voz de cada personaje (ahora los comenta Jason si va en el grupo; si no está, el que llevas dice una frase neutra)

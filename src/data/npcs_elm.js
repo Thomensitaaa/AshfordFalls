@@ -8,8 +8,8 @@ export const NPCS_ELM = [
     schedule: [{ from: 0, to: 21.5, act: 'stand', at: 'aberSpot', dir: 'S', wanderR: 0.5 }, { from: 21.5, to: 99, act: 'inside', door: 'aberDoor' }] },
   // Elm baja: la madre de Tommy, en el porche (solo el Día 2; hoja compartida mujer2, provisional)
   { id: 'briggs', sheet: 'mujer2', name: 'Señora Briggs', scene: 'elmBaja', home: 'briggsDoor', rain: 'inside', speed: 0.8, spec: { portraitBg: '#1a2a2a' },
-    schedule: [], porDia: { 2: [{ from: 0, to: 11, act: 'stand', at: 'briggsSpot', dir: 'S', wanderR: 0.3 }, { from: 11, to: 99, act: 'inside', door: 'briggsDoor' }] } },
+    schedule: [], porDia: { 2: [{ from: 0, to: 11, act: 'stand', at: 'briggsSpot', dir: 'S', wanderR: 0.3 }, { from: 11, to: 99, act: 'inside', door: 'briggsDoor' }] } }, // Día 3: lo decide data/dia3.js según el final
   // Casa de Jason: mamá (Karen), recién levantada, entre la cocina y el salón (solo el Día 2, de 15:00 a 19:30; hoja karen, provisional)
   { id: 'karen', sheet: 'karen', name: 'Mamá', scene: 'casaSalon', speed: 0.8, spec: { portraitBg: '#2a2230' },
-    schedule: [], porDia: { 2: [{ from: 15, to: 19.5, act: 'wander', pts: ['karen1', 'karen1', 'karen2', 'karen3', 'karen4'], key: 'karenCasa' }] } },
+    schedule: [], porDia: { 2: [{ from: 15, to: 19.5, act: 'wander', pts: ['karen1', 'karen1', 'karen2', 'karen3', 'karen4'], key: 'karenCasa' }] } }, // Día 3: abre la puerta a Mercer (data/dia3.js)
 ];

@@ -3,6 +3,7 @@
 // en el bosque, y por delante arranca el sendero de la ladera que baja a la orilla del embalse (cerrado hasta la noche).
 // Mismas filas que Elm: 0-3 casas · 4-6 jardines · 7-8 acera · 9-13 calzada · 14-15 acera · 16-17 ladera.
 // Casas (provisional): nº 41 Carla · nº 43 Danny (con el garaje-taller, su base) · nº 45 los Briggs · nº 47 vecinos.
+import { tommyMuerto, tommyDesaparecido } from '../dia3_estado.js';
 import { rng } from '../../util.js';
 
 const props = [];
@@ -49,6 +50,9 @@ add('shrub', 9, 4, { w: 7, h: 7, flower: '#ff8ab0' }); add('shrub', 20, 5, { w: 
 add('bike', 4, 5, { color: '#2a8ad8' });                                     // la bici de Carla
 add('bin', 15, 5, { color: '#7a8088', trash: true });                         // junto al garaje de Danny
 add('gnome', 23, 5, { block: false, deco: true });                            // el gnomo de los Briggs
+// Día 3: corona en la puerta si Tommy murió; carteles de DESAPARECIDO en los postes si desapareció
+add('corona', 25, 4, { a: 0.6, z: 24, block: false, deco: true, visibleIf: tommyMuerto });
+[[9, 7], [20, 7], [27, 7], [18, 15], [37, 15]].forEach(([x, y]) => add('cartelDesap', x, y, { a: 0.62, b: 0.62, z: 24, block: false, deco: true, visibleIf: tommyDesaparecido }));
 add('car', 34, 4, { color: '#8a3a2a', model: 'sedan' });
 
 // ---------------------------------------------------------------- aceras, calzada y fin de la calle
@@ -113,7 +117,7 @@ export const ELM_BAJA = {
   wander: [[8, 7.8], [19, 8.0], [30, 7.7], [12, 14.6], [26, 14.8], [36, 14.5]],
   edges: ['edgeL', 'edgeL2'],
   sideExits: { left: { to: 'elm', tx: 8.9, ty: 16.0, dir: 'N' } },
-  openAt: ha => ({ casaCarla: ha < 22.5, casaDanny: ha < 23.5, casaBriggs: true, casa47: ha < 22 }),
+  openAt: (ha, g) => ({ casaCarla: ha < 22.5, casaDanny: ha < 23.5, casaBriggs: !(g && (tommyMuerto(g) || tommyDesaparecido(g))), casa47: ha < 22 }),
   lights: [
     ...BACK_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 8.0, z: 58, color: 0xffd394, r: 110, glow: 1, refl: 1, id: 'ebLamp' + x })),
     ...FRONT_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 15.0, z: 58, color: 0xffd394, r: 100, glow: 1, refl: 1, flicker: x === 37 ? 0.4 : 0, id: 'ebLampF' + x })),
@@ -131,6 +135,7 @@ export const ELM_BAJA = {
     { id: 'ebVentana', x: 28.6, y: 4.4, r: 0.9, label: 'Porche de los Briggs' },
     { id: 'eb47', x: 34.6, y: 4.3, r: 0.7, label: 'Llamar a la puerta' },
     { id: 'ebBici', x: 4.5, y: 5.4, r: 0.9, label: 'Bici azul' },
+    { id: 'ebCartelTommy', x: 20.5, y: 7.6, r: 0.9, label: 'Cartel de DESAPARECIDO', pri: 0.2, when: tommyDesaparecido },
     { id: 'ebGnomo', x: 23.5, y: 5.6, r: 0.8, label: 'Gnomo de jardín' },
     { id: 'ebFin', x: 40.5, y: 8.4, r: 1.0, label: 'Fin de la calle' },
     { id: 'ebFin', x: 40.2, y: 11.5, r: 1.3, label: 'Fin de la calle' },

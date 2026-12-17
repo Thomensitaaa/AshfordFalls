@@ -10,6 +10,7 @@
 //  - PERDIDO CON INFORMACIÓN: llega al agua mientras Jason lo mira con la linterna encendida → documento sobre Pip.
 // La luz cuenta si es el haz de la linterna sobre Tommy o una farola encendida; el ruido, los petardos de Kevin con mecha
 // (desde las 3:25, junto a Tommy). Lo inventado está en docs/EN_EL_JUEGO.md como provisional.
+import { empezarDia3 } from './dia3.js';
 import { formarPandilla, separar, juntar } from '../engine/pandilla.js';
 import { empezarSonambulo, pararSonambulo, updateSonambulo, luzEstatica, distTommy } from '../engine/sonambulo.js';
 import { luzEnPunto, enCono, tieneLinterna, USOS } from '../engine/linterna.js';
@@ -158,7 +159,7 @@ export async function finTramo4(g, final) {
   F.d2Fin4 = true; g.clock.speed = 1; g.clock.cap = null; g._vel4 = false;
   for (const q of ['d4_tommy', 'd4_danny', 'd4_ruido']) if (g.q.active(q)) g.q.done(q);
   juntar(g);
-  await g.ui.card(`<h2>Fin del Día 2</h2><p><b>${TIT}.</b></p><p>${POST}</p><p class="small">Documentos: ${g.inv.docs.length}</p><p>Continuará — Día 3.</p>`, 600);
+  await g.ui.card(`<h2>Fin del Día 2</h2><p><b>${TIT}.</b></p><p>${POST}</p><p class="small">Documentos: ${g.inv.docs.length}</p><p>Siguiente: Día 3 · la Feria del Cometa.</p>`, 600);
   g._fin4 = false;
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Fin del Día 2');
+  g.ui.openMenu([{ label: 'Empezar el Día 3', fn: () => empezarDia3(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Fin del Día 2');
 }

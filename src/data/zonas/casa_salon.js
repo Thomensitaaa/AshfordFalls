@@ -65,7 +65,7 @@ export const CASA_SALON = {
     { id: 'casaSotanoPuerta', x: 11.6, y: 0.6, r: 0.6, to: 'casaSotano', tx: 3.4, ty: 1.45, dir: 'S', label: 'Bajar al sótano' },
   ],
   edges: [],
-  points: { door: [3.4, 8.4], entry: [3.4, 8.0], karen1: [14.6, 2.0], karen2: [12.6, 2.2], karen3: [15.6, 6.8], karen4: [8.6, 3.6] },
+  points: { door: [3.4, 8.4], entry: [3.4, 8.0], karen1: [14.6, 2.0], karen2: [12.6, 2.2], karen3: [15.6, 6.8], karen4: [8.6, 3.6], mercerPt: [8.6, 3.3], karenPuerta: [10.0, 3.6] },
   ambAt: ambCasa([0.94, 0.91, 0.87], [0.4, 0.38, 0.54]),
   tick(g, dt) {
     BIENVENIDA(g);

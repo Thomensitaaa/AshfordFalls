@@ -15,6 +15,9 @@ add('mailbox', 13, 6); add('newsbox', 9, 6); add('trash', 22, 6); add('trash', 3
 add('table', 21, 5); add('table', 25, 5); add('planter', 2, 4); add('planter', 38, 4);
 add('phone', 14, 12, { id: 'phone' }); add('hydrant', 27, 12); add('trash', 19, 12);
 add('board', 20, 14);
+// Día 3 (sábado, Feria del Cometa): guirnalda de banderines sobre el parquecillo y un cartel de DESAPARECIDO si Tommy no volvió
+for (let x = 21; x <= 25; x++) add('guirnalda', x, 13, { end: x === 25, block: false, deco: true, visibleIf: g => g.clock.day >= 3 });
+add('cartelDesap', 14, 12, { a: 0.75, b: 0.4, z: 20, block: false, deco: true, visibleIf: g => g.clock.day >= 3 && ['perdido', 'perdidoInfo'].includes(g.st.flags.d2Final) });
 [10, 16, 26].forEach(x => add('bench', x, 14));
 [4, 13, 22, 30, 36, 44, 52, 60, 68, 75].forEach((x, i) => add('tree', x, 15, { seed: 20 + i, blossom: i % 2 === 0, fade: true }));
 [42, 57].forEach((x, i) => add('tree', x, 6, { seed: 40 + i, blossom: i === 1 }));

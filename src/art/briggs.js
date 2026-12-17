@@ -8,6 +8,22 @@ import { box } from './props.js';
 const box3 = (x, P, a0, b0, a1, b1, z0, z1, c) => box(x, P, a0, b0, a1, b1, z0, z1, shade(c, 0.12), c, shade(c, -0.25));
 
 export const BRIGGS_PAINTERS = {
+  // Corona de flores blancas en la puerta de los Briggs (Día 3, si Tommy murió): aro verde, flores y cinta morada
+  corona(o, p) {
+    const { x, P } = o; const [cx, cy] = P(p.a ?? 0.5, 0.05, p.z ?? 22);
+    const q = rng(91);
+    for (let k = 0; k < 22; k++) { const t = k / 22 * Math.PI * 2; rect(x, Math.round(cx + Math.cos(t) * 5) - 1, Math.round(cy + Math.sin(t) * 5) - 1, 3, 3, k % 2 ? '#2a5a32' : '#3a7a42'); }
+    for (let k = 0; k < 9; k++) { const t = q() * Math.PI * 2; rect(x, Math.round(cx + Math.cos(t) * 5), Math.round(cy + Math.sin(t) * 5), 2, 2, '#f4f0e6'); }
+    rect(x, cx - 1, cy + 4, 3, 2, '#5a2a6a'); rect(x, cx - 2, cy + 6, 2, 5, '#5a2a6a'); rect(x, cx + 1, cy + 6, 2, 4, '#4a1a5a');
+  },
+  // Cartel de DESAPARECIDO grapado a un poste o farola (Día 3, si Tommy desapareció): folio, foto en gris y letras rojas
+  cartelDesap(o, p) {
+    const { x, P } = o; const [cx, cy] = P(p.a ?? 0.5, p.b ?? 0.5, p.z ?? 22);
+    rect(x, cx - 5, cy - 7, 10, 13, '#f4f0e4'); rect(x, cx - 5, cy + 6, 10, 1, '#c8c0b0');
+    rect(x, cx - 4, cy - 6, 8, 2, '#c8283c');
+    rect(x, cx - 3, cy - 3, 6, 5, '#8a8a8a'); rect(x, cx - 2, cy - 2, 4, 2, '#d0c8b8'); rect(x, cx - 2, cy - 3, 4, 1, '#c8283c');
+    rect(x, cx - 4, cy + 3, 8, 1, '#3a3a3a'); rect(x, cx - 3, cy + 5, 6, 1, '#6a6a6a');
+  },
   // Cama de Tommy (ocupa 2×2 desde x, y): edredón de béisbol, Tommy dormido con la cara girada al techo
   tbCama(o) {
     const { x, P } = o;

@@ -375,7 +375,25 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
   - **Con pérdida**: hay luz o ruido, pero no se corta la señal. Tommy despierta («Ya no me llama»), se sienta en el barro y muere. Al amanecer el sheriff lo encuentra; para el pueblo, ha sido el frío.
   - **Perdido**: Tommy llega al final del embarcadero y entra en el agua sin una onda; la campana suena una vez. También pasa si a las 3:33 no hay ni luz ni ruido (Tommy sigue andando).
   - **Perdido con información**: como el anterior, pero Jason lo mira con la linterna encendida. Ve dos guantes blancos que salen del agua y lo cogen de las manos, y una luz azul de tele en el pueblo inundado. Documento **«Lo que vi en el embalse»** (`pipAgua`): Pip espera bajo el agua y llama a los niños hasta allí. *(provisional)*
-- Tarjeta final: **«Fin del Día 2»**, con el desenlace y «Continuará — Día 3». El final queda guardado en la flag `d2Final`.
+- Tarjeta final: **«Fin del Día 2»**, con el desenlace y «Siguiente: Día 3 · la Feria del Cometa». El final queda guardado en la flag `d2Final`.
+
+## 2k. Capítulo 2 · Día 3 (sábado 5 de abril), tramo 1 (09:00–12:00): la mañana después
+
+Código: `src/data/dia3.js` (estado compartido en `src/data/dia3_estado.js`). Las misiones y flags del capítulo llevan el prefijo `c2` (el `d3` ya lo usaba el tramo 3 del Día 2). El reloj se para a las 12:00. Hace sol.
+
+- **Arranque**: el menú de «Fin del Día 2» ofrece «Empezar el Día 3». Jason se despierta a las 09:00 en su cuarto, **solo** (la pandilla ha dormido cada uno en su casa). Llaman a la puerta.
+- **Mercer en el salón**: mamá (Karen), recién llegada del turno, le ha abierto. **El guarda de la presa vio cuatro linternas en la orilla a las tres y pico; uno de los críos llevaba chaqueta roja** *(provisional)*. Lo demás depende de `d2Final`:
+  - salvado: la señora Briggs ha llamado a comisaría; Tommy amaneció en la cama con barro hasta las rodillas;
+  - con pérdida: encontraron a Tommy sentado en la orilla; **el forense dice «el frío»; hacía nueve grados** y Mercer no se lo cree;
+  - perdido: huellas que entran en el agua; **batida a las diez desde Elm baja y buzos de Salem por la tarde** *(provisional)*.
+- Jason elige **«Dormía»** (Mercer le ve **barro rojo de la orilla en las zapatillas**; `st.rel.mercer` −1, flag `c2Mentira`) o **la verdad** (`st.rel.mercer` +1, flag `c2Verdad`: «te creo… a medias»). Mercer deja su **tarjeta** (doc `tarjetaMercer`, tel. **555-0119** *(provisional)*). Mamá sube a dormir: «Esta noche tengo turno otra vez». Permiso para ir a la Feria «con gente y de día».
+- **Elm baja** según el final:
+  - salvado: la señora Briggs en el porche («Tommy dice que estabas en su sueño, con una linterna»; **no se quita la gorra ni para dormir: «si se la quita, le oyen»**) y Tommy en la ventana con una manta;
+  - con pérdida: cortinas echadas, **corona de flores blancas con cinta morada** en la puerta y la casa cerrada;
+  - perdido: puerta entornada, teléfono que nadie coge, **carteles de DESAPARECIDO** en los postes (doc `cartelTommy`: pijama de rayas, gorra roja, descalzo), cinta policial en la verja del sendero y voces de la batida a partir de las 10:00.
+- **Calle Mayor**: guirnalda de banderines sobre el parquecillo; el tablón dice «casetas desde las 12:00 · discurso del Dr. Ashby a las 6 PM» (si Tommy desapareció, su cartel tapa el cometa). La primera vez que pasas, **suena la cabina**: la voz de la otra noche dice **«¿Vais a ir a la Feria? Desde allí se ve la noria. Antes daba vueltas»** y cuelga (flag `c2Llamada`). Es Jorge Thomen, pero no se nombra.
+- **Fin del tramo**: en la explanada de la Feria, a partir de las 11:30 (o esperando allí), aparecen Kevin, Danny y Carla. Cada uno dice una frase según el final. Si hubo llamada, Carla: «La noria de Fairhaven… lleva parada desde 1979». Carla: **«En mi casa nadie viene a la Feria. Desde 1979»** *(provisional)*. Tarjeta «Día 3 · fin del tramo 1» y menú (modo libre / título).
+- Frases del sábado según el final para **Ray** (si Tommy desapareció: «Cuando yo tenía quince años desaparecieron unos críos. También hicieron la Feria aquel año»), **Dot**, **Dempsey** y **Abernathy** (los carteles de 1979 siguen en la valla de Fairhaven).
 
 ## 3. Personajes secundarios inventados
 
