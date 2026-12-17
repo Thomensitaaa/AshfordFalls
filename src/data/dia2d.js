@@ -8,6 +8,7 @@
 import { pick } from '../util.js';
 import { formarPandilla } from '../engine/pandilla.js';
 import { empezarEstatica, estaticaActiva, desenchufar } from '../engine/estatica.js';
+import { empezarTramo4 } from './dia2e.js';
 
 const S = (who, g, t) => g.say(who, t);
 const J = (g, t) => S('jason', g, t), K = (g, t) => S('kevin', g, t), D = (g, t) => S('danny', g, t), C = (g, t) => S('carla', g, t);
@@ -209,6 +210,6 @@ export async function finTramo3(g) {
   await g.ui.fade(1, 900);
   g.ui.hud(false);
   const ok = [g.has('pertiga') ? 'Pértiga: sí' : 'Pértiga: no', g.st.flags.d3Estatica ? 'Estática: vencida' : 'Estática: no', g.has('petardos') ? 'Petardos: sí' : ''].filter(Boolean).join(' · ');
-  await g.ui.card(`<h2>Día 2 · fin del tramo 3</h2><p>Medianoche. Las farolas de Elm baja zumban. En el cuarto de Tommy, la cortina se mueve sin viento.</p><p>Faltan tres horas y treinta y tres minutos.</p><p class="small">${ok} · Documentos: ${g.inv.docs.length}</p><p>Continuará — tramo 4: la caza.</p>`, 400);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Continuará…');
+  await g.ui.card(`<h2>Día 2 · fin del tramo 3</h2><p>Medianoche. Las farolas de Elm baja zumban. En el cuarto de Tommy, la cortina se mueve sin viento.</p><p>Faltan tres horas y treinta y tres minutos.</p><p class="small">${ok} · Documentos: ${g.inv.docs.length}</p><p>Siguiente — tramo 4: la caza.</p>`, 400);
+  g.ui.openMenu([{ label: 'Seguir con el tramo 4', fn: () => empezarTramo4(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 2');
 }

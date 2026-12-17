@@ -450,6 +450,9 @@ Object.assign(QUESTS, QUESTS_D2D); Object.assign(ITEMS, ITEMS_D2D); Object.assig
 // Sendero de la ladera y orilla del embalse (data/embalse.js): objetos y la verja de Elm baja
 import { INTERACT_EMB, verjaAbierta, cruzarVerja } from './embalse.js';
 Object.assign(INTERACT, INTERACT_EMB);
+// Día 2 · tramo 4 (data/dia2e.js): la caza de Tommy sonámbulo y los finales de las 3:33
+import { QUESTS_D2E, DOCS_D2E, seccionador } from './dia2e.js';
+Object.assign(QUESTS, QUESTS_D2E); Object.assign(DOCS, DOCS_D2E); INTERACT.seccionador = seccionador;
 { const o = INTERACT.ebVerja; INTERACT.ebVerja = async (g, it) => (verjaAbierta(g) ? cruzarVerja(g) : o(g, it)); }
 STOCK.gus.items.push(tuboEnTienda);
 {

@@ -349,6 +349,23 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
   - **Embarcadero** viejo de 14 casillas que se mete en el agua hacia el campanario; se puede caminar por él y le faltan tablones. *(provisional)*
   - **Al fondo**: los montes de la otra orilla con la marca de hasta dónde llegaba el agua, tejados del pueblo viejo asomando, árboles muertos y el **campanario** de piedra con la campana y la cruz torcida (MAPA 10).
 
+## 2j. Día 2 · tramo 4, bloque 4b (00:00–3:33): la caza
+- **Inicio**: desde el menú del final del tramo 3 («Seguir con el tramo 4»). A medianoche la puerta de los Briggs se abre sola y Tommy sale sonámbulo: descalzo, con la gorra puesta y los ojos abiertos. *(provisional)*
+- **Reloj**: durante el tramo, el tiempo va a la mitad de velocidad (unos 7 minutos reales de 00:00 a 3:33).
+- **Tommy sonámbulo**: recorre Elm baja, la verja, el sendero, la orilla y el embarcadero hasta el final. Sigue andando aunque estés en otra escena. Murmura «la campana…», «ya voy…», «tres, tres, tres…». *(provisional)*
+  - Si alguien de la pandilla se le pone delante, se para un rato y luego lo rodea. El grupo que dejas aparcado también le estorba.
+  - El haz de la linterna lo frena mucho; las farolas, un poco.
+  - Sin estorbos llega al agua hacia las 2:53.
+- **Danny se separa de verdad**: se va solo al último poste de la curva de la colina, con la pértiga. Con la rueda (Q) se salta entre Danny y el grupo, que se queda donde lo dejaste.
+  - En el poste, con Danny, se engancha la pértiga en el **seccionador**. A las 3:33 hay que estar llevando a Danny allí.
+- **Petardos de Kevin**: con Kevin, junto a Tommy y desde las 3:25, se usan desde el inventario. La mecha los hace estallar a las 3:33, y cuentan si Tommy sigue a menos de 7 casillas. *(provisional)*
+- **Finales a las 3:33** (aceptados):
+  - **Salvado**: Tommy no ha llegado al agua, Danny baja el seccionador y hay luz (haz o farola) o los petardos suenan junto a Tommy. Tommy despierta: «¿Por qué estoy aquí? Tengo frío». La luz roja de la antena se apaga.
+  - **Con pérdida**: hay luz o ruido, pero no se corta la señal. Tommy despierta («Ya no me llama»), se sienta en el barro y muere. Al amanecer el sheriff lo encuentra; para el pueblo, ha sido el frío.
+  - **Perdido**: Tommy llega al final del embarcadero y entra en el agua sin una onda; la campana suena una vez. También pasa si a las 3:33 no hay ni luz ni ruido (Tommy sigue andando).
+  - **Perdido con información**: como el anterior, pero Jason lo mira con la linterna encendida. Ve dos guantes blancos que salen del agua y lo cogen de las manos, y una luz azul de tele en el pueblo inundado. Documento **«Lo que vi en el embalse»** (`pipAgua`): Pip espera bajo el agua y llama a los niños hasta allí. *(provisional)*
+- Tarjeta final: **«Fin del Día 2»**, con el desenlace y «Continuará — Día 3». El final queda guardado en la flag `d2Final`.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

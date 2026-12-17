@@ -57,6 +57,7 @@ export const COLINA = {
     { id: 'antenaCanal9', x: 30.0, y: 4.3, r: 3.0, label: 'La antena', pri: 0.3 },
     { id: 'cartel9', x: 30.5, y: 7.6, r: 0.9, label: 'Cartel de carretera' },
     { id: 'posteCables', x: 22.5, y: 7.6, r: 0.8, label: 'Poste' },
+    { id: 'seccionador', x: 44.5, y: 7.6, r: 0.9, label: 'Seccionador' },   // el último poste de la curva (Día 2, tramo 4)
     { id: 'vistaPueblo', x: 24.0, y: 12.4, r: 3.0, label: 'Mirar abajo', pri: 0.4 },
   ],
   music: { day: 'streetNight', night: 'streetNight' },

@@ -42,7 +42,10 @@ export function toggleLinterna(g) {
 }
 
 // Usar un objeto del inventario. Devuelve el texto que dice Jason (o null)
+// Usos especiales que registra la historia (p. ej. los petardos en el tramo 4): id → fn(g) que devuelve texto, null o undefined (= uso normal)
+export const USOS = {};
 export function usarObjeto(g, id) {
+  if (USOS[id]) { const r = USOS[id](g); if (r !== undefined) return r; }
   if (LINTERNAS.includes(id)) { toggleLinterna(g); return null; }
   if (id === 'pilas') {
     if (!tieneLinterna(g)) return 'Pilas sin linterna. Muy útil.';

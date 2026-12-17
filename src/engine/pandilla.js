@@ -27,17 +27,51 @@ export function deshacerPandilla(g) {
   quitar(g); g.st.pandilla = null; g._rastro = [];
   if (g.player.id !== 'jason') { g.player.id = 'jason'; g.player.setArt(g._artJason); }
 }
+// Quiénes te siguen: todos menos el que llevas y el que va por su cuenta (P.solo); si llevas al que va solo, nadie
+const quienesSiguen = P => (P.solo && P.ctrl === P.solo ? [] : P.ids.filter(id => id !== P.ctrl && id !== P.solo));
 function montar(g) {
   quitar(g);
   const P = g.st.pandilla, p = g.player;
   if (p.id !== P.ctrl) { p.id = P.ctrl; p.setArt(arte(g, P.ctrl)); }
-  g.seguidores = P.ids.filter(id => id !== P.ctrl).map(id => new Character(id, arte(g, id), g.shadowTex));
+  g.seguidores = quienesSiguen(P).map(id => new Character(id, arte(g, id), g.shadowTex));
   colocarPandilla(g);
+}
+
+// ---------------------------------------------------------------- separarse (Día 2, tramo 4: Danny se va solo al poste)
+// P.solo: el que va por su cuenta; P.soloPos: dónde está mientras llevas al grupo; P.grupoPos: dónde se quedó el grupo
+// mientras llevas al que va solo. Saltar de uno a otro con la rueda cambia de escena.
+export function separar(g, id, scene, x, y, dir = 'S') {
+  const P = g.st.pandilla; if (!P) return;
+  if (P.ctrl === id) cambiarA(g, P.ids.find(i => i !== id), true);
+  P.solo = id; P.soloPos = { scene, x, y, dir }; P.grupoPos = null; montar(g);
+}
+export function juntar(g) {
+  const P = g.st.pandilla; if (!P || !P.solo) return;
+  P.solo = null; P.soloPos = P.grupoPos = null; montar(g);
+}
+// Dónde está ahora un miembro (escena y posición), lo lleves o no
+export function dondeEsta(g, id) {
+  const P = g.st.pandilla, p = g.player;
+  if (!P || id === P.ctrl) return { scene: g.sceneId, x: p.x, y: p.y };
+  if (P.solo === id) return P.soloPos;
+  if (P.solo && P.ctrl === P.solo) return P.grupoPos;
+  const c = (g.seguidores || []).find(s => s.id === id); return c ? { scene: g.sceneId, x: c.x, y: c.y } : null;
+}
+function saltar(g, id) {
+  const P = g.st.pandilla, p = g.player, aqui = { scene: g.sceneId, x: p.x, y: p.y, dir: p.dir };
+  let dest;
+  if (id === P.solo) { P.grupoPos = aqui; dest = P.soloPos; }
+  else { P.soloPos = aqui; dest = P.grupoPos; P.grupoPos = null; }
+  P.ctrl = id; montar(g);
+  g.audio.play('select'); g.ui.toast('Ahora llevas a ' + NOMBRE[id], 'quest');
+  if (g.sceneId === dest.scene) { p.x = dest.x; p.y = dest.y; p.dir = dest.dir || 'S'; colocarPandilla(g); g.snapCamera(); }
+  else g.goScene(dest.scene, dest.x, dest.y, dest.dir || 'S');
+  return true;
 }
 // Al entrar en una escena: los seguidores aparecen junto al jugador (donde haya sitio)
 export function colocarPandilla(g) {
   if (!g.st.pandilla) { if (g.seguidores && g.seguidores.length) quitar(g); return; }
-  if (!g.seguidores || g.seguidores.length !== g.st.pandilla.ids.length - 1) return montar(g);
+  if (!g.seguidores || g.seguidores.length !== quienesSiguen(g.st.pandilla).length) return montar(g);
   const p = g.player, W = g.world; g._rastro = [];
   g.seguidores.forEach((c, i) => {
     const k = HUECO * (i + 1); let pos = [p.x, p.y];
@@ -66,13 +100,15 @@ export function updatePandilla(g, dt) {
 }
 
 // Cambiar al personaje id (deben estar juntos: el cambio es instantáneo)
-export function cambiarA(g, id) {
-  const P = g.st.pandilla, p = g.player, c = (g.seguidores || []).find(s => s.id === id); if (!P || !c) return false;
+export function cambiarA(g, id, callado) {
+  const P = g.st.pandilla, p = g.player; if (!P) return false;
+  if (P.solo && id !== P.ctrl && (id === P.solo || P.ctrl === P.solo)) return saltar(g, id);   // está en otro sitio
+  const c = (g.seguidores || []).find(s => s.id === id); if (!c) return false;
   const t = { x: p.x, y: p.y, dir: p.dir, art: p.art, id: p.id };
   p.x = c.x; p.y = c.y; p.dir = c.dir; p.id = c.id; p.setArt(c.art); p.setPose('idle');
   c.x = t.x; c.y = t.y; c.dir = t.dir; c.id = t.id; c.setArt(t.art); c.setPose('idle');
   P.ctrl = id; g._rastro = [];
-  g.audio.play('select'); g.ui.toast('Ahora llevas a ' + NOMBRE[id], 'quest');
+  if (!callado) { g.audio.play('select'); g.ui.toast('Ahora llevas a ' + NOMBRE[id], 'quest'); }
   return true;
 }
 
