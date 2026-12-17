@@ -3,6 +3,7 @@ import { Renderer } from './render.js';
 import { MONEY_START, fmt } from '../data/tiendas.js';
 import { updateLinterna, toggleLinterna, usarObjeto, velCorrer } from './linterna.js';
 import { entrarEscenaRez, updateRezSub } from './rezagados.js';
+import { updateSendero } from './sendero.js';
 import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
 import { farolasOverride } from '../data/cuadro.js';
 import { empezarDia2 } from '../data/dia2.js';
@@ -469,6 +470,7 @@ export class Game {
     this.st.terror = lerp(this.st.terror, this.st.terrorTarget, Math.min(1, dt * 2));
     updateLinterna(this, dt);
     updateRezSub(this, dt);
+    updateSendero(this, dt); // apagones de las farolas del sendero de la ladera
     updateAluc(this, dt);
     updateEstatica(this, dt);
     env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta

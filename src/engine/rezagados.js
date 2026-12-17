@@ -10,8 +10,23 @@ import { toS, DIR_VEC, WS } from '../iso.js';
 import { clamp } from '../util.js';
 import { luzEnPunto, enCono } from './linterna.js';
 
-const NIDOS = { colector: [[2.6, 3.6], [19.8, 3.8]] };
-const SALIDA = { colector: ['street', 38.0, 11.4, 'S'] }; // dónde despierta Jason si lo atrapan
+const NIDOS = { colector: [[2.6, 3.6], [19.8, 3.8]], sendero: [[6, 5.4], [33.5, 5.6], [57, 5.4]] };
+const SALIDA = { colector: ['street', 38.0, 11.4, 'S'], sendero: ['elmBaja', 44.6, 14.4, 'W'] }; // dónde despierta quien lleves si lo atrapan
+// En el sendero de la ladera solo hay Rezagado de noche (desde las 21:30 hasta que amanece)
+const ACTIVO = { sendero: g => { const h = g.clock.t / 60; return h >= 21.5 || h % 24 < 5.5; } };
+// lo que se dice al verlo y al despertar (por escena; quien hable es el personaje que llevas)
+const TEXTOS = {
+  colector: {
+    visto1: ['Ahí, al fondo. Dos puntitos brillando a la altura de… no, más arriba. Mucho más arriba que una persona.', 'Como la silueta de la farola. Si le doy la luz, no se mueve. Si dejo de dársela…'],
+    visto: 'Los ojos otra vez. Luz. Necesito luz.',
+    despierta: ['Estoy sentado en la acera, junto a las vallas. No sé cómo he salido. Tengo barro seco en las manos y en la cara.', 'Han pasado casi tres cuartos de hora. No me acuerdo de nada. Solo de los dientes.'],
+  },
+  sendero: {
+    visto1: ['Entre los abetos. Dos puntitos a la altura de las ramas bajas. No es un ciervo. Los ciervos no son tan altos.', 'Mientras las farolas aguantan, no se mueve. Cuando se apagan…'],
+    visto: 'Ahí sigue. Más cerca que antes. Luz, luz, luz.',
+    despierta: ['Estoy sentado junto a la verja del sendero, en Elm baja. La cadena sigue puesta. No sé cómo he vuelto.', 'Tengo agujas de pino en el pelo y han pasado tres cuartos de hora. Lo último que recuerdo son los dientes.'],
+  },
+};
 
 let ojosTex = null;
 function texOjos() {
@@ -35,7 +50,7 @@ function quitar(g) {
 export function entrarEscenaRez(g) {
   const habia = !!g.rezSub; quitar(g);
   if (habia && !g.rez) g.st.terrorTarget = 0;
-  const nidos = NIDOS[g.sceneId]; if (!nidos || g.st.flags.dayOver) return;
+  const nidos = NIDOS[g.sceneId]; if (!nidos || g.st.flags.dayOver || (ACTIVO[g.sceneId] && !ACTIVO[g.sceneId](g))) return;
   const p = g.player, [nx, ny] = nidos.reduce((a, b) => Math.hypot(b[0] - p.x, b[1] - p.y) > Math.hypot(a[0] - p.x, a[1] - p.y) ? b : a);
   const s = new PIXI.Sprite(g.rezTex[0]); s.anchor.set(0.5, 0.97); s.scale.set(WS);
   const view = new PIXI.Container(); view.addChild(s); g.R.worldObj.addChild(view);
@@ -75,12 +90,12 @@ export function updateRezSub(g, dt) {
 async function avistamiento(g) {
   g.locked = true;
   g.st.miedo = Math.min(1, (g.st.miedo || 0) + 0.15);
-  if (!g.st.flags.rezSubVisto) {
-    g.st.flags.rezSubVisto = true;
-    await g.say('jason', 'Ahí, al fondo. Dos puntitos brillando a la altura de… no, más arriba. Mucho más arriba que una persona.');
-    await g.say('jason', 'Como la silueta de la farola. Si le doy la luz, no se mueve. Si dejo de dársela…');
+  const T = TEXTOS[g.sceneId] || TEXTOS.colector, quien = g.player.id || 'jason', flag = 'rezVisto_' + g.sceneId;
+  if (!g.st.flags[flag]) {
+    g.st.flags[flag] = true; if (g.sceneId === 'colector') g.st.flags.rezSubVisto = true;
+    for (const t of T.visto1) await g.say(quien, t);
     g.addNote('rezagado');
-  } else await g.say('jason', 'Los ojos otra vez. Luz. Necesito luz.');
+  } else await g.say(quien, T.visto);
   g.locked = false;
 }
 
@@ -89,12 +104,12 @@ async function atrapado(g) {
   g.locked = true; g.audio.play('scare'); g.st.terror = 1; g.weather.flash = 1;
   await new Promise(r => setTimeout(r, 700));
   await g.ui.fade(1, 250);
-  const [to, x, y, dir] = SALIDA[g.sceneId] || ['street', 38, 11.4, 'S'];
-  g.clock.t += 45; g.st.flashOn = false; g.st.miedo = Math.max(g.st.miedo || 0, 0.75); g.st.flags.rezSubAtrapa = (g.st.flags.rezSubAtrapa || 0) + 1;
+  const de = g.sceneId, [to, x, y, dir] = SALIDA[de] || ['street', 38, 11.4, 'S'];
+  g.clock.t += 45; g.st.flashOn = false; g.st.miedo = Math.max(g.st.miedo || 0, 0.75); g.st.flags['rezAtrapa_' + de] = (g.st.flags['rezAtrapa_' + de] || 0) + 1; if (de === 'colector') g.st.flags.rezSubAtrapa = (g.st.flags.rezSubAtrapa || 0) + 1;
   g.loadScene(to, x, y, dir);
   await g.ui.fade(0, 900);
-  await g.say('jason', 'Estoy sentado en la acera, junto a las vallas. No sé cómo he salido. Tengo barro seco en las manos y en la cara.');
-  await g.say('jason', 'Han pasado casi tres cuartos de hora. No me acuerdo de nada. Solo de los dientes.');
+  const T = TEXTOS[de] || TEXTOS.colector, quien = g.player.id || 'jason';
+  for (const t of T.despierta) await g.say(quien, t);
   g.locked = false;
   g.onEnter && g.onEnter(to);
 }

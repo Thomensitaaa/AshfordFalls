@@ -23,12 +23,13 @@ import { PAWN_PAINTERS } from './pawn.js';
 import { SPILLWAY_PAINTERS } from './spillway.js';
 import { ELMB_PAINTERS } from './elm_baja.js';
 import { BRIGGS_PAINTERS } from './briggs.js';
+import { EMBALSE_GAPS, EMBALSE_PAINTERS, EMBALSE_SIZES, sueloEmbalse } from './embalse.js';
 import { FERIA_FACADES, FERIA_ROOF, FERIA_GAPS, FERIA_PAINTERS, sueloFeria } from './feria.js';
 import { CASA_PAINTERS, sueloCasa } from './casa_jason.js';
 import { PLAZA_PAINTERS, PLAZA_FACADES, ROOF_EXTRAS, sueloPlaza } from './plaza.js';
 import { ESCUELA_PAINTERS, ESCUELA_FACADES, ESCUELA_ROOF, ESCUELA_GAPS, sueloEscuela } from './escuela.js';
 import { TRASERAS_PAINTERS, TRASERAS_FACADES, TRASERAS_GAPS, sueloTraseras } from './traseras.js';
-const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES, ...TRASERAS_FACADES, ...FERIA_FACADES, ...FAIRHAVEN_FACADES, ...COLINA_FACADES }, GAPS = { ...ESCUELA_GAPS, ...TRASERAS_GAPS, ...FERIA_GAPS, ...ARCO_GAPS, ...FAIRHAVEN_GAPS, ...COLINA_GAPS }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF, ...FERIA_ROOF }; // fachadas y tejados a medida
+const FACADES = { ...PLAZA_FACADES, ...ESCUELA_FACADES, ...TRASERAS_FACADES, ...FERIA_FACADES, ...FAIRHAVEN_FACADES, ...COLINA_FACADES }, GAPS = { ...ESCUELA_GAPS, ...TRASERAS_GAPS, ...FERIA_GAPS, ...ARCO_GAPS, ...FAIRHAVEN_GAPS, ...COLINA_GAPS, ...EMBALSE_GAPS }, ROOFS = { ...ROOF_EXTRAS, ...ESCUELA_ROOF, ...FERIA_ROOF }; // fachadas y tejados a medida
 
 const OUT = '#1a1220';
 export const P0 = (ox, oy) => (a, b, z = 0) => [ox + TXN * a, oy + TYN * b - z];
@@ -100,7 +101,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloPlazaInt(t, fx, fy, px, py, n) || sueloJuzgado(t, fx, fy, px, py, n) || sueloEscInt(t, fx, fy, px, py, n) || sueloFeria(t, fx, fy, px, py, n) || sueloMuseo(t, fx, fy, px, py, n) || sueloFairhaven(t, fx, fy, px, py, n) || sueloColina(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || sueloColector(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloPlazaInt(t, fx, fy, px, py, n) || sueloJuzgado(t, fx, fy, px, py, n) || sueloEscInt(t, fx, fy, px, py, n) || sueloFeria(t, fx, fy, px, py, n) || sueloMuseo(t, fx, fy, px, py, n) || sueloFairhaven(t, fx, fy, px, py, n) || sueloColina(t, fx, fy, px, py, n) || sueloEmbalse(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || sueloColector(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {
@@ -587,7 +588,7 @@ const PAINTERS = {
 
 Object.assign(PAINTERS, CASAS_PAINTERS, ELMB_PAINTERS); // Elm baja: huellas, verja del sendero, cartel (art/elm_baja.js)
 Object.assign(PAINTERS, CASA_PAINTERS); // interior de la casa de Jason (art/casa_jason.js)
-Object.assign(PAINTERS, BRIGGS_PAINTERS); // cuarto de Tommy Briggs (art/briggs.js)
+Object.assign(PAINTERS, BRIGGS_PAINTERS, EMBALSE_PAINTERS); // cuarto de Tommy Briggs (art/briggs.js)
 Object.assign(PAINTERS, PLAZA_PAINTERS); // Plaza del Condado (art/plaza.js)
 Object.assign(PAINTERS, ESCUELA_PAINTERS); // Escuela (art/escuela.js)
 Object.assign(PAINTERS, TRASERAS_PAINTERS); // callejón y patios (art/traseras.js)
@@ -596,6 +597,7 @@ Object.assign(PAINTERS, JUZGADO_PAINTERS); // juzgado (art/juzgado.js)
 Object.assign(PAINTERS, ESCUELA_INT_PAINTERS); // pasillo, aula 4 y gimnasio (art/escuela_int.js)
 Object.assign(PAINTERS, FERIA_PAINTERS, MUSEO_PAINTERS, ARCO_PAINTERS, FAIRHAVEN_PAINTERS, COLINA_PAINTERS, ARCADE_PAINTERS, DINER_PAINTERS, FERR_PAINTERS, COLECTOR_PAINTERS, TV_PAINTERS, PAWN_PAINTERS, SPILLWAY_PAINTERS); // explanada de la Feria (art/feria.js)
 const SIZES = { socavon: [72, 48, 16, 30], fountain: [112, 112, 48, 82], statue: [64, 116, 32, 92], flagpole: [64, 116, 32, 92], notices: [64, 104, 32, 78], schoolbus: [80, 56, 6, 46], bleachers: [64, 80, 6, 62], floodlight: [64, 116, 32, 104], backstop: [64, 104, 32, 78], columna: [64, 120, 32, 100], canasta: [64, 120, 32, 100], escenario: [64, 104, 8, 84], caseta: [64, 104, 12, 84], maqueta: [64, 104, 8, 78], arcoFrente: [224, 200, 16, 186], carrusel: [64, 110, 8, 92], chocones: [64, 112, 8, 92], puestoViejo: [64, 104, 12, 84], posteCables: [64, 120, 32, 104], furgonetaTV: [72, 64, 8, 54], parabolica: [64, 80, 32, 66], pinball: [72, 90, 16, 74], airHockey: [72, 70, 16, 56], mostradorPremios: [64, 104, 16, 78], reservado: [88, 90, 16, 74], plancha: [72, 80, 16, 64], muroTeles: [88, 104, 16, 88], bancoTV: [88, 84, 16, 66], estanteRadios: [72, 96, 16, 80], estantePawn: [72, 100, 16, 84], mesaBillar: [72, 104, 16, 88] };
+Object.assign(SIZES, EMBALSE_SIZES); // sendero y orilla del embalse (art/embalse.js)
 const SIN_CONTORNO = new Set(['huellas', 'escalones']); // planos en el suelo: sin contorno oscuro
 export function paintProp(kind, params = {}) {
   const size = SIZES[kind] ? SIZES[kind] : kind === 'car' ? [60, 40, 6, 30] : kind === 'tree' ? [64, 116, 32, 92] : [64, 104, 32, 78];

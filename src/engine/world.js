@@ -95,7 +95,7 @@ export class World {
     const isCar = p.kind === 'car';
     const fw = isCar ? 3 : (p.fw || 1), fd = p.fd || 1; // huella: ancho (x) y fondo hacia atrás (y)
     // orden de dibujo: el borde delantero de la huella (en vista lateral solo cuenta la profundidad)
-    const obj = { p, a, views: [], emits: [], masks: [], key: p.y + 0.9 + p.x * 0.0001, rule: p.light || LIGHT_RULE[p.kind] || null, alpha: 1 };
+    const obj = { p, a, views: [], emits: [], masks: [], key: (p.key ?? p.y + 0.9) + p.x * 0.0001, /* p.key: orden fijo (planos que se pisan, como el embarcadero) */ rule: p.light || LIGHT_RULE[p.kind] || null, alpha: 1 };
     const mkView = (tex, etex, key, crop) => {
       const c = new PIXI.Container();
       const s = new PIXI.Sprite(crop ? new PIXI.Texture(tex.baseTexture, crop) : tex);

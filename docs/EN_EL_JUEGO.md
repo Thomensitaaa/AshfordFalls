@@ -336,6 +336,19 @@ La primera vez los propone el personaje (secundaria ◇); luego se pueden repeti
 - **Fin**: al esperar junto a la verja del sendero de Elm baja con todo hecho, o a las 00:00, aparece la tarjeta «Continuará — tramo 4: la caza». Muestra si se tiene la pértiga, si se venció la Estática y si se tienen los petardos.
 - **Gus**: la primera vez que hablas con él te da la bienvenida y luego ya puedes comprar (antes había que hablarle dos veces).
 
+## 2i. Día 2 · tramo 4, bloque 4a: el sendero de la ladera y la orilla del embalse
+- **Verja de Elm baja**: de día sigue cerrada. De noche (21:30–5:30), después del tramo 3 o en modo libre, la cadena tiene holgura y se pasa por debajo. *(provisional)*
+- **Sendero de la ladera** (`sendero`): baja entre abetos y pinos altos, con barandilla de troncos del lado del barranco.
+  - Seis farolas viejas del condado, de poste de madera y numeradas con chapas del 12 al 17. La 15 está rota y tiene el cable colgando. *(provisional)*
+  - Cartel «SENDERO DE LA LADERA · EMBALSE ½ MI» con perdigones; un abeto caído cortado con sierra. *(provisional)*
+  - **Apagones**: cada 8–15 s las farolas zumban, parpadean y se apagan todas a la vez durante 3–5 s. *(provisional)*
+  - **Rezagado del sendero**: solo de noche. Sigue las reglas del subsuelo: con luz se queda quieto, a oscuras avanza a saltos y la linterna lo congela. Si te atrapa, despiertas junto a la verja de Elm baja 45 minutos después. *(provisional)*
+- **Orilla del embalse** (`orilla`): el agua está baja y deja al aire el fondo de barro agrietado.
+  - En el barro: barcas de remos varadas (una boca abajo), tocones del bosque talado antes de inundar el valle, postes de una cerca y un buzón del pueblo viejo con la banderita levantada. *(provisional)*
+  - Cartel «RESERVOIR · NO SWIMMING» con la S rascada; la farola 18. *(provisional)*
+  - **Embarcadero** viejo de 14 casillas que se mete en el agua hacia el campanario; se puede caminar por él y le faltan tablones. *(provisional)*
+  - **Al fondo**: los montes de la otra orilla con la marca de hasta dónde llegaba el agua, tejados del pueblo viejo asomando, árboles muertos y el **campanario** de piedra con la campana y la cruz torcida (MAPA 10).
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

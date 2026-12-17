@@ -447,6 +447,10 @@ TALK.karen = async g => hablarKaren(g);
 import { QUESTS_D2D, ITEMS_D2D, DOCS_D2D, INTERACT_D2D, enTramo3, cogerPalo, cogerGuantes, montarPertiga, briggsNoche, entrarCuarto, tuboEnTienda } from './dia2d.js';
 import { STOCK } from './tiendas.js';
 Object.assign(QUESTS, QUESTS_D2D); Object.assign(ITEMS, ITEMS_D2D); Object.assign(DOCS, DOCS_D2D); Object.assign(INTERACT, INTERACT_D2D);
+// Sendero de la ladera y orilla del embalse (data/embalse.js): objetos y la verja de Elm baja
+import { INTERACT_EMB, verjaAbierta, cruzarVerja } from './embalse.js';
+Object.assign(INTERACT, INTERACT_EMB);
+{ const o = INTERACT.ebVerja; INTERACT.ebVerja = async (g, it) => (verjaAbierta(g) ? cruzarVerja(g) : o(g, it)); }
 STOCK.gus.items.push(tuboEnTienda);
 {
   const envolver = (id, fn, cuando) => { const o = INTERACT[id]; INTERACT[id] = async (g, it) => (enTramo3(g) && cuando(g) ? fn(g, it) : o(g, it)); };
