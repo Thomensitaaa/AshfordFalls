@@ -215,6 +215,34 @@ export const FAIRHAVEN_PAINTERS = {
     if (p.label === 'RINGS') for (let k = 0; k < 5; k++) { const [bx, by] = P(0.3 + k * 0.32, 0.5, 30); rect(x, bx, by, 1, 4, '#c8a040'); rect(x, bx - 1, by, 3, 1, '#c8a040'); }
   },
   // Cartel caído en el suelo
+  // Excavadora amarilla aparcada (Día 3: obras de derribo). Ocupa ~3 tiles: orugas, cabina y el brazo apoyado en el suelo
+  excavadora(o) {
+    const { x, P } = o; const Y = '#d8a820', YD = '#a87a10';
+    b3(x, P, 0.1, 0.3, 2.3, 0.9, 0, 7, '#3a3a40');
+    for (let a = 0.2; a < 2.3; a += 0.2) { const [tx, ty] = P(a, 0.9, 3); rect(x, tx, ty, 2, 2, '#5a5a60'); }
+    b3(x, P, 0.4, 0.35, 2.0, 0.85, 7, 20, Y);
+    b3(x, P, 0.5, 0.4, 1.2, 0.8, 20, 34, YD);
+    { const [wx, wy] = P(0.55, 0.8, 32); rect(x, wx, wy, 9, 9, '#8ab0c8'); rect(x, wx + 1, wy + 1, 3, 3, '#c8e0f0'); }
+    { const [sx, sy] = P(1.6, 0.85, 18); pixelText(x, 'CAT', sx - 6, sy, '#1a1a1a'); }
+    // brazo y cazo
+    const [a0x, a0y] = P(1.9, 0.6, 24), [a1x, a1y] = P(2.9, 0.6, 40), [a2x, a2y] = P(3.3, 0.6, 6);
+    poly(x, [[a0x, a0y], [a1x, a1y - 3], [a1x + 3, a1y], [a0x + 2, a0y + 4]], Y);
+    poly(x, [[a1x, a1y], [a2x, a2y], [a2x + 3, a2y + 1], [a1x + 3, a1y + 2]], YD);
+    poly(x, [[a2x - 4, a2y], [a2x + 5, a2y - 2], [a2x + 6, a2y + 6], [a2x - 3, a2y + 6]], '#5a5a60');
+  },
+  // Aviso de demolición en un poste (Día 3)
+  avisoDemol(o) {
+    const { x, P } = o; const [cx, cy] = P(0.5, 0.6, 0);
+    rect(x, cx - 1, cy - 30, 2, 30, '#8a6a4a');
+    rect(x, cx - 11, cy - 38, 22, 14, '#f4f0e4'); rect(x, cx - 11, cy - 38, 22, 3, '#c8283c'); rect(x, cx - 11, cy - 25, 22, 1, '#b8b0a0');
+    for (let k = 0; k < 3; k++) rect(x, cx - 8, cy - 33 + k * 3, 16 - k * 3, 1, '#3a3a3a');
+  },
+  // Cinta y conos delante de El Túnel (Día 3)
+  conos(o) {
+    const { x, P } = o;
+    for (const a of [0.1, 1.0, 1.9]) { const [cx, cy] = P(a, 0.6, 0); rect(x, cx - 2, cy - 7, 5, 7, '#e86a20'); rect(x, cx - 1, cy - 5, 3, 1, '#f4f0e4'); rect(x, cx - 3, cy - 1, 7, 1, '#3a3a3a'); }
+    const [ax, ay] = P(0.1, 0.6, 6), [bx] = P(1.9, 0.6, 6); for (let i = 0; i < bx - ax; i++) rect(x, ax + i, ay, 1, 1, (i >> 2) & 1 ? '#1a1a1a' : '#e8c820');
+  },
   cartelCaido(o, p) {
     const { x, P } = o; const [cx, cy] = P(0.1, 0.7, 0);
     poly(x, [[cx, cy - 3], [cx + 26, cy - 6], [cx + 28, cy - 1], [cx + 2, cy + 2]], '#f4efe0');

@@ -5,10 +5,15 @@
 // generador. En la avenida: la taquilla vieja, los coches de choque, el carrusel y puestos abandonados.
 // Abajo, la valla donde los padres de los 7 siguen pegando carteles.
 import { rng } from '../../util.js';
+import { fhObras } from '../dia3_estado.js';
 const props = [];
 const add = (kind, x, y, p = {}) => props.push({ kind, x, y, ...p });
 
 add('taquillaVieja', 5, 6, { id: 'taquillaVieja' });
+// Día 3: obras de derribo (excavadora aparcada, conos delante de El Túnel y el aviso del Condado)
+add('excavadora', 27, 6, { id: 'excavadora', visibleIf: fhObras });
+add('conos', 33, 4, { block: false, visibleIf: fhObras });
+add('avisoDemol', 37, 4, { id: 'fhAviso', visibleIf: fhObras });
 [[9, 6], [26, 6], [44, 6], [62, 6], [14, 14], [40, 14], [56, 14]].forEach(([x, y]) => add('farolaParque', x, y));
 add('chocones', 15, 9, { id: 'chocones' });
 add('carrusel', 45, 9, { id: 'carrusel' });
@@ -53,7 +58,7 @@ export const FAIRHAVEN = {
   props,
   bounds: { x0: 1, y0: 4, x1: 69, y1: 17 },
   sideExits: { left: { to: 'feria', tx: 58.2, ty: 10.3, dir: 'W' }, right: { to: 'colina', tx: 1.6, ty: 10, dir: 'E' } },
-  points: { fromFeria: [1.6, 10.3], start: [1.6, 10.3] },
+  points: { fromFeria: [1.6, 10.3], start: [1.6, 10.3], obr1: [29.0, 8.6], obr2: [31.5, 10.4], obr3: [40.0, 9.0], obr4: [22.5, 9.4] },
   patrol: [[3, 10.3], [12, 7], [22, 13.5], [30, 9.6], [40, 7], [50, 13.5], [60, 8], [64, 13], [40, 15], [20, 15.5], [3, 10.3]],
   lights: [],
   interact: [
@@ -62,6 +67,8 @@ export const FAIRHAVEN = {
     { id: 'fhNoria', x: 20.0, y: 4.3, r: 2.6, label: 'La noria', pri: 0.3 },
     { id: 'chocones', x: 16.5, y: 11.2, r: 1.6, label: 'Coches de choque' },
     { id: 'tunelDoor', x: 35.0, y: 4.3, r: 1.2, label: 'El Túnel' },
+    { id: 'fhAviso', x: 37.5, y: 4.9, r: 1.0, label: 'Aviso del Condado', when: fhObras },
+    { id: 'excavadora', x: 28.5, y: 7.4, r: 1.5, label: 'Excavadora', when: fhObras },
     { id: 'barca', x: 35.5, y: 8.6, r: 1.1, label: 'Barca' },
     { id: 'cauce', x: 35.0, y: 9.6, r: 1.0, label: 'Cauce seco', pri: 0.4 },
     { id: 'carrusel', x: 46.5, y: 11.0, r: 1.6, label: 'Carrusel' },

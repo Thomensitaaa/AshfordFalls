@@ -10,7 +10,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] ¿Quién apagó la tele de Karen en 1962? (¿su padre? ¿Whitaker?)
 - [ ] ¿Quiénes son Rezagados entre los vecinos de día? (Con el nuevo aspecto gigante, ¿siguen pareciendo vecinos normales de día?)
 - [ ] Tipos de Rezagado (¿uno por época: 1910, 1962, 1986?) y si se ven restos de su ropa
-- [ ] Nombre del hermano pequeño de Kevin
+- [x] Nombre del hermano pequeño de Kevin: **Marcus** (7) (ver EN_EL_JUEGO 2l)
+- [x] Fecha de la demolición de Fairhaven: **lunes 14 de abril** (adelantada; antes «junio»)
 - [ ] Nombres y textos definitivos de los 5 finales
 - [ ] Filtro opcional de gore en las opciones
 - [ ] ¿**Doc Pruitt** (farmacia) es pariente de Ruth Ann Pruitt?
@@ -56,7 +57,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 ### Historia
 - [x] Capítulo 1 · Día 2: rescate de Tommy Briggs (4 tramos y 4 finales)
 - [x] Capítulo 2 · Día 3 · tramo 1 (la mañana después)
-- [ ] Capítulo 2 · Día 3 · tramo 2 (la Feria del Cometa), tramo 3 (Ray y R.V.) y tramo 4 (Fairhaven de noche)
+- [x] Capítulo 2 · Día 3 · tramo 2 (la Feria del Cometa)
+- [ ] Capítulo 2 · Día 3 · tramo 3 (Ray y R.V.) y tramo 4 (Fairhaven de noche)
 - [ ] Capítulo 2 · Día 4 (domingo): comisaría con Mercer, Casa de Compuertas, El Túnel y muerte de Mercer
 - [x] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio (tanda 2, solo ambiente)
 - [ ] Barrido de textos que se cortan en los cuadros de diálogo

@@ -4,6 +4,8 @@
 // a lo lejos por el este, la noria parada del parque Fairhaven. En la explanada se monta la Feria del Cometa
 // (sábado 5 de abril): el jueves está a medio montar, con casetas sin terminar, el escenario y los telescopios.
 import { rng } from '../../util.js';
+import { feriaAbierta } from '../dia3_estado.js';
+const cerrada = g => !feriaAbierta(g);
 const props = [];
 const add = (kind, x, y, p = {}) => props.push({ kind, x, y, ...p });
 
@@ -20,12 +22,15 @@ add('cartelFeria', 6, 5, { id: 'cartelFeria', t1: 'SAB 5', t2: '6 PM' });
 add('guirnalda', 1, 7, { block: false }); add('guirnalda', 2, 7, { block: false }); add('guirnalda', 3, 7, { block: false, end: true });
 // fila de casetas (y 12, dos tiles de ancho): unas listas, otras a medio montar
 add('caseta', 9, 12, { id: 'casetaPeluches', label: 'PREMIOS', goods: 'peluches', c1: '#c8283c' });
-add('caseta', 12, 12, { done: false, c1: '#3a6ab0', id: 'casetaMedio' });
+add('caseta', 12, 12, { done: false, c1: '#3a6ab0', id: 'casetaMedio', visibleIf: cerrada });
+add('caseta', 12, 12, { label: 'TARTAS', goods: 'tartas', c1: '#3a6ab0', id: 'casetaTartas', visibleIf: feriaAbierta });
 add('caseta', 15, 12, { id: 'casetaAlgodon', label: 'ALGODON', goods: 'algodon', c1: '#e86aa8' });
-add('caseta', 18, 12, { done: false, c1: '#3a9a5a' });
+add('caseta', 18, 12, { done: false, c1: '#3a9a5a', visibleIf: cerrada });
+add('caseta', 18, 12, { label: 'ANILLAS', goods: 'anillas', c1: '#3a9a5a', id: 'casetaAnillas', visibleIf: feriaAbierta });
 add('caseta', 36, 12, { id: 'casetaCometas', label: 'COMETAS', goods: 'cometas', c1: '#2a3a7a' });
 add('caseta', 39, 12, { label: 'HOT DOGS', goods: 'hotdog', c1: '#d89a10', id: 'casetaHotdog' });
-add('caseta', 42, 12, { done: false, c1: '#7a3ad8' });
+add('caseta', 42, 12, { done: false, c1: '#7a3ad8', visibleIf: cerrada });
+add('caseta', 42, 12, { label: 'TOMBOLA', goods: 'tombola', c1: '#7a3ad8', id: 'casetaTombola', visibleIf: feriaAbierta });
 add('crates', 14, 14); add('crates', 20, 15); add('crates', 44, 14);
 // guirnaldas sobre el paseo central (x 27–31)
 [27, 28, 29, 30].forEach(x => add('guirnalda', x, 11, { block: false })); add('guirnalda', 31, 11, { block: false, end: true });
@@ -73,6 +78,9 @@ export const FERIA = {
   points: {
     museoDoor: [29.5, 4.35], fromStreet: [1.6, 5.4], start: [1.6, 5.4],
     edgeL1: [1.2, 5.4],
+    // Día 3 (data/dia3b.js): puestos, la entrada y el camino de Fairhaven
+    dotT: [13.0, 13.9], ferianteT: [19.0, 13.9], gusT: [43.0, 13.9], marcusPt: [16.4, 14.0], ednaB: [20.5, 9.66],
+    marshPt: [6.4, 9.3], okoroPt: [8.2, 9.0], obreroPt: [57.0, 8.9], ashbyPt: [50.5, 10.6], fG1: [24, 13], fG2: [33, 14.5], fG3: [46, 12.5], fG4: [27, 8], fG5: [11, 15.5], fG6: [52, 14],
     op1: [13.0, 14.0], op2: [19.0, 14.0], op3: [43.0, 14.0], op4: [50.5, 10.8], op5: [29.5, 12.5],
   },
   wander: [[8, 6], [14, 8], [22, 10.4], [29.5, 8], [36, 10.4], [45, 10], [29.5, 14.5], [12, 15.5], [50, 15]],
@@ -99,7 +107,10 @@ export const FERIA = {
     { id: 'taquilla', x: 4.5, y: 9.0, r: 1.0, label: 'Taquilla' },
     { id: 'cartelFeria', x: 6.5, y: 5.8, r: 0.9, label: 'Cartel de la Feria' },
     { id: 'casetaPeluches', x: 10.0, y: 13.1, r: 1.0, label: 'Caseta de premios' },
-    { id: 'casetaMedio', x: 13.0, y: 13.1, r: 1.0, label: 'Caseta a medio montar' },
+    { id: 'casetaMedio', x: 13.0, y: 13.1, r: 1.0, label: 'Caseta a medio montar', when: cerrada },
+    { id: 'casetaTartas', x: 13.0, y: 13.1, r: 1.0, label: 'Concurso de tartas', when: feriaAbierta },
+    { id: 'casetaAnillas', x: 19.0, y: 13.1, r: 1.0, label: 'Lanzar anillas', when: feriaAbierta },
+    { id: 'casetaTombola', x: 43.0, y: 13.1, r: 1.0, label: 'Tómbola', when: feriaAbierta },
     { id: 'casetaAlgodon', x: 16.0, y: 13.1, r: 1.0, label: 'Algodón de azúcar' },
     { id: 'casetaCometas', x: 37.0, y: 13.1, r: 1.0, label: 'Caseta de cometas' },
     { id: 'casetaHotdog', x: 40.0, y: 13.1, r: 1.0, label: 'Perritos calientes' },

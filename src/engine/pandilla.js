@@ -52,6 +52,11 @@ export function separar(g, id, scene, x, y, dir = 'S') {
   if (P.ctrl === id) cambiarA(g, P.ids.find(i => i !== id), true);
   P.solo = id; P.soloPos = { scene, x, y, dir }; P.grupoPos = null; montar(g);
 }
+// El que llevas se va solo (Día 3: Kevin se cuela en Fairhaven); el grupo se queda en pos. Con la rueda vuelves al grupo
+export function irSolo(g, pos) {
+  const P = g.st.pandilla; if (!P) return;
+  P.solo = P.ctrl; P.grupoPos = pos; P.soloPos = null; montar(g);
+}
 export function juntar(g) {
   const P = g.st.pandilla; if (!P || !P.solo) return;
   P.solo = null; P.soloPos = P.grupoPos = null; montar(g);

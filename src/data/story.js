@@ -471,3 +471,8 @@ STOCK.gus.items.push(tuboEnTienda);
 import { QUESTS_D3, DOCS_D3, GREET_D3, envolverDia3 } from './dia3.js';
 Object.assign(QUESTS, QUESTS_D3); Object.assign(DOCS, DOCS_D3); Object.assign(GREET, GREET_D3);
 envolverDia3(INTERACT, TALK); // va al final: sus envoltorios mandan el sábado
+
+// Día 3 · tramo 2 (data/dia3b.js): la Feria del Cometa, de 12:00 a 18:00
+import { QUESTS_D3B, DOCS_D3B, ITEMS_D3B, envolverDia3b } from './dia3b.js';
+Object.assign(QUESTS, QUESTS_D3B); Object.assign(DOCS, DOCS_D3B); Object.assign(ITEMS, ITEMS_D3B);
+envolverDia3b(INTERACT, TALK); // después de envolverDia3: manda en la Feria del sábado

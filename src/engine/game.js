@@ -9,6 +9,7 @@ import { updateAluc, limpiarAluc, reaccionPNJ } from './alucinaciones.js';
 import { farolasOverride } from '../data/cuadro.js';
 import { empezarDia2 } from '../data/dia2.js';
 import { updateDia3 } from '../data/dia3.js';
+import { updateTramo2D3 } from '../data/dia3b.js';
 import { recreo, finTramo1, FIN_TRAMO1, carlaExpediente } from '../data/dia2b.js';
 import { FIN_TRAMO2, finTramo2, enTramo2, llegarCasaTramo2 } from '../data/dia2c.js';
 import { updateTramo3, entrarCasaBriggs } from '../data/dia2d.js';
@@ -417,7 +418,7 @@ export class Game {
     this.clock.day = this.st.flags.dia3 ? 3 : 2; this.clock.t = 16 * 60; this.clock.cap = null; this.weather.wet = this.st.flags.dia3 ? 0.1 : 0.5;
     this.loadScene('street', 14.5, 5.2, 'S'); this.locked = false; this.ui.hud(true);
     await this.ui.fade(0, 800);
-    this.ui.toast(this.st.flags.c2Fin1 ? 'Modo libre: el pueblo sigue su vida. La Feria del Cometa (tramo 2) llegará en el próximo hito.' : this.st.flags.d2Fin4 ? 'Modo libre: el pueblo sigue su vida. El Día 3 llegará en el próximo hito.' : this.st.flags.d2Fin3 ? 'Modo libre: el pueblo sigue su vida. El tramo 4 (la caza) llegará en el próximo hito.' : this.st.flags.d2Fin2 ? 'Modo libre: el pueblo sigue su vida. El tramo 3 (la noche) llegará en el próximo hito.' : this.st.flags.d2Fin ? 'Modo libre: el pueblo sigue su vida. El tramo 2 llegará en el próximo hito.' : 'Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
+    this.ui.toast(this.st.flags.c2Fin2 ? 'Modo libre: el pueblo sigue su vida. La noche de la Feria (tramo 3) llegará en el próximo hito.' : this.st.flags.c2Fin1 ? 'Modo libre: el pueblo sigue su vida. La Feria del Cometa (tramo 2) llegará en el próximo hito.' : this.st.flags.d2Fin4 ? 'Modo libre: el pueblo sigue su vida. El Día 3 llegará en el próximo hito.' : this.st.flags.d2Fin3 ? 'Modo libre: el pueblo sigue su vida. El tramo 4 (la caza) llegará en el próximo hito.' : this.st.flags.d2Fin2 ? 'Modo libre: el pueblo sigue su vida. El tramo 3 (la noche) llegará en el próximo hito.' : this.st.flags.d2Fin ? 'Modo libre: el pueblo sigue su vida. El tramo 2 llegará en el próximo hito.' : 'Modo libre: el pueblo sigue su vida. El Día 2 llegará en el próximo hito.', 'quest');
   }
 
   // ------------------------------------------------------------ bucle
@@ -477,6 +478,7 @@ export class Game {
     updateSendero(this, dt); // apagones de las farolas del sendero de la ladera
     updateTramo4(this, dt); // tramo 4: Tommy sonámbulo y los finales de las 3:33
     updateDia3(this, dt); // Día 3 · tramo 1: Mercer en casa, la cabina y la pandilla en la Feria
+    updateTramo2D3(this, dt); // Día 3 · tramo 2: la Feria del Cometa (12:00–18:00)
     updateAluc(this, dt);
     updateEstatica(this, dt);
     env.terror = Math.max(this.st.terror, (this.st.miedo || 0) * 0.6); // el miedo también da grano y viñeta
@@ -588,7 +590,7 @@ export class Game {
     for (const id of Object.keys(STORY.QUESTS)) if (this.qs[id] === 'active') items.push({ text: this.questText(id) });
     for (const [id, step] of Object.entries(this.sides)) if (step !== 'done') items.push({ text: '◇ ' + STORY.SIDE[id].steps[step] });
     const title = this.st.free ? 'Modo libre' : this.clock.day === 3 ? 'Día 3 · La Feria del Cometa' : this.clock.day === 2 ? 'Día 2 · Tommy no despierta' : this.st.flags.event333 ? 'La hora del sueño' : 'Primer turno';
-    if (!items.length && this.st.free) items.push({ text: this.st.flags.d2Fin4 ? 'Explora Ashford Falls. El Día 3 llegará pronto.' : this.st.flags.d2Fin3 ? 'Explora Ashford Falls. El rescate de Tommy llegará pronto.' : this.st.flags.d2Fin2 ? 'Explora Ashford Falls. La noche del Día 2 llegará pronto.' : this.st.flags.d2Fin ? 'Explora Ashford Falls. El tramo 2 del Día 2 llegará pronto.' : 'Explora Ashford Falls. El Día 2 llegará pronto.' });
+    if (!items.length && this.st.free) items.push({ text: this.st.flags.c2Fin2 ? 'Explora Ashford Falls. La noche de la Feria llegará pronto.' : this.st.flags.c2Fin1 ? 'Explora Ashford Falls. La Feria del Cometa llegará pronto.' : this.st.flags.d2Fin4 ? 'Explora Ashford Falls. El Día 3 llegará pronto.' : this.st.flags.d2Fin3 ? 'Explora Ashford Falls. El rescate de Tommy llegará pronto.' : this.st.flags.d2Fin2 ? 'Explora Ashford Falls. La noche del Día 2 llegará pronto.' : this.st.flags.d2Fin ? 'Explora Ashford Falls. El tramo 2 del Día 2 llegará pronto.' : 'Explora Ashford Falls. El Día 2 llegará pronto.' });
     this.ui.setQuest(title, items);
   }
   // ------------------------------------------------------------ vida en la calle

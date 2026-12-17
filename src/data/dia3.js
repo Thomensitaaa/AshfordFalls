@@ -9,6 +9,7 @@
 import { pick } from '../util.js';
 import { formarPandilla, deshacerPandilla, colocarPandilla } from '../engine/pandilla.js';
 import { finalD2, tommyMuerto, tommyDesaparecido, tommyEnCasa } from './dia3_estado.js';
+import { empezarTramo2D3 } from './dia3b.js';
 
 const J = (g, t) => g.say('jason', t);
 const S = (id, g, t) => g.say(id, t);
@@ -192,8 +193,8 @@ async function finTramo1D3(g) {
     perdida: 'En Elm baja, las cortinas de los Briggs siguen echadas. En la explanada, la banda ensaya el himno del cometa. Detrás de los árboles, la noria de Fairhaven no se mueve.',
     perdido: 'En el embalse, los buzos no encuentran nada. En la explanada, la banda ensaya el himno del cometa. Detrás de los árboles, la noria de Fairhaven no se mueve.',
   }[f === 'perdidoInfo' ? 'perdido' : f];
-  await g.ui.card(`<h2>Día 3 · fin del tramo 1</h2><p>${TXT}</p><p class="small">Mercer: ${F.c2Verdad ? 'le contaste la verdad' : 'le mentiste'} · Documentos: ${g.inv.docs.length}</p><p>Continuará — la Feria del Cometa.</p>`, 600);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
+  await g.ui.card(`<h2>Día 3 · fin del tramo 1</h2><p>${TXT}</p><p class="small">Mercer: ${F.c2Verdad ? 'le contaste la verdad' : 'le mentiste'} · Documentos: ${g.inv.docs.length}</p><p>Siguiente: la Feria del Cometa (12:00–18:00).</p>`, 600);
+  g.ui.openMenu([{ label: 'Seguir con el tramo 2 (la Feria)', fn: () => empezarTramo2D3(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
 }
 
 // ---------------------------------------------------------------- cada fotograma

@@ -395,6 +395,21 @@ Código: `src/data/dia3.js` (estado compartido en `src/data/dia3_estado.js`). La
 - **Fin del tramo**: en la explanada de la Feria, a partir de las 11:30 (o esperando allí), aparecen Kevin, Danny y Carla. Cada uno dice una frase según el final. Si hubo llamada, Carla: «La noria de Fairhaven… lleva parada desde 1979». Carla: **«En mi casa nadie viene a la Feria. Desde 1979»** *(provisional)*. Tarjeta «Día 3 · fin del tramo 1» y menú (modo libre / título).
 - Frases del sábado según el final para **Ray** (si Tommy desapareció: «Cuando yo tenía quince años desaparecieron unos críos. También hicieron la Feria aquel año»), **Dot**, **Dempsey** y **Abernathy** (los carteles de 1979 siguen en la valla de Fairhaven).
 
+## 2l. Capítulo 2 · Día 3, tramo 2 (12:00–18:00): la Feria del Cometa
+
+Todo *(provisional)*. Código: `src/data/dia3b.js` (lógica), `zonas/feria.js` y `zonas/fairhaven.js` (casetas y obras), `npcs_feria.js` (gente nueva).
+
+- **Arranque**: desde el menú del fin del tramo 1, «Seguir con el tramo 2». La Feria abre a las 12:00: las tres casetas a medio montar ya están terminadas (**TARTAS**, **ANILLAS**, **TÓMBOLA**), hay vecinos paseando y la pandilla va junta (rueda de personajes). El reloj se para a las 18:00.
+- **Marcus** (7), el hermano pequeño de Kevin: su madre se lo ha dejado «un rato». Se pega a la caseta del algodón; si Jason le compra uno ($0.25): «¡Eres mi segundo hermano favorito!». Solo ambiente: nadie lo señala todavía.
+- **Las octavillas**: en la entrada, la **señora Marsh** (abuela de Carla, madre de Lisa) y el **señor Okoro** (padre de Daniel) reparten octavillas que nadie coge (doc `octavilla79`: los 7 nombres y «Vistos por última vez en El Túnel del parque Fairhaven, 14 de agosto de 1979»). Okoro: «Cada año reparto doscientas… Las diez que se llevan son de niños». Se van a las 17:45: no se quedan al discurso.
+  - Si llevas a **Carla**: escena con su abuela («Lisa tenía once años. Se fue de excursión un día de agosto…»; «a las seis, cuando hable ese hombre, no aplaudas»). Carla: nunca había hablado de Lisa delante de ella.
+- **Los broches**: **Dot** (tartas), **Gus** (tómbola), la **señora Holloway** (en un banco) y la **voluntaria** llevan el mismo cometa dorado. Jason se fija al hablar con cada uno (misión 0/4). Con los cuatro, si viste la foto de 1962 del diner, Carla: «Es un club. Uno que lleva por lo menos veinticuatro años reuniéndose»; si no, «Eso no es un adorno, es un uniforme» (doc `broches`). La voluntaria: «Nos lo da el doctor Ashby a los del Comité… dice que lo llevaba mi abuela en el 62».
+- **Fairhaven de día**: un **obrero** con casco vigila el camino («¡Fuera, chavales!»). Solo **Kevin** se cuela (se separa del grupo; con la rueda vuelves al grupo). Dentro: dos obreros que te echan si te ven de cerca, una **excavadora** amarilla junto a la noria, conos y cadenas nuevas en El Túnel y el **aviso del Condado: «DEMOLICIÓN: LUNES 14 DE ABRIL»** (tapa otro que decía «junio»; doc `avisoDemol`). Kevin vuelve y lo cuenta; Danny: tres días después del máximo del cometa (el 11).
+- **Las anillas**: minijuego de 30 s y 10 anillas sobre 7 botellas ($0.25). 1 dentro: pilas; 3: peluche de cometa; 5: eliges entre el peluche y **la linterna roja de Gus** (una sola vez).
+- **Concurso de tartas de Dot**: pruebas las tres (manzana, ruibarbo de la señora Abernathy, nueces de la señora Kowalski) y votas. Si votas la de Dot (la nº 1), te da un trozo de tarta (baja el miedo).
+- **La tómbola de Gus**: boletos de $0.25, premios de broma.
+- **18:00, el discurso**: todos al escenario (o esperando junto a él). El Dr. Ashby, amable: setenta y seis años, «aquí nos acordamos de lo que debemos», telescopios y «algodón gratis para los niños, ¡que no falte ni uno!». Luego, bajito, mirando a Jason: **«Cada vez que vuelve el cometa, el pueblo devuelve lo que le prestó.»** Nadie más lo oye. Carla no aplaude. Tarjeta de fin del tramo con el resumen (octavilla, broches, Fairhaven, tartas).
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
@@ -418,6 +433,11 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | **Señora Pratt** | Correos (calle) | Vecina de la cola de correos. |
 | **Señora Delgado** | Correos | 32 años en correos; «cartas que llegan antes de escribirse». |
 | **Lou** | Galaxy Arcade | Encargado del arcade. |
+| **Marcus** | Feria (Día 3) | Hermano pequeño de Kevin, 7 años. |
+| **Señora Marsh** | Feria (Día 3) | Abuela de Carla y madre de Lisa Marsh. Reparte octavillas de los 7 cada año. |
+| **Señor Okoro** | Feria (Día 3) | Padre de Daniel Okoro. Reparte octavillas en la entrada. |
+| **Obreros y capataz** | Feria y Fairhaven (Día 3) | Vigilan el camino y preparan la demolición. |
+| **Feriante** | Feria (Día 3) | Lleva la caseta de las anillas. |
 | **Earl** | Dot's Diner | Cocinero; «veinte años en esta plancha». |
 | **Vern** | Dot's Diner | Camionero de la madera (Medford–Portland). Vio la luz roja de la antena. |
 | **Bud** | Calle Mayor centro | Vecino. |
