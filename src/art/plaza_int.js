@@ -52,6 +52,16 @@ const BIB = {
       rect(f, 2, h - 4, w - 4, 3, '#f4f0e4'); rect(f, 3, h - 3, w - 6, 1, '#8a2a2a');
     });
   },
+  // Latas de película en el suelo (secundaria «El rollo perdido», callejón): dos latas planas apiladas, la de arriba
+  // con la tapa movida y una cinta roja con el número del rollo
+  lataRollo(o, p) {
+    const { x, P } = o, a = p.a ?? 0.2, M = '#8a9098';
+    box(x, P, a, 0.35, a + 0.62, 0.85, 0, 3, shade(M, 0.15), M, shade(M, -0.3));
+    box(x, P, a + 0.06, 0.3, a + 0.66, 0.8, 3, 6, shade(M, 0.25), shade(M, 0.05), shade(M, -0.25));
+    top(o, a + 0.1, a + 0.7, 0.26, 0.74, 6.5, shade(M, 0.35));
+    face(o, a + 0.06, a + 0.66, 0.8, 3, 6, (f, fe, w, h) => { rect(f, 3, 1, 5, 1, '#c8283c'); rect(f, w - 4, 1, 1, 1, '#f4ecd4'); });
+    face(o, a, a + 0.62, 0.85, 0, 3, (f, fe, w, h) => { rect(f, 0, h - 1, w, 1, shade(M, -0.45)); });
+  },
   // Mostrador de recepción de roble: v = end | lamp | radio | stamp | plain
   bibMostrador(o, p) {
     const { x, ex, P } = o;

@@ -405,7 +405,10 @@ import { SIDE_TRAB, DOCS_TRAB, HOOKS_TRAB } from './trabajos.js'; // trabajillos
 import { SIDE_BILLAR, HOOKS_BILLAR } from './billar.js'; // billar con Clem (The Spillway)
 Object.assign(SIDE, SIDE_SEC, SIDE_TRAB, SIDE_BILLAR); Object.assign(ITEMS, ITEMS_SEC); Object.assign(DOCS, DOCS_SEC, DOCS_TRAB); Object.assign(INTERACT, INTERACT_SEC);
 // primero los trabajillos y por fuera los encargos: si Ace espera su válvula, Gus atiende eso antes de ofrecer el inventario
-for (const H of [HOOKS_TRAB, HOOKS_BILLAR, HOOKS]) for (const [id, hook] of Object.entries(H)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }
+// tanda 2 (data/secundarias2.js): el rollo de Walt, la placa del museo, el sello del Registro y el banderín de 1971
+import { SIDE_SEC2, ITEMS_SEC2, DOCS_SEC2, INTERACT_SEC2, HOOKS_SEC2, envolverSec2 } from './secundarias2.js';
+Object.assign(SIDE, SIDE_SEC2); Object.assign(ITEMS, ITEMS_SEC2); Object.assign(DOCS, DOCS_SEC2); Object.assign(INTERACT, INTERACT_SEC2); envolverSec2(INTERACT);
+for (const H of [HOOKS_TRAB, HOOKS_BILLAR, HOOKS, HOOKS_SEC2]) for (const [id, hook] of Object.entries(H)) { const orig = TALK[id]; TALK[id] = async (g, n) => { if (await hook(g, n)) return; if (orig) return orig(g, n); }; }
 
 // Día 2 · mañana (data/dia2.js): misiones, nota de mamá, la señora Briggs y las huellas de Elm baja
 import { QUESTS_D2, DOCS_D2, GREET_D2, TALK_D2, INTERACT_D2, neveraDia2 } from './dia2.js';

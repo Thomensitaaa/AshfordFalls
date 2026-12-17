@@ -259,6 +259,17 @@ Se ven en el panel de misiones con «◇», debajo de la principal. Se pueden ha
 | **Libros sin devolver** (`sq_libros`) | Biblioteca (la bibliotecaria: «los Dalton me deben libros desde 1934») | Encontrar 3 libros con el sello de la biblioteca: en el reservado del **Dot's Diner** («Pesca con mosca en el noroeste»), en la silla del **pasillo de la escuela** («El cometa Halley para jóvenes astrónomos», con 1910 subrayado) y en el banco naranja del **Rialto** («Cuentos para dormir», sin la última página) | Documento **Courier del 20 de mayo de 1911** (microficha): un año sin los trece niños; «aquella primavera todos los niños soñaban lo mismo». Es el número más antiguo de la hemeroteca |
 | **El encargo de Mort** (`sq_mort`) | Pawn & Loan (hablar con Mort por segunda vez) | Comprar el **Cosmic Cop nº 12** en Kapow (0,75 $) y llevárselo | 1,50 $. El cliente de Mort, sin nombre, dice que **el nº 13 existió**: se imprimió y se retiró en una semana *(provisional)* |
 
+### Tanda 2: recados de ambiente
+
+Mismo sistema, cualquier día. **No destapan nada del misterio**: solo dan ambiente y algo de dinero. Código: `src/data/secundarias2.js`. Los personajes también los atienden desde su objeto (taquilla del museo, timbre de la comisaría, ventanilla del Registro).
+
+| Misión | Dónde empieza | Qué hay que hacer | Recompensa |
+|---|---|---|---|
+| **El rollo perdido** (`sq_rollo`) | Rialto (Walt, segunda charla) | El repartidor de la distribuidora deja las latas en la **puerta de artistas del callejón** y no llama. Coger las dos latas heladas («NOCHE ROJA · 3/4») junto al contenedor del Rialto | 1 $ y el documento **fotograma de NOCHE ROJA**: la escena del muelle; en la lata, «Este cuadro se repite. Cortado 4 veces. — W.F.» *(provisional)* |
+| **La pieza que falta** (`sq_placa`) | Museo (la guía, de 10 a 18 h) | La placa de la Feria de 1910 «para los niños buenos» salió de la vitrina «para limpiarla» el invierno pasado; está en la vitrina de medallas de **Pawn & Loan**. Mort la vende por **2 $** («me la trajo una señora en enero») | 3 $. En 1910 se repartieron **cuarenta**, a los niños que se portaron bien en el desfile; el cometa era de latón pegado con cola y casi todas lo perdieron. Al museo le quedan dos *(provisional)* |
+| **El sello que falta** (`sq_sello`) | Comisaría (el ayudante, que está «solo de guardia») | Llevar el **permiso de los fuegos artificiales de la Feria** (sábado, explanada) a la secretaria del Registro (juzgado, de 9 a 17 h) y devolverlo sellado | 1 $ «del bote del café» y el documento **registro de llamadas de marzo**: gato en el tejado de la iglesia metodista, petardos, el gnomo de jardín… y «luces en el embalse» |
+| **El banderín de 1971** (`sq_banderin`) | Escuela (el entrenador Boyle, de 15 a 18:30) | Copiar los nombres del equipo de 1971 del **anuario** de la biblioteca (Historia local) para la cena de antiguos alumnos | 1,50 $. Documento **anuario de 1971**: las Nutrias, **campeones de distrito** (14-2) con **B. Boyle de capitán y base** *(provisional)*. Esto solo explica el banderín: **qué pasó en el pueblo en 1971 sigue por decidir** |
+
 ### Trabajillos con minijuego
 
 La primera vez los propone el personaje (secundaria ◇); luego se pueden repetir **una vez al día**: con la Sra. Delgado, hablando con ella; con Gus y Dot, como opción de su menú de tienda. Durante el minijuego el reloj se para y, al acabar, el trabajo cuenta **20 minutos**. Esc lo deja a medias sin cobrar. Código: `src/data/trabajos.js` (juegos) y `src/engine/minijuegos.js` (pantalla de minijuego).

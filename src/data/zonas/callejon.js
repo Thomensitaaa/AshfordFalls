@@ -3,6 +3,7 @@
 // (Calle Mayor oeste) y el de detrás del cine (Calle Mayor centro). Al norte: almacén de Pioneer Foods,
 // la imprenta del Courier, un edificio tapiado, la puerta de artistas del Rialto y unos garajes de alquiler.
 // La rejilla del colector humea (por ahí se llega, más adelante, al socavón).
+import { rolloVisible } from '../secundarias2.js';
 const props = [];
 const add = (kind, x, y, p = {}) => props.push({ kind, x, y, ...p });
 
@@ -15,6 +16,8 @@ add('crates', 11, 5, { label: 'EGGS' }); add('crates', 33, 5, { n: 2 }); add('cr
 add('trashbags', 6, 5, { block: false, deco: true }); add('trashbags', 26, 5, { block: false, deco: true }); add('trashbags', 41, 5, { block: false, deco: true }); add('trashbags', 52, 5, { block: false, deco: true });
 add('bin', 15, 5, { color: '#6a7078', trash: true }); add('bin', 44, 5, { color: '#8a9098' });
 // rejilla del colector (vapor animado)
+// latas del rollo 3 de NOCHE ROJA junto a la puerta de artistas (secundaria «El rollo perdido»)
+add('lataRollo', 51, 6, { block: false, deco: true, visibleIf: rolloVisible });
 add('grate', 36, 8, { id: 'grate', frames: 6, fps: 5, block: false, deco: true });
 // postes con bombilla
 const LAMPS = [9, 29, 46, 62];
@@ -90,6 +93,7 @@ export const CALLEJON = {
     { id: 'tag333', x: 38.5, y: 10.4, r: 1.0, label: 'Pintada' },
     { id: 'tagMK', x: 14.5, y: 10.4, r: 1.0, label: 'Pintada' },
     { id: 'rialtoDoor', x: 48.5, y: 4.3, r: 0.8, label: 'Puerta de artistas del Rialto' },
+    { id: 'lataRollo', x: 51.5, y: 6.6, r: 1.0, label: 'Latas de película', pri: -0.4, when: rolloVisible },
     { id: 'dumpster3', x: 50, y: 6.2, r: 1.2, label: 'Contenedor del Rialto' },
     { id: 'garaje', x: 66.4, y: 4.3, r: 1.2, label: 'Garaje entreabierto' },
   ],

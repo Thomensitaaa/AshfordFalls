@@ -56,7 +56,7 @@ Estos nombres los propuso Claude y se pueden cambiar:
 ### Historia
 - [x] Capítulo 1 · Día 2: rescate de Tommy Briggs (4 tramos y 4 finales)
 - [ ] Capítulo 1 · Día 3
-- [ ] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio
+- [x] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio (tanda 2, solo ambiente)
 - [ ] Barrido de textos que se cortan en los cuadros de diálogo
 - [ ] Textos de objetos en la voz de cada personaje (ahora los comenta Jason si va en el grupo; si no está, el que llevas dice una frase neutra)
 - [ ] Ajustar diálogos del Día 1 al canon (por ejemplo, pistas de que Dot, Gus y Holloway son Vigilantes)
