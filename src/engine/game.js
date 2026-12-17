@@ -12,7 +12,7 @@ import { recreo, finTramo1, FIN_TRAMO1, carlaExpediente } from '../data/dia2b.js
 import { FIN_TRAMO2, finTramo2, enTramo2, llegarCasaTramo2 } from '../data/dia2c.js';
 import { updateTramo3, entrarCasaBriggs } from '../data/dia2d.js';
 import { updateEstatica, estaticaAturde } from './estatica.js';
-import { colocarPandilla, updatePandilla, inputRueda, deshacerPandilla, NOMBRE as NOMBRE_PANDILLA } from './pandilla.js';
+import { colocarPandilla, updatePandilla, inputRueda, deshacerPandilla, NOMBRE as NOMBRE_PANDILLA, SIN_JASON, jasonCerca } from './pandilla.js';
 import { World } from './world.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
@@ -185,6 +185,8 @@ export class Game {
   sideStep(id) { return this.sides[id]; }
   npc(id) { return this.npcs.find(n => n.id === id); }
   async say(who, text, opt = {}) {
+    // textos en la voz de Jason con Jason lejos (p. ej. Danny solo en la colina): habla el que llevas, con una frase suya
+    if (who === 'jason' && !opt.choices && !jasonCerca(this) && SIN_JASON[this.player.id]) { who = this.player.id; text = pick(SIN_JASON[who]); }
     let name = who, portrait = null;
     if (who === 'jason') { name = 'Jason'; portrait = this.portraits.jason; }
     else if (who && this.npc(who)) { name = this.npc(who).def.name; portrait = this.portraits[who]; }

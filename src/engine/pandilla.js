@@ -8,6 +8,13 @@ import { dist, clamp } from '../util.js';
 
 export const MIEMBROS = ['jason', 'kevin', 'danny', 'carla'];
 export const NOMBRE = { jason: 'Jason', kevin: 'Kevin', danny: 'Danny', carla: 'Carla' };
+// Cuando un texto de objeto es de Jason (en su voz) pero Jason no está contigo, el que llevas dice una de estas
+export const SIN_JASON = {
+  kevin: ['Bah. Esto se lo dejo a Jason, que se fija en todo.', 'Nada. Bueno, nada que se pueda patear.', 'Si Jason estuviera aquí, ya le habría sacado una historia a esto.'],
+  danny: ['Nada medible aquí. Sigo.', 'Lo apunto mentalmente. Luego se lo cuento a Jason.', 'Interesante. No. No mucho.'],
+  carla: ['Jason sabría qué es esto. Yo solo veo… esto.', 'Lo miro bien. Nada raro. Por ahora.', 'Me lo guardo para contárselo a Jason.'],
+};
+export const jasonCerca = g => (g.player.id || 'jason') === 'jason' || (g.seguidores || []).some(c => c.id === 'jason');
 const POS = { jason: [0, -1], kevin: [1, 0], danny: [0, 1], carla: [-1, 0] };   // sitio de cada retrato en la rueda
 const HOLD = 0.22, PASO = 0.12, HUECO = 1.0;                                    // seg. para abrir · rastro · distancia entre seguidores
 

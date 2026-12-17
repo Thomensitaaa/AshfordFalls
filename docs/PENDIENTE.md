@@ -19,6 +19,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] ¿De quién es la **cajita de música de 1962** de la casa de empeños?
 - [ ] ¿El Galaxy Arcade se queda en la Calle Mayor centro (como en el juego) o va junto al Arco (como en MAPA)?
 - [ ] Revisar todo lo marcado *(provisional)* en [`EN_EL_JUEGO.md`](EN_EL_JUEGO.md)
+- [ ] La **carta de Dalton**, la **campana** (¿qué es exactamente y por qué llama?), el **cliente de Mort** y el **nº 13**
+- [ ] Día 3: ¿cómo empieza según el final del Día 2 (salvado · con pérdida · perdido · perdido con información)? El final queda guardado en la flag `d2Final`
 
 ## Desarrollo
 ### Arte (prioridad 1)
@@ -33,9 +35,10 @@ Estos nombres los propuso Claude y se pueden cambiar:
 
 ### Sistemas
 - [ ] Guardado **solo al terminar el día** (ahora hay autoguardado en `game.js`)
-- [ ] Medidor de miedo visible en el HUD + efectos (viñeta VHS, alucinaciones, controles, diálogos)
+- [x] Medidor de miedo visible en el HUD + efectos (viñeta VHS, alucinaciones)
 - [ ] Completar el soporte de mando (ya hay soporte básico en `src/engine/input.js`)
-- [ ] **Cambio de personaje**: rueda + cámara aérea, rutinas de los 4 jugables (ver `JUGABLES.md`)
+- [x] **Cambio de personaje**: rueda (Q / LB) y miembros separados en otra escena (Danny en el tramo 4)
+- [ ] Cámara aérea al cambiar y rutinas de los 4 jugables (ver `JUGABLES.md`)
 - [ ] **Inventario nuevo**: mochila en cuadrícula por personaje, expediente compartido, 2 ranuras rápidas, combinar objetos (ampliar `ui.renderInv` y `g.inv`). *Dinero y tienda: versión sencilla hecha (data/tiendas.js); falta usar los objetos.*
 - [ ] Nuevas zonas: garaje de Danny, biblioteca municipal
 - [ ] Salas seguras con baúl, recursos escasos, puzles y llaves, defensa de emergencia
@@ -51,14 +54,18 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Cambiar en el Día 1 la nota del Rezagado y la frase del teléfono a la nueva regla de los cortes de luz
 
 ### Historia
-- [ ] Capítulo 1 · Día 2: rescate de Tommy Briggs
+- [x] Capítulo 1 · Día 2: rescate de Tommy Briggs (4 tramos y 4 finales)
+- [ ] Capítulo 1 · Día 3
+- [ ] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio
+- [ ] Barrido de textos que se cortan en los cuadros de diálogo
+- [ ] Textos de objetos en la voz de cada personaje (ahora los comenta Jason si va en el grupo; si no está, el que llevas dice una frase neutra)
 - [ ] Ajustar diálogos del Día 1 al canon (por ejemplo, pistas de que Dot, Gus y Holloway son Vigilantes)
 
 ### Publicación
 - [ ] GitHub Pages. Ojo: en repos **privados** Pages necesita un plan de pago de GitHub (Pro o superior)
 
 ## Siguiente sesión (orden acordado, ronda 26)
-1. **Mapa de lado** con los sprites del modelo 2 y sus animaciones (`docs/arte/modelo2/animaciones/`).
-2. **Arreglos**: pausa real de criaturas; clima y reloj al menú de desarrollador; guardado por días y puntos seguros; mochilas individuales; Rezagado con la regla nueva (oscuridad + no mirarlo).
-3. **Electricidad, radio y Estática** (con el expediente).
-4. **Día 2 completo**: horario, misiones con varias soluciones, rescate en grupo y 4 finales. COMET RUN jugable.
+1. ✅ **Mapa de lado** con los sprites del modelo 2 y sus animaciones.
+2. Arreglos: ✅ Rezagado con la regla nueva (oscuridad + no mirarlo); ✅ clima y reloj en el menú de desarrollador; ⬜ pausa real de criaturas; ⬜ guardado por días y puntos seguros; ⬜ mochilas individuales.
+3. ✅ **Electricidad, radio y Estática** (cuadro eléctrico, la Estática en el cuarto de Tommy).
+4. ✅ **Día 2 completo** (horario por tramos, rescate en grupo y 4 finales). ⬜ COMET RUN jugable.

@@ -10,14 +10,16 @@ export const ambCasa = (dia, noche) => (dayF, on) => {
   const a = noche.map((v, i) => v + (dia[i] - v) * t);
   return on ? a : a.map(v => v * 0.45);
 };
-// Primera vez que se entra en una estancia: una frase de Jason (sin bloquear el control)
+// Primera vez que se entra en una estancia: una frase de Jason, sobre Jason aunque lleves a otro (sin bloquear el control)
 export function primeraVez(id, frase) {
   return g => {
     const k = 'casaVista_' + id;
     if (g.st.flags[k] || g.mode !== 'play' || g.locked || g.ui.dlgOpen || g.busyInteract) return;
+    const jason = (g.player.id || 'jason') === 'jason' ? g.player : (g.seguidores || []).find(c => c.id === 'jason');
+    if (!jason) return;                                                   // la dice Jason (es su casa): si no está, otra vez será
     g.st.flags[k] = true;
     const t = typeof frase === 'function' ? frase(g) : frase;
-    if (t) g.ui.bubble(g.player, t, 3.6);
+    if (t) g.ui.bubble(jason, t, 3.6);
   };
 }
 

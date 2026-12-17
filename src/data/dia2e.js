@@ -93,8 +93,8 @@ USOS.petardos = g => {
 
 // ---------------------------------------------------------------- cada fotograma
 export function updateTramo4(g, dt) {
-  if (!enTramo4(g)) { if (g.clock.speed !== 1 && g.st.flags.d2T4) g.clock.speed = 1; return; }
-  g.clock.speed = 0.5;
+  if (!enTramo4(g)) { g._vel4 = false; return; }
+  if (!g._vel4) { g._vel4 = true; g.clock.speed = 0.5; }   // a mitad de velocidad al empezar (o al cargar); luego manda el menú
   updateSonambulo(g, dt);
   if (g.locked || g.mode !== 'play' || g._fin4) return;
   const s = g.st.son, F = g.st.flags;
@@ -155,7 +155,7 @@ export async function finTramo4(g, final) {
   await g.ui.card(T, 5200);
   const TIT = { salvado: 'Tommy está a salvo', perdida: 'Tommy no ha vuelto a casa', perdido: 'Tommy ha desaparecido', perdidoInfo: 'Tommy ha desaparecido' }[final];
   const POST = { salvado: 'Mañana, la señora Briggs no sabrá nunca por qué su hijo amaneció con barro hasta las rodillas.', perdida: 'Al amanecer, el sheriff encuentra a Tommy en la orilla. Para el pueblo, ha sido el frío. La casa de los Briggs se queda a oscuras.', perdido: 'Al amanecer, en la orilla, solo hay unas huellas pequeñas que se meten en el agua. Ninguna vuelve.', perdidoInfo: 'Al amanecer, en la orilla, solo hay unas huellas pequeñas que se meten en el agua. Jason sabe algo que nadie más sabe.' }[final];
-  F.d2Fin4 = true; g.clock.speed = 1; g.clock.cap = null;
+  F.d2Fin4 = true; g.clock.speed = 1; g.clock.cap = null; g._vel4 = false;
   for (const q of ['d4_tommy', 'd4_danny', 'd4_ruido']) if (g.q.active(q)) g.q.done(q);
   juntar(g);
   await g.ui.card(`<h2>Fin del Día 2</h2><p><b>${TIT}.</b></p><p>${POST}</p><p class="small">Documentos: ${g.inv.docs.length}</p><p>Continuará — Día 3.</p>`, 600);
