@@ -253,6 +253,7 @@ export const VIDEO = {
     { id: 'vcr', x: 12.5, y: 0.6, r: 1.0, label: 'Vídeo de la trastienda' },
     { id: 'sofa', x: 12.5, y: 3.2, r: 1.35, label: 'Sofá' },
     { id: 'boxSticker', x: 13.5, y: 1.5, r: 0.9, label: 'Cajas de cintas' },
+    { id: 'rejillaVideo', x: 13.85, y: 2.5, r: 0.75, pri: 1, label: 'Rejilla de ventilación', when: g => !!g.st.flags.c2Encierro && !g.st.flags.c2Fin3 },
   ],
   music: { day: 'video', night: 'video' },
 };

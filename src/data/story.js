@@ -476,3 +476,6 @@ envolverDia3(INTERACT, TALK); // va al final: sus envoltorios mandan el sábado
 import { QUESTS_D3B, DOCS_D3B, ITEMS_D3B, envolverDia3b } from './dia3b.js';
 Object.assign(QUESTS, QUESTS_D3B); Object.assign(DOCS, DOCS_D3B); Object.assign(ITEMS, ITEMS_D3B);
 envolverDia3b(INTERACT, TALK); // después de envolverDia3: manda en la Feria del sábado
+import { QUESTS_D3C, DOCS_D3C, envolverDia3c } from './dia3c.js';
+Object.assign(QUESTS, QUESTS_D3C); Object.assign(DOCS, DOCS_D3C);
+envolverDia3c(INTERACT); // Día 3 · tramo 3 (R.V.) y COMET RUN jugable

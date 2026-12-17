@@ -47,7 +47,7 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [ ] Game over nocturno con escena de captura
 - [ ] Sistema de relaciones visible (ya existe `g.rel()`)
 - [ ] Turno diario en el videoclub con tareas variables
-- [ ] COMET RUN como minijuego jugable
+- [x] COMET RUN como minijuego jugable
 
 ### Cinemáticas
 - [ ] Sistema de cinemáticas en el motor (cámara, zoom entero, viñetas superpuestas, cuadros de diálogo)
@@ -58,7 +58,8 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [x] Capítulo 1 · Día 2: rescate de Tommy Briggs (4 tramos y 4 finales)
 - [x] Capítulo 2 · Día 3 · tramo 1 (la mañana después)
 - [x] Capítulo 2 · Día 3 · tramo 2 (la Feria del Cometa)
-- [ ] Capítulo 2 · Día 3 · tramo 3 (Ray y R.V.) y tramo 4 (Fairhaven de noche)
+- [x] Capítulo 2 · Día 3 · tramo 3 (Ray y R.V.)
+- [ ] Capítulo 2 · Día 3 · tramo 4 (Fairhaven de noche, 00:00–3:33)
 - [ ] Capítulo 2 · Día 4 (domingo): comisaría con Mercer, Casa de Compuertas, El Túnel y muerte de Mercer
 - [x] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio (tanda 2, solo ambiente)
 - [ ] Barrido de textos que se cortan en los cuadros de diálogo
@@ -72,4 +73,4 @@ Estos nombres los propuso Claude y se pueden cambiar:
 1. ✅ **Mapa de lado** con los sprites del modelo 2 y sus animaciones.
 2. Arreglos: ✅ Rezagado con la regla nueva (oscuridad + no mirarlo); ✅ clima y reloj en el menú de desarrollador; ⬜ pausa real de criaturas; ⬜ guardado por días y puntos seguros; ⬜ mochilas individuales.
 3. ✅ **Electricidad, radio y Estática** (cuadro eléctrico, la Estática en el cuarto de Tommy).
-4. ✅ **Día 2 completo** (horario por tramos, rescate en grupo y 4 finales). ⬜ COMET RUN jugable.
+4. ✅ **Día 2 completo** (horario por tramos, rescate en grupo y 4 finales). ✅ COMET RUN jugable.

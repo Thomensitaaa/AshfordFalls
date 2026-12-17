@@ -410,6 +410,25 @@ Todo *(provisional)*. Código: `src/data/dia3b.js` (lógica), `zonas/feria.js` y
 - **La tómbola de Gus**: boletos de $0.25, premios de broma.
 - **18:00, el discurso**: todos al escenario (o esperando junto a él). El Dr. Ashby, amable: setenta y seis años, «aquí nos acordamos de lo que debemos», telescopios y «algodón gratis para los niños, ¡que no falte ni uno!». Luego, bajito, mirando a Jason: **«Cada vez que vuelve el cometa, el pueblo devuelve lo que le prestó.»** Nadie más lo oye. Carla no aplaude. Tarjeta de fin del tramo con el resumen (octavilla, broches, Fairhaven, tartas).
 
+## 2m. Capítulo 2 · Día 3, tramo 3 (18:15–00:00): R.V.
+
+Todo *(provisional)*. Código: `src/data/dia3c.js` (lógica) y `src/data/cometrun.js` (COMET RUN jugable).
+
+- **Arranque**: desde el menú del fin del tramo 2, «Seguir con el tramo 3 (R.V.)». 18:15 en la Feria. Kevin se lleva a Marcus a casa («Marcus en casa antes de que anochezca») y queda con los demás **en el Galaxy Arcade a las 21:00**. La pandilla va sin él (Jason, Danny, Carla). El reloj se para a las 21:00 hasta que llegáis al arcade.
+- **Los telescopios de la Feria** (desde las 19:45, $0.25): el Halley, «una pincelada de leche». La primera vez, el telescopio se gira solo hacia la **noria de Fairhaven**: en la góndola de arriba, bajo la bombilla roja, **alguien pequeño, con gafas**. Parpadeas y ya no está.
+- **21:00, el Galaxy**: Kevin espera agachado detrás del air hockey. Un hombre con cazadora juega a COMET RUN **sin mirar la pantalla** (cabeza hacia el suelo), bate el récord (**RV. 103.300**) y teclea «RV.» sin mirar. Es **el tío Ray**. Sale sin verlos. Kevin: «Llevo tres años intentando ganar a tu tío». Si llegas antes de las 21:00, Jason pregunta si esperar.
+- **La caja de Ray** (sótano de casa, «RAY — NO ABRIR»): tebeos, una gorra de los Mariners, un walkman sin tapa y un sobre con el **carné del instituto de 1979: RAYMOND VANCE DALTON**, un **pase de «THE TUNNEL — 1 RIDE» del 14 de agosto de 1979** y **una canica azul** (la que rodaba dentro). Doc `carneRay`. Nadie en el pueblo sabía su segundo nombre.
+- **Rewind Video con luz (desde ~22:30)**: Ray cuenta **a medias**:
+  - juega de oído porque «desde 1979 hay cosas en las pantallas que no quiero ver»;
+  - con 15 años fue a la excursión de verano de El Túnel vigilando a los pequeños (le pagaban dos dólares);
+  - «**Éramos más de siete.** En los carteles salen siete»;
+  - **un chico con gafas**, pelo negro, flequillo, que «se reía como un pato» y se sentó con él en la barca: **no le sale su nombre** y nadie se acuerda de él;
+  - con **Ashby** se cierra en banda («De Ashby no. Ni hoy ni nunca»). Al oír la frase del discurso se pone blanco: «Esa frase ya la he oído. No me acuerdo dónde»;
+  - «Yo entré con ocho críos. Salí solo.»
+- **Ray les prohíbe Fairhaven** y les encierra: «fiesta de pijamas en el videoclub», llama a las cuatro casas, «Tengo que hablar con alguien. Vuelvo en una hora» y echa la persiana con candado por fuera. No se puede salir por la puerta.
+- **La huida**: una **rejilla de ventilación** en la trastienda. Solo **Kevin** cabe (con los demás: «no quepo»). Kevin sale por el conducto y el tejado y abre con **la llave de repuesto que Ray esconde en la maceta de la puerta**. 23:50, en la calle: van a **Fairhaven** antes de que vuelva Ray. Tarjeta de fin del tramo 3 → «Continuará — Fairhaven, de noche».
+- **COMET RUN jugable** (cualquier día): en el Galaxy ($0.25 la ficha) y en la máquina del videoclub (con la moneda). Nave abajo que esquiva cometas (flechas), estrellas +500, 3 vidas; cada vez más rápido. Récords guardados con iniciales (JAS, KEV, DAN, CAR). Récords de partida: RV. 98.650, KEV 71.200, ACE 52.300, DAN 40.100 y la línea imposible de PIP 00333, siempre la última. La primera vez que pasas de 20.000 en el Galaxy, Lou te da $1.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).

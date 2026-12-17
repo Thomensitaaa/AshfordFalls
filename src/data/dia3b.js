@@ -15,6 +15,7 @@ import { formarPandilla, colocarPandilla, juntar, irSolo, jasonCerca } from '../
 import { finalD2, tommyMuerto, tommyDesaparecido, tommyEnCasa } from './dia3_estado.js';
 import { jugar, MW, MH, txt, txtC, caja, barra } from '../engine/minijuegos.js';
 import { fmt } from './tiendas.js';
+import { empezarTramo3D3 } from './dia3c.js';
 
 const S = (id, g, t) => g.say(id, t);
 const J = (g, t) => g.say('jason', t);
@@ -80,6 +81,7 @@ function colocarFeria(g) {
 // ---------------------------------------------------------------- empezar el tramo (desde el menú del fin del tramo 1)
 export async function empezarTramo2D3(g) {
   g.ui.closeMenu(); g.ui.hideCard();
+  g.locked = true; // nada de interacciones mientras sale la tarjeta
   const F = g.st.flags; F.c2T2 = true; F.c2Fin2 = false; F.c2Discurso = false; g.st.free = false; g._c2Final = false;
   for (const k in g.qs) if (g.qs[k] === 'active') g.qs[k] = 'done';
   g.clock.day = 3; g.clock.t = INICIO_D3T2; g.clock.cap = FIN_D3T2; g.clock.speed = 1;
@@ -414,7 +416,7 @@ async function discurso(g) {
     F.c2Voto === 0 ? 'votaste la tarta de Dot' : F.c2Voto != null ? 'votaste otra tarta' : 'sin votar tartas',
   ].join(' · ');
   await g.ui.card(`<h2>Día 3 · fin del tramo 2</h2><p>${TXT}</p><p class="small">${res}</p><p>Continuará — la noche de la Feria.</p>`, 600);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
+  g.ui.openMenu([{ label: 'Seguir con el tramo 3 (R.V.)', fn: () => empezarTramo3D3(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
 }
 
 // ---------------------------------------------------------------- cada fotograma
