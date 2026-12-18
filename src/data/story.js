@@ -479,3 +479,6 @@ envolverDia3b(INTERACT, TALK); // después de envolverDia3: manda en la Feria de
 import { QUESTS_D3C, DOCS_D3C, envolverDia3c } from './dia3c.js';
 Object.assign(QUESTS, QUESTS_D3C); Object.assign(DOCS, DOCS_D3C);
 envolverDia3c(INTERACT); // Día 3 · tramo 3 (R.V.) y COMET RUN jugable
+import { QUESTS_D3D, DOCS_D3D, envolverDia3d } from './dia3d.js';
+Object.assign(QUESTS, QUESTS_D3D); Object.assign(DOCS, DOCS_D3D);
+envolverDia3d(INTERACT); // Día 3 · tramo 4: Fairhaven de noche y El Túnel por dentro

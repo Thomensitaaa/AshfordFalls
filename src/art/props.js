@@ -18,6 +18,7 @@ import { ARCADE_PAINTERS } from './arcade.js';
 import { DINER_PAINTERS } from './diner.js';
 import { FERR_PAINTERS } from './ferreteria.js';
 import { COLECTOR_PAINTERS, sueloColector } from './colector.js';
+import { sueloTunel } from './tunel.js';
 import { TV_PAINTERS } from './tvshop.js';
 import { PAWN_PAINTERS } from './pawn.js';
 import { SPILLWAY_PAINTERS } from './spillway.js';
@@ -101,7 +102,7 @@ function groundColor(t, fx, fy, px, py, deco) {
     }
     case 'checker': c = ((Math.floor(fx * 2) + Math.floor(fy * 2)) & 1 ? [226, 220, 204] : [58, 56, 72]).map(k => k + n * 6); break;
     case 'concrete': c = [128, 124, 120].map(k => k + n * 14); if (u < 0.03 || v < 0.03) c = c.map(k => k - 15); break;
-    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloPlazaInt(t, fx, fy, px, py, n) || sueloJuzgado(t, fx, fy, px, py, n) || sueloEscInt(t, fx, fy, px, py, n) || sueloFeria(t, fx, fy, px, py, n) || sueloMuseo(t, fx, fy, px, py, n) || sueloFairhaven(t, fx, fy, px, py, n) || sueloColina(t, fx, fy, px, py, n) || sueloEmbalse(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || sueloColector(t, fx, fy, px, py, n) || [40, 40, 50];
+    default: c = sueloInterior(t, fx, fy, px, py, n) || sueloPlazaInt(t, fx, fy, px, py, n) || sueloJuzgado(t, fx, fy, px, py, n) || sueloEscInt(t, fx, fy, px, py, n) || sueloFeria(t, fx, fy, px, py, n) || sueloMuseo(t, fx, fy, px, py, n) || sueloFairhaven(t, fx, fy, px, py, n) || sueloColina(t, fx, fy, px, py, n) || sueloEmbalse(t, fx, fy, px, py, n) || sueloCasa(t, fx, fy, px, py, n) || sueloPlaza(t, fx, fy, px, py, n) || sueloEscuela(t, fx, fy, px, py, n) || sueloTraseras(t, fx, fy, px, py, n) || sueloColector(t, fx, fy, px, py, n) || sueloTunel(t, fx, fy, px, py, n) || [40, 40, 50];
   }
   if (deco.ao) { const a = deco.ao(fx, fy); if (a) c = c.map(k => k * (1 - a)); }
   if (deco.decals) for (const d of deco.decals) {

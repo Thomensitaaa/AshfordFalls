@@ -42,8 +42,9 @@ function colocarGente(g) {
   if (F.c2MercerFin && !F.c2MercerFuera && g.sceneId !== 'casaSalon') F.c2MercerFuera = true;
   const enCasa = dia3 && !F.c2MercerFuera;
   const wantScene = enCasa ? 'casaSalon' : 'street';
-  if (hank && hank.scene !== wantScene && g.sceneId !== wantScene && g.sceneId !== hank.scene) { hank.scene = wantScene; hank.actKey = null; }
-  if (hank) {
+  const t4 = F.c2T4 && !F.c2Fin4;   // tramo 4: Mercer lo coloca data/dia3d.js
+  if (hank && !t4 && hank.scene !== wantScene && g.sceneId !== wantScene && g.sceneId !== hank.scene) { hank.scene = wantScene; hank.actKey = null; }
+  if (hank && !t4) {
     const ov = enCasa ? (F.c2MercerFin ? { act: 'absent', key: 'd3mFuera' } : { act: 'stand', at: 'mercerPt', dir: 'W', spawn: 'mercerPt', key: 'd3m' }) : null;
     if ((hank.def.override && hank.def.override.key) !== (ov && ov.key)) { hank.def.override = ov; hank.actKey = null; }
   }

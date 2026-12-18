@@ -3,6 +3,7 @@
 // Para añadir una: crear data/zonas/<id>.js y registrarla aquí.
 // Conexiones entre calles: sideExits.left / sideExits.right = { to, tx, ty, dir } (al salir andando por un lateral).
 import { CASA_BRIGGS } from './casa_briggs.js';
+import { TUNEL } from './tunel.js';
 import { SENDERO } from './sendero.js'; import { ORILLA } from './orilla.js';
 import { MAYOR_OESTE } from './mayor_oeste.js';
 import { ELM } from './elm.js'; import { ELM_BAJA } from './elm_baja.js';
@@ -36,5 +37,6 @@ export const ZONAS = {
   callejon: CALLEJON, patios: PATIOS, // callejón de detrás de la Calle Mayor y patios traseros de Elm
   casaSalon: CASA_SALON, casaPasillo: CASA_PASILLO, casaJason: CASA_JASON, casaMama: CASA_MAMA, casaSotano: CASA_SOTANO, // casa de Jason (Elm 33)
   sendero: SENDERO, orilla: ORILLA, // sendero de la ladera y orilla del embalse (Día 2, tramo 4)
+  tunel: TUNEL, // El Túnel de Fairhaven por dentro (Día 3, tramo 4)
   casaBriggs: CASA_BRIGGS, // cuarto de Tommy (Elm baja 45, solo en el tramo 3 del Día 2)
 };

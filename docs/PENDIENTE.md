@@ -59,7 +59,7 @@ Estos nombres los propuso Claude y se pueden cambiar:
 - [x] Capítulo 2 · Día 3 · tramo 1 (la mañana después)
 - [x] Capítulo 2 · Día 3 · tramo 2 (la Feria del Cometa)
 - [x] Capítulo 2 · Día 3 · tramo 3 (Ray y R.V.)
-- [ ] Capítulo 2 · Día 3 · tramo 4 (Fairhaven de noche, 00:00–3:33)
+- [x] Capítulo 2 · Día 3 · tramo 4 (Fairhaven de noche, 00:00–3:33)
 - [ ] Capítulo 2 · Día 4 (domingo): comisaría con Mercer, Casa de Compuertas, El Túnel y muerte de Mercer
 - [x] Secundarias del cine, el museo, la comisaría, el juzgado y el gimnasio (tanda 2, solo ambiente)
 - [ ] Barrido de textos que se cortan en los cuadros de diálogo

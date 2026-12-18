@@ -10,16 +10,29 @@ import { toS, DIR_VEC, WS } from '../iso.js';
 import { clamp } from '../util.js';
 import { luzEnPunto, enCono } from './linterna.js';
 
-const NIDOS = { colector: [[2.6, 3.6], [19.8, 3.8]], sendero: [[6, 5.4], [33.5, 5.6], [57, 5.4]] };
-const SALIDA = { colector: ['street', 38.0, 11.4, 'S'], sendero: ['elmBaja', 44.6, 14.4, 'W'] }; // dónde despierta quien lleves si lo atrapan
+const NIDOS = { colector: [[2.6, 3.6], [19.8, 3.8]], sendero: [[6, 5.4], [33.5, 5.6], [57, 5.4]], fairhaven: [[61, 8.5], [40, 15]], tunel: [[24.5, 4.6]] };
+const SALIDA = { colector: ['street', 38.0, 11.4, 'S'], sendero: ['elmBaja', 44.6, 14.4, 'W'], fairhaven: ['fairhaven', 2.6, 10.3, 'E'], tunel: ['fairhaven', 55.5, 5.4, 'S'] }; // dónde despierta quien lleves si lo atrapan
 // En el sendero de la ladera solo hay Rezagado de noche (desde las 21:30 hasta que amanece)
-const ACTIVO = { sendero: g => { const h = g.clock.t / 60; return h >= 21.5 || h % 24 < 5.5; } };
+const ACTIVO = { sendero: g => { const h = g.clock.t / 60; return h >= 21.5 || h % 24 < 5.5; },
+  // Fairhaven (Día 3, tramo 4): en el parque, hasta que arranca el generador; en El Túnel, toda la noche
+  fairhaven: g => g.clock.day === 3 && !!g.st.flags.c2T4 && !g.st.flags.c2Fin4 && !g.st.flags.c2Generador,
+  tunel: g => g.clock.day === 3 && !!g.st.flags.c2T4 && !g.st.flags.c2Fin4 };
 // lo que se dice al verlo y al despertar (por escena; quien hable es el personaje que llevas)
 const TEXTOS = {
   colector: {
     visto1: ['Ahí, al fondo. Dos puntitos brillando a la altura de… no, más arriba. Mucho más arriba que una persona.', 'Como la silueta de la farola. Si le doy la luz, no se mueve. Si dejo de dársela…'],
     visto: 'Los ojos otra vez. Luz. Necesito luz.',
     despierta: ['Estoy sentado en la acera, junto a las vallas. No sé cómo he salido. Tengo barro seco en las manos y en la cara.', 'Han pasado casi tres cuartos de hora. No me acuerdo de nada. Solo de los dientes.'],
+  },
+  fairhaven: {
+    visto1: ['Junto a la valla del fondo. Dos puntitos, muy arriba, donde no llega nada. No es la noria.', 'Si le doy la linterna, no se mueve. Si dejo de dársela… Necesitamos las luces del parque.'],
+    visto: 'Otra vez los ojos. Más cerca. Linterna. Linterna.',
+    despierta: ['Estoy sentado junto al hueco de la valla, a la entrada del parque. La pandilla me mira como a un fantasma.', 'Han pasado tres cuartos de hora. Tengo hojas secas en la boca. Lo último que recuerdo son los dientes.'],
+  },
+  tunel: {
+    visto1: ['Al fondo del cauce, junto a la puerta de hierro. Dos puntitos. A la altura del castillo de cartón.', 'Aquí abajo no hay más luz que la mía. Que no se me acaben las pilas.'],
+    visto: 'Ahí sigue. Entre las barcas. Luz.',
+    despierta: ['Estoy fuera, sentado contra la casa del generador. El motor sigue haciendo pof-pof-pof.', 'Han pasado tres cuartos de hora. Tengo barro del cauce hasta las rodillas, y está mojado.'],
   },
   sendero: {
     visto1: ['Entre los abetos. Dos puntitos a la altura de las ramas bajas. No es un ciervo. Los ciervos no son tan altos.', 'Mientras las farolas aguantan, no se mueve. Cuando se apagan…'],

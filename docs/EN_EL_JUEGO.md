@@ -429,6 +429,22 @@ Todo *(provisional)*. Código: `src/data/dia3c.js` (lógica) y `src/data/cometru
 - **La huida**: una **rejilla de ventilación** en la trastienda. Solo **Kevin** cabe (con los demás: «no quepo»). Kevin sale por el conducto y el tejado y abre con **la llave de repuesto que Ray esconde en la maceta de la puerta**. 23:50, en la calle: van a **Fairhaven** antes de que vuelva Ray. Tarjeta de fin del tramo 3 → «Continuará — Fairhaven, de noche».
 - **COMET RUN jugable** (cualquier día): en el Galaxy ($0.25 la ficha) y en la máquina del videoclub (con la moneda). Nave abajo que esquiva cometas (flechas), estrellas +500, 3 vidas; cada vez más rápido. Récords guardados con iniciales (JAS, KEV, DAN, CAR). Récords de partida: RV. 98.650, KEV 71.200, ACE 52.300, DAN 40.100 y la línea imposible de PIP 00333, siempre la última. La primera vez que pasas de 20.000 en el Galaxy, Lou te da $1.
 
+## 2n. Capítulo 2 · Día 3, tramo 4 (00:00–3:33): Fairhaven de noche
+
+Todo *(provisional)*. Código: `src/data/dia3d.js` (lógica), `src/data/zonas/tunel.js` y `src/art/tunel.js` (El Túnel por dentro), `engine/rezagados.js` (nidos de Fairhaven y El Túnel).
+
+- **Arranque**: desde el menú del fin del tramo 3, «Seguir con el tramo 4 (Fairhaven de noche)». 00:00, hueco de la valla, el parque entero a oscuras. Toda la pandilla junta. Kevin cogió dos paquetes de pilas del cajón de Ray (linterna casi llena). El reloj va más despacio y se para a las 3:33.
+- **El Rezagado del parque**: mientras no haya luz, uno espera junto a la valla del fondo (cerca de la casa del generador). Reglas de siempre: solo avanza a oscuras y si no lo miras; la linterna lo congela. Si te atrapa, despiertas en el hueco de la valla 45 minutos después.
+- **El generador (Danny)**: diésel con manivela; la correa del ventilador está podrida y Danny la cambia por **el cinturón de Cosmic Cop de Kevin**. Se encienden las farolas del parque y el arco de la entrada (todas menos la bombilla roja de la noria) y el Rezagado se va. Detrás del motor, una puerta «STAFF».
+- **El plano (Carla)**: en la taquilla vieja, un **plano de servicio de 1958** (doc `planoFH`): pasillo de mantenimiento de la casa del generador a El Túnel, «detrás de la luna»; el canal se llenaba por la **compuerta C**, bajo la explanada del Museo; al fondo de El Túnel, un rectángulo a lápiz que no está en la leyenda y un «NO».
+- **El Túnel por dentro** (zona nueva `tunel`): nave altísima, pasarela de tablas y el cauce seco (el barro del fondo está húmedo y hay un charco nuevo). Cartel «DREAMLAND — BOAT RIDE», **la luna dormida** con gorro (pintura fosforescente), nubes y un castillo de cartón (con una cara de tiza pequeña, con gafas). Barcas-cisne varadas; en la **nº 8** (para dos), la patilla de unas gafas de pasta negra de niño. Otro Rezagado, entre las barcas.
+  - **La nube de los nombres**: ocho nombres grabados a navaja (doc `nombresTunel`): DANNY O., LISA (Carla reconoce la letra de su tía), PETE, AMY, BOBBY, SUE, MIKEY… y un octavo rayado con saña: una J y unas gafas dibujadas.
+  - **La puerta de hierro** del fondo: no es de la atracción. Un círculo con **trece muescas** y una cola de cometa; aire frío y mojado, ruido de agua. Es el rectángulo del «NO» del plano. Cerrada (la sala del ritual: Día 4).
+  - Con la nube y la puerta vistas, el reloj salta a las 3:15: «Fuera. A la noria».
+- **3:33, la noria (Kevin)**: Kevin trepa. La bombilla roja se enciende sola, las farolas bajan y en todas las casas del pueblo se ve la misma luz azul. En la góndola de arriba, **el chico de gafas** (11, pelo negro, flequillo, gafas con una patilla de menos): «Os oigo desde la tele. Desde los teléfonos… Fui yo el de la cabina». **«Me llamo Jorge. Jorge Thomen.** Me borraron de todos sitios». «Decídselo a Ray. Él me prometió que no me soltaría la mano». Estática y desaparece. Si se llega a las 3:33 sin haber visto El Túnel, se avisa y la noria se puede subir igual.
+- **Ray y Mercer**: al bajar, dos linternas. Ray, furioso por lo del conducto. **Mercer** llevaba toda la noche rondando las obras «con un mal presentimiento». Kevin le dice el nombre a Ray: «Jorge… Thomen. No me suena. Pero me duele aquí, detrás de los ojos». Mercer: en el expediente de 1979 no hay ningún Thomen. **Cita: domingo a las diez, en comisaría, los cuatro y Ray.** Los lleva a casa en el coche patrulla.
+- **Tarjeta «Fin del Día 3»** con el resumen (plano, nombres, puerta, Jorge Thomen) → «Siguiente: Día 4 · domingo 6 de abril — la comisaría». Flags `c2Fin4` y `dia3Fin`.
+
 ## 3. Personajes secundarios inventados
 
 Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](PERSONAJES.md).
@@ -505,6 +521,10 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 | Bombilla roja de la noria | Explanada | Fairhaven sigue «encendido» |
 | Siete aros apilados; barca con un 7 | Fairhaven | Los 7 |
 | «¿Y el octavo?» | Fairhaven | Jorge Thomen |
+| Ocho nombres en la nube, el octavo rayado (una J y unas gafas) | El Túnel | Jorge Thomen |
+| Patilla de gafas de niño en la barca nº 8 | El Túnel | Jorge Thomen, que se sentó con Ray |
+| Puerta de hierro con un círculo de **trece muescas** y un cometa; el «NO» a lápiz del plano de 1958 | El Túnel | La sala del ritual de 1979 (Día 4) |
+| Barro húmedo y un charco nuevo en el cauce seco desde 1979 | El Túnel | El agua vuelve (compuerta C / Canal Muerto) |
 | Cables nuevos, transmisor que zumba, huellas recientes | Colina / emisora | Alguien usa la emisora (los Vigilantes) |
 | Piloto verde al ritmo de la luz roja | Emisora | La antena emite de verdad |
 | Cintas «ABRIL 62 — NO EMITIR» | Furgoneta | La emisión de 1962 |

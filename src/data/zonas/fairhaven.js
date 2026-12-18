@@ -60,7 +60,13 @@ export const FAIRHAVEN = {
   sideExits: { left: { to: 'feria', tx: 58.2, ty: 10.3, dir: 'W' }, right: { to: 'colina', tx: 1.6, ty: 10, dir: 'E' } },
   points: { fromFeria: [1.6, 10.3], start: [1.6, 10.3], obr1: [29.0, 8.6], obr2: [31.5, 10.4], obr3: [40.0, 9.0], obr4: [22.5, 9.4] },
   patrol: [[3, 10.3], [12, 7], [22, 13.5], [30, 9.6], [40, 7], [50, 13.5], [60, 8], [64, 13], [40, 15], [20, 15.5], [3, 10.3]],
-  lights: [],
+  // Día 3, tramo 4: con el generador en marcha se encienden las farolas del parque y, a las 3:33, la bombilla roja
+  // de la noria. Tipo 'never': solo las enciende st.lightOverride (data/dia3d.js).
+  lights: [
+    ...[[9, 6], [26, 6], [44, 6], [62, 6], [14, 14], [40, 14], [56, 14]].map(([x, y], i) => ({ kind: 'never', x: x + 0.5, y: y + 0.5, z: 46, color: 0xffd890, r: 130, k: 0.7, glow: 0.7, flicker: 0.05, id: 'fhFarola' + i })),
+    { kind: 'never', x: 6, y: 4.2, z: 60, color: 0xffc870, r: 110, k: 0.5, glow: 0.8, id: 'fhArco' },
+    { kind: 'never', x: 20, y: 4.0, z: 112, color: 0xff2020, r: 120, k: 0.6, glow: 1.6, id: 'fhNoriaRoja' },
+  ],
   interact: [
     { id: 'fhEntrada', x: 6.0, y: 4.3, r: 2.0, label: 'Entrada principal', pri: 0.3 },
     { id: 'taquillaVieja', x: 5.5, y: 7.1, r: 1.0, label: 'Taquilla vieja' },

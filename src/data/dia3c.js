@@ -13,6 +13,7 @@ import { formarPandilla, colocarPandilla } from '../engine/pandilla.js';
 import { finalD2 } from './dia3_estado.js';
 import { partida, records, apuntar, tablaTexto } from './cometrun.js';
 import { fmt } from './tiendas.js';
+import { empezarTramo4D3 } from './dia3d.js';
 
 const S = (id, g, t) => g.say(id, t);
 const J = (g, t) => g.say('jason', t);
@@ -46,7 +47,7 @@ function poner(g, id, sc, o, forzar) {
   if (llega) n.snap();
 }
 function colocarRay(g, forzar) {
-  if (g.clock.day !== 3 || g._c2Arc) return;
+  if (g.clock.day !== 3 || g._c2Arc || (g.st.flags.c2T4 && !g.st.flags.c2Fin4)) return;   // en el tramo 4 manda dia3d
   const F = g.st.flags, fuera = { act: 'absent', key: 'c2rayX' };
   if (!tramo3(g)) return poner(g, 'ray', null, null, forzar);
   if (!F.c2RayArcade) return g.clock.t >= CITA ? poner(g, 'ray', 'arcade', { act: 'stand', at: 'kevArc', dir: 'N', key: 'c2rayA' }, forzar) : poner(g, 'ray', 'video', fuera, forzar);
@@ -197,7 +198,7 @@ async function huida(g) {
   }[f === 'perdidoInfo' ? 'perdido' : f];
   const top = records(g)[0];
   await g.ui.card(`<h2>Día 3 · fin del tramo 3</h2><p>${TXT}</p><p class="small">R.V. = Raymond Vance Dalton · COMET RUN: ${top.n} ${top.s.toLocaleString('es-ES')}</p><p>Continuará — Fairhaven, de noche.</p>`, 600);
-  g.ui.openMenu([{ label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
+  g.ui.openMenu([{ label: 'Seguir con el tramo 4 (Fairhaven de noche)', fn: () => empezarTramo4D3(g) }, { label: 'Seguir explorando (modo libre)', fn: () => g.freeMode() }, { label: 'Volver al título', fn: () => g.toTitle() }], 'Día 3');
 }
 
 // ---------------------------------------------------------------- cada fotograma
