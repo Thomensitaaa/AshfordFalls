@@ -9,6 +9,9 @@ export class UI {
     this.g = g; this.bubbles = []; this.dlgOpen = false; this.invOpen = false; this.menuOpen = false;
     this.el = { clockDay: $('clk-day'), clockTime: $('clk-time'), clockW: $('clk-w'), clockM: $('clk-money'), fear: $('clk-fear'), fearBar: $('clk-fear-bar'), bat: $('clk-bat'), quest: $('quest'), qlist: $('qlist'), qtitle: $('qtitle'), prompt: $('prompt'), toasts: $('toasts'), bubbles: $('bubbles'), dlg: $('dlg'), face: $('dlg-face'), name: $('dlg-name'), text: $('dlg-text'), choices: $('dlg-choices'), next: $('dlg-next'), inv: $('inv'), menu: $('menu'), fade: $('fade'), card: $('card'), tv: $('tv'), hud: $('hud') };
     this.el.dlg.addEventListener('click', () => { this.clicked = true; });
+    // el ratón solo elige en un menú si se mueve de verdad después de abrirlo (un cursor quieto encima no marca nada)
+    this._mx = -1; this._my = -1; this._menuRaton = false;
+    addEventListener('mousemove', e => { if (this.menuOpen && !this._menuRaton && (e.clientX !== this._mx || e.clientY !== this._my)) this._menuRaton = true; this._mx = e.clientX; this._my = e.clientY; });
   }
   hud(show) { this.el.hud.style.display = show ? '' : 'none'; }
   setClock(day, time, w, m, miedo = 0, bat = null) { if (this.el.fearBar) { const v = Math.round(miedo * 100) + '%'; if (this.el.fearBar.style.width !== v) { this.el.fearBar.style.width = v; this.el.fear.classList.toggle('alto', miedo > 0.7); } const bt = bat == null ? '' : '🔦 ' + Math.round(bat * 100) + '%'; if (this.el.bat.textContent !== bt) this.el.bat.textContent = bt; } if (m && this.el.clockM && this.el.clockM.textContent !== m) this.el.clockM.textContent = m; if (this.el.clockTime.textContent !== time) this.el.clockTime.textContent = time; if (this.el.clockDay.textContent !== day) this.el.clockDay.textContent = day; if (this.el.clockW.textContent !== w) this.el.clockW.textContent = w; }
@@ -126,18 +129,18 @@ export class UI {
   }
   // ---------- menú de pausa ----------
   openMenu(items, title = 'Pausa') {
-    this.menuOpen = true; this.menuItems = items; this.menuSel = 0; this.menuTitle = title;
+    this.menuOpen = true; this.menuItems = items; this.menuSel = 0; this.menuTitle = title; this._menuRaton = false;
     this.el.menu.hidden = false; this.renderMenu();
   }
   renderMenu() {
     const it = this.menuItems;
     this.el.menu.innerHTML = `<div class="panel"><h2>${esc(this.menuTitle)}</h2><ul>${it.map((m, i) => `<li data-i="${i}" class="${i === this.menuSel ? 'sel' : ''} ${m.info ? 'info' : ''}">${esc(typeof m.label === 'function' ? m.label() : m.label)}</li>`).join('')}</ul></div>`;
-    this.el.menu.querySelectorAll('li').forEach(li => { const i = +li.dataset.i; li.onmouseenter = () => { if (!it[i].info) { this.menuSel = i; this.renderMenu(); } }; li.onclick = () => this.pickMenu(i); });
+    this.el.menu.querySelectorAll('li').forEach(li => { const i = +li.dataset.i; li.onmouseenter = () => { if (this._menuRaton && !it[i].info) { this.menuSel = i; this.renderMenu(); } }; li.onclick = () => this.pickMenu(i); });
   }
   pickMenu(i) { const m = this.menuItems[i]; if (!m || m.info) return; this.g.audio.play('confirm'); m.fn && m.fn(); if (this.menuOpen) this.renderMenu(); }
   menuInput() {
     const g = this.g, n = this.menuItems.length;
-    const move = d => { let s = this.menuSel; for (let k = 0; k < n; k++) { s = (s + d + n) % n; if (!this.menuItems[s].info) break; } this.menuSel = s; this.renderMenu(); g.audio.play('select'); };
+    const move = d => { this._menuRaton = false; let s = this.menuSel; for (let k = 0; k < n; k++) { s = (s + d + n) % n; if (!this.menuItems[s].info) break; } this.menuSel = s; this.renderMenu(); g.audio.play('select'); };
     if (g.input.consume('up')) move(-1);
     if (g.input.consume('down')) move(1);
     if (g.input.consume('act')) this.pickMenu(this.menuSel);
