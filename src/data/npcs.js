@@ -1,3 +1,4 @@
+import { NPCS_CALLES } from './npcs_calles.js';
 // ===== Personajes: fichas visuales, rutinas y comportamiento =====
 // Horas absolutas: 16 = 16:00 del Día 1; 27.5 = 3:30 de la madrugada siguiente.
 import { rng, pick } from '../util.js';
@@ -85,6 +86,7 @@ export const PEDS = [
   ['nina1', ['Niña']], ['nina2', ['Niña']], ['nino1', ['Niño']], ['nino2', ['Niño']], ['nino4', ['Niño']],
 ];
 NPCS.push(...NPCS_OESTE);
+NPCS.push(...NPCS_CALLES); // vecinos fijos de la Calle Mayor centro y del Arco
 NPCS.push(...NPCS_PLAZA); // Plaza del Condado
 NPCS.push(...NPCS_ESCUELA); // Escuela
 NPCS.push(...NPCS_TRASERAS); // callejón

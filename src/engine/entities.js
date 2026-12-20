@@ -117,9 +117,12 @@ export class NPC extends Character {
       const sp = this.speed * (this.run ? 2 : 1);
       // ceder el paso al jugador
       const pl = g.player;
-      if (g.sceneId === this.scene && dist(pl.x, pl.y, this.x, this.y) < 0.55 && dist(pl.x, pl.y, tx, ty) < dist(this.x, this.y, tx, ty)) { this.setPose('idle'); this.waitBlock = (this.waitBlock || 0) + dt; if (this.waitBlock < 1.2) { this.animate(dt); return; } }
-      this.waitBlock = 0;
-      if (this.stepTo(g.world, tx, ty, sp, dt, this.run)) { this.path.shift(); if (!this.path.length) { this.path = null; const t = this.then; this.then = null; this.setPose('idle'); if (t) t(); } }
+      // (si el jugador no se aparta en 1,2 s, sigue andando; antes el contador se reiniciaba y se quedaba clavado)
+      if (g.sceneId === this.scene && dist(pl.x, pl.y, this.x, this.y) < 0.55 && dist(pl.x, pl.y, tx, ty) < dist(this.x, this.y, tx, ty)) { this.waitBlock = (this.waitBlock || 0) + dt; if (this.waitBlock < 1.2) { this.setPose('idle'); this.animate(dt); return; } }
+      else this.waitBlock = 0;
+      // si el último punto está ocupado por el jugador (que aparta a los que andan), llegar a su lado cuenta como llegar
+      const ocupado = this.path.length === 1 && g.sceneId === this.scene && dist(pl.x, pl.y, tx, ty) < 0.7 && dist(this.x, this.y, tx, ty) < 1.1;
+      if (ocupado || this.stepTo(g.world, tx, ty, sp, dt, this.run)) { this.path.shift(); if (!this.path.length) { this.path = null; const t = this.then; this.then = null; this.setPose('idle'); if (t) t(); } }
       if (g.sceneId === this.scene) { this.stepT -= dt; if (this.stepT <= 0 && dist(pl.x, pl.y, this.x, this.y) < 6) { this.stepT = this.run ? 0.17 : 0.3; g.audio.play('step', { vol: 0.015, wet: g.weather.wet > 0.3 }); } }
     } else {
       this.tick(a, dt);
@@ -177,7 +180,14 @@ export class NPC extends Character {
           if (inside) this.goTo(a.door, () => this.hide('inside'));
         } else if (!this.task.inside) { this.goTo(pick(a.pts), null, Math.random() < 0.25); }
         this.waitT = 2 + Math.random() * 4; break; }
-      case 'ped': if (!this.path) this.goTo(a.target, () => { this.hide('absent'); this.gone = true; }, a.run); this.waitT = 999; break;
+      case 'ped': {
+        // peatón: (a veces da un rodeo por a.via) y se va por a.target; si no hay camino, desaparece
+        const irse = () => { this.hide('absent'); this.gone = true; };
+        if (this.path) { this.waitT = 999; break; }
+        if (a.via && !this.viaHecha) { this.viaHecha = true; this.goTo(a.via, () => { this.waitT = 1.5 + Math.random() * 3; }, a.run); }
+        else this.goTo(a.target || this.nearestEdge(), irse, a.run);
+        if (!this.path || !this.path.length) { irse(); break; }
+        this.waitT = 999; break; }
       default: this.waitT = 2;
     }
   }

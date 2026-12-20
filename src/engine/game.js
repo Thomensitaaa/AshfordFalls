@@ -603,15 +603,23 @@ export class Game {
     if (this.pedT > 0 || this.st.blackout) return;
     this.pedT = 5 + Math.random() * 8;
     const hh = ha % 24;
-    const max = hh >= 7 && hh < 19 ? 4 : hh < 21 ? 2 : hh < 23 ? 1 : 0;
+    const sd = this.scene, base = hh >= 7 && hh < 19 ? 4 : hh < 21 ? 2 : hh < 23 ? 1 : 0;
+    const max = Math.round(base * (sd.pedMax || 4) / 4); // sd.pedMax: peatones de día en calles concurridas
     const peds = this.npcs.filter(n => n.def.ped);
     if (peds.length >= max) return;
-    const sd = this.scene, from = pick(sd.edges);
-    const doors = sd.pedDoors ? sd.pedDoors.filter(d => !d.until || ha < d.until).map(d => d.id) : ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor'] : []), ...(ha < 24 ? ['cinemaDoor'] : []), ...(ha < 20 ? ['comicsDoor'] : []), ...(ha < 17 ? ['postDoor'] : [])];
-    let target = Math.random() < 0.3 ? pick(doors) : pick(sd.edges.filter(e => e !== from));
+    // nunca nacen encima del jugador (al entrar por un lateral estás justo en el borde)
+    const pl = this.player, libres = sd.edges.filter(e => { const q = sd.points[e]; return q && dist(q[0], q[1], pl.x, pl.y) > 4; });
+    if (!libres.length) return;
+    const from = pick(libres);
+    const doors = sd.pedDoors ? sd.pedDoors.filter(d => !d.until || ha < d.until).map(d => d.id) : this.sceneId !== 'street' ? [] : ['dinerDoor', ...(ha < 22 ? ['arcadeDoor'] : []), ...(ha < 19 ? ['hwDoor', 'videoDoor'] : []), ...(ha < 24 ? ['cinemaDoor'] : []), ...(ha < 20 ? ['comicsDoor'] : []), ...(ha < 17 ? ['postDoor'] : [])];
+    const otros = sd.edges.filter(e => e !== from);
+    let target = (Math.random() < 0.3 && doors.length) || !otros.length ? pick(doors) : pick(otros);
+    // calles con una sola salida (la Feria): dan un paseo y vuelven por donde vinieron
+    if (!target) target = from;
+    const via = (target === from || Math.random() < 0.35) && sd.wander && sd.wander.length ? pick(sd.wander) : null;
     const id = 'ped' + (this.pedN++);
     const pa = pick(this.pedArts);
-    const def = { id, name: pick(pa.names), sheet: pa.sheet, scene: this.sceneId, ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, run: this.weather.raining, key: 'ped' } };
+    const def = { id, name: pick(pa.names), sheet: pa.sheet, scene: this.sceneId, ped: true, speed: 1.1 + Math.random() * 0.6, override: { act: 'ped', target, via, run: this.weather.raining, key: 'ped' } };
     const n = new NPC(def, pa.art, this.shadowTex, this);
     this.portraits[id] = pa.art.portrait;
     this.npcs.push(n); n.appear(from);

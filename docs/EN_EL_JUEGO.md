@@ -31,6 +31,7 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
 - **Los vendedores atienden dentro de sus tiendas** (Dot, Gus, Lou, Spike y Marge), detrás del mostrador: hay que entrar para hablarles y comprar. En la acera quedan vecinos y peatones.
 - Las tiendas de la Calle Mayor oeste (lavandería, supermercado, barbería, farmacia) aún no tienen interior: sus dueños siguen en la acera.
 - Rótulos inventados: películas *Cosmic Cop*, *Noche Roja*, *Lago*, *Zap!*; Kapow «NO, NO TENEMOS EL NÚMERO 13».
+- **Más vida** *(provisional)*: la calle tiene más peatones de día (hasta 7). Algunos entran en Rewind Video. Vecinos fijos: **el señor Lindqvist** mira el escaparate del videoclub (10-19 h); **Tasha** escucha el walkman en un banco de la acera sur (15-21 h); **el señor Dunphy** lee el periódico en otro banco (8-13 h).
 
 ### Calle Mayor · este · El Arco
 - **El Arco VII (1934)** cruza la calle: placa «ARCO VII 1934». Por debajo se ve la calle que sigue hacia el norte y el acueducto alejándose.
@@ -41,6 +42,7 @@ Calle Mayor oeste ⇄ Calle Mayor centro ⇄ Calle Mayor este (El Arco) ⇄ Expl
   - **Pawn & Loan**: en el escaparate, una **cajita de música** con la etiqueta «1962 — NO SE VENDE».
   - **The Spillway**: bar (16-24 h), con la tele siempre encendida.
 - **El canal abierto** corre por la acera sur, casi seco; las pilas del Arco están dentro, con marcas de lo alto que llegaba el agua.
+- **Más vida** *(provisional)*: hasta 7 peatones de día, que a veces entran en ACE TV, Pawn & Loan o el Spillway. Vecinos fijos: **Nell** mira las teles del escaparate de Ace (11-18 h); **Lyle Gaskin**, jubilado de la presa, está sentado en el banco del este (9-20 h); **Deke**, portero del Spillway, fuma en la puerta (17-01 h).
 
 ### Plaza del Condado
 - Biblioteca municipal (1935), **juzgado** con la torre del reloj, **Oficina del Sheriff** con garaje, fuente seca del acueducto y **estatua de Elias Dalton**.
@@ -451,6 +453,12 @@ Todos *(provisional)*. Los de la historia principal están en [`PERSONAJES.md`](
 
 | Personaje | Dónde | Quién es |
 |---|---|---|
+| **Arne Lindqvist** | Rewind Video, acera (centro) | Jubilado de Correos; mira el escaparate y decide qué no alquilar. |
+| **Tasha** | Banco de la acera sur (centro) | Último curso; walkman, ganas de irse del pueblo. |
+| **Walter Dunphy** | Banco de la acera sur (centro) | Se lee el periódico entero cada mañana, anuncios incluidos. |
+| **Nell** | Escaparate de ACE TV (este) | No tiene tele: ve las doce de Ace. El Día 2 vio todas en nieve a las tres y pico. |
+| **Lyle Gaskin** | Banco bajo el Arco (este) | Trabajó cuarenta años en la presa; «nunca bajes solo a la galería después de las tres». |
+| **Deke** | Puerta del Spillway (este) | Portero, camarero y el que saca la basura. |
 | **Wanda** | Lavandería (oeste) | Lleva la lavandería «desde que tenían manivela». |
 | **Ace (Horace Pell)** | ACE TV & Radio (este) | Técnico de teles y radios; «ACE 52300» en el COMET RUN. Desenchufó las teles del escaparate y siguen con nieve. |
 | **Mort (Mortimer Kessler)** | Pawn & Loan (este) | Prestamista desde 1958. Guarda la cajita de 1962 por un trato que no cuenta y la Super 8 del 79. |

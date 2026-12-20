@@ -57,12 +57,15 @@ export const MAYOR_ESTE = {
   points: {
     tvDoor: [3.5, 4.35], pawnDoor: [13.5, 4.35], spillwayDoor: [33.5, 4.35],
     edgeL1: [1.4, 5.3], edgeR1: [48.6, 5.3], edgeL2: [1.4, 12.7], edgeR2: [48.6, 12.7], start: [1.6, 5.4],
+    nellTv: [6.6, 4.95], lyleBanco: [44.5, 6.66], dekeFuma: [35.3, 5.05], dekeFuma2: [32.0, 5.2],
   },
   wander: [[5, 5.6], [12, 5.5], [21, 5.8], [27, 5.4], [35, 5.6], [44, 5.8], [8, 12.7], [20, 12.8], [30, 12.6], [43, 12.7]],
   shelter: [[1.6, 4.4], [5.6, 4.4], [7.6, 4.4], [10.5, 4.4], [15.5, 4.4], [30.5, 4.4], [36.5, 4.4]],
   patrol: [[2, 5.5], [12, 5.6], [23, 5.8], [35, 5.5], [47, 5.5], [47, 12.6], [35, 12.8], [23, 12.6], [12, 12.7], [2, 12.6]],
   edges: ['edgeL1', 'edgeR1', 'edgeL2', 'edgeR2'],
-  pedDoors: [{ id: 'pawnDoor', until: 19 }, { id: 'spillwayDoor' }],
+  pedDoors: [{ id: 'tvDoor', until: 18 }, { id: 'pawnDoor', until: 19 }, { id: 'spillwayDoor' }],
+  pedMax: 7, // calle concurrida: más peatones de día
+
   lights: [
     ...BACK_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 7.0, z: 58, color: 0xffd394, r: 120, glow: 1, refl: 1, flicker: x === 32 ? 0.3 : 0, id: 'eLamp' + x })),
     ...FRONT_LAMPS.map(x => ({ kind: 'lamp', x: x + 0.5, y: 13.0, z: 58, color: 0xffd394, r: 110, glow: 1, refl: 1, id: 'eLampF' + x })),

@@ -2,6 +2,7 @@
 import { pickFresh, SALUDOS, CHARLAS, CHARLA_PAREJAS, TRABAJO } from './dialogos.js';
 import { wait, pick } from '../util.js';
 import { GREET_OESTE, TALK_OESTE, INTERACT_OESTE } from './textos_oeste.js';
+import { GREET_CALLES, TALK_CALLES } from './textos_calles.js';
 import { GREET_PLAZA, TALK_PLAZA, INTERACT_PLAZA } from './textos_plaza.js';
 import { INTERACT_PLAZA_INT } from './textos_plaza_int.js';
 import { GREET_INT2, TALK_INT2, INTERACT_INT2 } from './textos_int2.js';
@@ -375,6 +376,7 @@ export const BROADCAST = [
 // Calle Mayor oeste
 Object.assign(GREET, GREET_OESTE);
 Object.assign(TALK, TALK_OESTE);
+Object.assign(GREET, GREET_CALLES); Object.assign(TALK, TALK_CALLES); // vecinos de la Calle Mayor centro y del Arco
 Object.assign(INTERACT, INTERACT_OESTE);
 Object.assign(GREET, GREET_PLAZA); Object.assign(TALK, TALK_PLAZA); Object.assign(INTERACT, INTERACT_PLAZA); // Plaza del Condado
 Object.assign(INTERACT, INTERACT_PLAZA_INT); // biblioteca y comisaría
